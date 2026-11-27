@@ -1,0 +1,137 @@
+{
+  "scene": {
+    "adapter": "threejs",
+    "recipe": "spatial-dashboard + exploded-view",
+    "files": [
+      "src/components/VramChamber3D/chamberMath.ts",
+      "src/components/VramChamber3D/chamberEngine.ts",
+      "src/components/VramChamber3D/VramChamber3D.tsx",
+      "src/components/VramChamber3D/VramChamber3D.module.css",
+      "scripts/collect-webgl-metrics.mjs",
+      "scripts/capture-viewpoints.mjs"
+    ]
+  },
+  "assets": [],
+  "runtime": {
+    "browser": "chromium-headless",
+    "viewport": "1280x800",
+    "fpsMedian": 59.88023952095874,
+    "drawCallsPeak": 11,
+    "trianglesPeak": 614,
+    "textureMemoryMb": 0,
+    "consoleErrors": 0
+  },
+  "fallback": {
+    "mobile": "reduced-scene",
+    "reducedMotion": "static-camera",
+    "webglFailure": "MemoryBar"
+  },
+  "screenshots": [
+    "docs/07_v2_evidence/b-r1-viewpoints/light-front.png",
+    "docs/07_v2_evidence/b-r1-viewpoints/light-iso.png",
+    "docs/07_v2_evidence/b-r1-viewpoints/light-mobile.png",
+    "docs/07_v2_evidence/b-r1-viewpoints/dark-front.png",
+    "docs/07_v2_evidence/b-r1-viewpoints/dark-iso.png",
+    "docs/07_v2_evidence/b-r1-viewpoints/dark-mobile.png"
+  ],
+  "verdict": "REVIEW",
+  "notes": "B-R1 七项定向返修证据。所有数值来自核心、真实 renderer.info/rAF、DOM boundingBox 或实际 dispose 调用；Firefox 无 WebGL 驱动时只验证预检降级，不冒充真实 3D 指标。",
+  "repairs": {
+    "R01": {
+      "status": "FIXED-PENDING-REVIEW",
+      "materialColorsLight": {
+        "sysfrag": "#5f6a7d",
+        "weights": "#64748b",
+        "gradopt": "#60a5fa",
+        "activations": "#2dd4bf",
+        "logits": "#f59e0b"
+      },
+      "materialColorsDark": {
+        "sysfrag": "#8b93a0",
+        "weights": "#94a3b8",
+        "gradopt": "#93c5fd",
+        "activations": "#5eead4",
+        "logits": "#fcd34d"
+      },
+      "artifact": "docs/07_v2_evidence/b-r1-viewpoints/captures.json"
+    },
+    "R02": {
+      "status": "FIXED-PENDING-REVIEW",
+      "boundaryTop": 6,
+      "boundaryGeometryHeight": 6,
+      "epsilon": 0.000001,
+      "artifact": "docs/07_v2_evidence/logs/b-r1-pre-fix-math.log"
+    },
+    "R03": {
+      "status": "FIXED-PENDING-REVIEW",
+      "minimumWidth": 44,
+      "minimumHeight": 44,
+      "artifact": "docs/07_v2_evidence/b-r1-touch-dispose-probe.json"
+    },
+    "R04": {
+      "status": "FIXED-PENDING-REVIEW",
+      "geometryCount": 12,
+      "materialCount": 13,
+      "ownedTextureCount": 0,
+      "floorGridGeometryDisposed": true,
+      "controlsDisposed": true,
+      "rendererDisposed": true,
+      "artifact": "docs/07_v2_evidence/b-r1-touch-dispose-probe.json"
+    },
+    "R05": {
+      "status": "FIXED-PENDING-REVIEW",
+      "scripts": [
+        "scripts/collect-webgl-metrics.mjs",
+        "scripts/capture-viewpoints.mjs",
+        "scripts/README.md"
+      ],
+      "metrics": "docs/07_v2_evidence/b-r1-webgl-metrics/metrics.json",
+      "captures": "docs/07_v2_evidence/b-r1-viewpoints/captures.json"
+    },
+    "R06": {
+      "status": "FIXED-PENDING-REVIEW",
+      "offscreen": "reject",
+      "timeout": "reject",
+      "unmount": "reject and cleanup",
+      "fpsPauseIntervalFilterMs": 250,
+      "idleRafStarts": 0,
+      "offscreenRafStarts": 0,
+      "resumedRafStarts": 1,
+      "artifact": "docs/07_v2_evidence/b-r1-raf-probe.json"
+    },
+    "R07": {
+      "status": "FIXED-PENDING-REVIEW",
+      "rootCauseFix": "Sandbox 在进入懒加载组件前同步缓存 WebGL2 能力；无驱动浏览器不再异步等待组件回退。",
+      "fullE2E": "74/74",
+      "firefoxChamberSuite": "10/10",
+      "firefoxCycleRepeat5": "5/5",
+      "artifact": "docs/07_v2_evidence/logs/b-r1-e2e-final.log"
+    }
+  },
+  "measurement": {
+    "metricsScript": "node scripts/collect-webgl-metrics.mjs",
+    "captureScript": "node scripts/capture-viewpoints.mjs",
+    "renderedFrames": 181,
+    "durationMs": 3008.60000000298,
+    "idleRafStarts": 0,
+    "offscreenRafStarts": 0,
+    "resumedRafStarts": 1
+  },
+  "budgets": {
+    "fpsMedianMin": 55,
+    "drawCallsPeakMax": 60,
+    "trianglesPeakMax": 30000,
+    "consoleErrorsMax": 0,
+    "idleRafStartsMax": 0,
+    "touchMinWidth": 44,
+    "touchMinHeight": 44,
+    "eagerGzipBytesMax": 307200
+  },
+  "manualSchemaReview": {
+    "requiredFieldsPresent": true,
+    "runtimeNumbersMeasured": true,
+    "screenshotsExist": true,
+    "scriptsExist": true,
+    "validatorIsStructuralOnly": true
+  }
+}

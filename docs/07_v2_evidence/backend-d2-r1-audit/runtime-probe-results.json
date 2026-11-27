@@ -1,0 +1,106 @@
+{
+  "node": "v22.23.5",
+  "realRunner": true,
+  "fakeRunner": false,
+  "passed": 9,
+  "total": 9,
+  "results": [
+    {
+      "name": "home-exclusive-lock",
+      "ok": true,
+      "secondExitCode": 1,
+      "secondLog": "g/LLM-Lo/backend/dist/server.js:4646:41)\n    at buildApp (file:///home/fuqiang/LLM-Lo/backend/dist/server.js:4808:20)\n    at file:///home/fuqiang/LLM-Lo/backend/dist/server.js:4950:17\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\n  statusCode: 409,\n  code: 'HOME_LOCKED',\n  details: {}\n}\n\nNode.js v22.23.5\n",
+      "firstHealthy": true
+    },
+    {
+      "name": "crash-recovery-reaps-old-tree",
+      "ok": true,
+      "oldParent": 1172618,
+      "oldChild": 1172619,
+      "oldAliveAfterCrash": true,
+      "recoveredStatus": "failed",
+      "recoveredReason": "PROCESS_LOST",
+      "oldAliveAfterRecovery": false,
+      "newParent": 1172635,
+      "concurrentTrainingParents": 1
+    },
+    {
+      "name": "telemetry-nonzero-exit",
+      "ok": true,
+      "status": "failed",
+      "exitCode": 7,
+      "telemetry": {
+        "status": "validated",
+        "peakReservedGib": 3.8,
+        "capturedAtUtc": "2026-11-27T10:00:00.000Z",
+        "sha256": "569c73481a58ef835d57a1ffadb1f7eb2b4eef349a37aad4c2e75f38ee8fbc4c"
+      },
+      "fileExists": true
+    },
+    {
+      "name": "telemetry-timeout",
+      "ok": true,
+      "reason": "TRAINING_TIMEOUT",
+      "telemetry": {
+        "status": "validated",
+        "peakReservedGib": 3.8,
+        "capturedAtUtc": "2026-11-27T10:00:00.000Z",
+        "sha256": "569c73481a58ef835d57a1ffadb1f7eb2b4eef349a37aad4c2e75f38ee8fbc4c"
+      },
+      "fileExists": true
+    },
+    {
+      "name": "telemetry-cancel",
+      "ok": true,
+      "reason": "CANCELLED",
+      "telemetry": {
+        "status": "validated",
+        "peakReservedGib": 3.8,
+        "capturedAtUtc": "2026-11-27T10:00:00.000Z",
+        "sha256": "569c73481a58ef835d57a1ffadb1f7eb2b4eef349a37aad4c2e75f38ee8fbc4c"
+      },
+      "fileExists": true
+    },
+    {
+      "name": "telemetry-invalid-fails-closed",
+      "ok": true,
+      "telemetry": {
+        "status": "validation-failed",
+        "peakReservedGib": null,
+        "failureCode": "TELEMETRY_INVALID"
+      },
+      "errorFileExists": true,
+      "validatedFileExists": false
+    },
+    {
+      "name": "event-bounds-rotation-replay",
+      "ok": true,
+      "retainedEvents": 6,
+      "retainedBytes": 1409,
+      "droppedEvents": 6,
+      "segments": 3,
+      "diskBytes": 1409,
+      "replaySequences": [
+        11,
+        12
+      ]
+    },
+    {
+      "name": "live-event-crash-window",
+      "ok": true,
+      "finding": "D2-R1-A01",
+      "deliveredSequence": 1,
+      "metaExistsBeforeFlush": false,
+      "restartedLastSequence": 0,
+      "reconnectCursor": 1,
+      "cursorError": "EVENT_CURSOR_INVALID"
+    },
+    {
+      "name": "sse-backpressure-disconnect",
+      "ok": true,
+      "waitingForDrain": true,
+      "settledAfterClose": true,
+      "drainListenersAfterClose": 0
+    }
+  ]
+}

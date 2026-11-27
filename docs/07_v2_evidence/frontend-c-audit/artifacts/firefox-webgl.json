@@ -1,0 +1,11 @@
+{
+  "measuredAtUtc": "2026-11-27T03:44:53.868Z",
+  "browser": "135.0",
+  "webgl": {
+    "available": false
+  },
+  "home2DPressed": "true",
+  "errors": [],
+  "status": "PENDING",
+  "note": "Firefox real WebGL remains environment-PENDING; only 2D fallback was exercised."
+}

@@ -1,0 +1,2 @@
+61bd32dd231db959dd515ffb7510274cf75f4b51c67b66e14d9b1fd64fcd9468  src/components/MemoryBar.tsx
+6f8869a8ab010f3b13e445a1a13ac5f0658e4121245d612f85a48b0a051232d8  tests/e2e/app.spec.ts

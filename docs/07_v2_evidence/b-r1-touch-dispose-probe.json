@@ -1,0 +1,154 @@
+{
+  "toolbar": [
+    {
+      "name": "3D 解剖",
+      "rect": {
+        "x": 959.9375,
+        "y": 361.75,
+        "width": 63.015625,
+        "height": 44,
+        "top": 361.75,
+        "right": 1022.953125,
+        "bottom": 405.75,
+        "left": 959.9375
+      }
+    },
+    {
+      "name": "2D 标尺",
+      "rect": {
+        "x": 1025.953125,
+        "y": 361.75,
+        "width": 63.015625,
+        "height": 44,
+        "top": 361.75,
+        "right": 1088.96875,
+        "bottom": 405.75,
+        "left": 1025.953125
+      }
+    },
+    {
+      "name": "拆解视图",
+      "rect": {
+        "x": 1091.96875,
+        "y": 361.75,
+        "width": 68.015625,
+        "height": 44,
+        "top": 361.75,
+        "right": 1159.984375,
+        "bottom": 405.75,
+        "left": 1091.96875
+      }
+    },
+    {
+      "name": "重置视角",
+      "rect": {
+        "x": 1162.984375,
+        "y": 361.75,
+        "width": 68.015625,
+        "height": 44,
+        "top": 361.75,
+        "right": 1231,
+        "bottom": 405.75,
+        "left": 1162.984375
+      }
+    }
+  ],
+  "layers": [
+    {
+      "key": "sysfrag",
+      "rect": {
+        "x": 682,
+        "y": 669.10009765625,
+        "width": 104,
+        "height": 44,
+        "top": 669.10009765625,
+        "right": 786,
+        "bottom": 713.10009765625,
+        "left": 682
+      }
+    },
+    {
+      "key": "weights",
+      "rect": {
+        "x": 802,
+        "y": 654.8004150390625,
+        "width": 104,
+        "height": 44,
+        "top": 654.8004150390625,
+        "right": 906,
+        "bottom": 698.8004150390625,
+        "left": 802
+      }
+    },
+    {
+      "key": "gradopt",
+      "rect": {
+        "x": 682,
+        "y": 621.10009765625,
+        "width": 104,
+        "height": 44,
+        "top": 621.10009765625,
+        "right": 786,
+        "bottom": 665.10009765625,
+        "left": 682
+      }
+    },
+    {
+      "key": "activations",
+      "rect": {
+        "x": 802,
+        "y": 511.1685791015625,
+        "width": 104,
+        "height": 44,
+        "top": 511.1685791015625,
+        "right": 906,
+        "bottom": 555.1685791015625,
+        "left": 802
+      }
+    },
+    {
+      "key": "logits",
+      "rect": {
+        "x": 802,
+        "y": 420.75,
+        "width": 104,
+        "height": 44,
+        "top": 420.75,
+        "right": 906,
+        "bottom": 464.75,
+        "left": 802
+      }
+    }
+  ],
+  "debug": {
+    "materialColors": {
+      "sysfrag": "#5f6a7d",
+      "weights": "#64748b",
+      "gradopt": "#60a5fa",
+      "activations": "#2dd4bf",
+      "logits": "#f59e0b"
+    },
+    "resources": {
+      "geometries": 12,
+      "textures": 1
+    },
+    "floorGridGeometryRegistered": true,
+    "disposed": false,
+    "sampling": false,
+    "offscreen": false
+  },
+  "disposals": [
+    {
+      "floorGridGeometryDisposed": true,
+      "controlsDisposed": true,
+      "rendererDisposed": true,
+      "geometryCount": 12,
+      "materialCount": 13,
+      "ownedTextureCount": 0,
+      "rendererTextureCountBeforeDispose": 1
+    }
+  ],
+  "errors": [],
+  "touchPassed": true,
+  "disposePassed": true
+}

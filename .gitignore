@@ -2,6 +2,8 @@
 node_modules/
 dist/
 coverage/
+test-results/
+playwright-report/
 *.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*
@@ -22,6 +24,9 @@ python-probe/telemetry_report.json
 .env.*
 *.local
 *.log
+
+# --- 技能挂载（本机软链接，不入库）---
+.skills/
 
 # --- 编辑器 / 系统 ---
 .vscode/*

@@ -1,0 +1,228 @@
+{
+  "fileCount": 37,
+  "latestMtimeUtc": "2026-11-27T04:37:37.893744+00:00",
+  "files": [
+    {
+      "path": "backend/.env.example",
+      "bytes": 638,
+      "mtimeUtc": "2026-11-27T04:29:19.905499+00:00",
+      "sha256": "28bf16838b76be3dbe7f0f2a9cdbca6c33adc64003b918948a2d4a1ef4984630"
+    },
+    {
+      "path": "backend/.gitignore",
+      "bytes": 35,
+      "mtimeUtc": "2026-11-27T01:49:03.359816+00:00",
+      "sha256": "273eeeec68b001721ac5042e1efc7991b9d5cffcf15168e730c47c74be6464dc"
+    },
+    {
+      "path": "backend/package-lock.json",
+      "bytes": 125147,
+      "mtimeUtc": "2026-11-27T04:11:56.915874+00:00",
+      "sha256": "b12ab27543441181e5886f1855ae3d374f65a5e194615d13e11f233b127a9c7e"
+    },
+    {
+      "path": "backend/package.json",
+      "bytes": 799,
+      "mtimeUtc": "2026-11-27T04:05:20.421630+00:00",
+      "sha256": "cfef8886a5f9d999fea6a6ac91618fdf7e6657ab0c4931c341cf07cbc060a58f"
+    },
+    {
+      "path": "backend/tsconfig.json",
+      "bytes": 479,
+      "mtimeUtc": "2026-11-27T02:19:14.946489+00:00",
+      "sha256": "9f3bfcb834aab3b06c0db36ce3c35156b8604a91aa5b1e76418c85455d7ad484"
+    },
+    {
+      "path": "backend/vitest.config.ts",
+      "bytes": 248,
+      "mtimeUtc": "2026-11-27T01:49:03.101862+00:00",
+      "sha256": "bb1d5e59b2466d23c47e1b34d94527898856ef95703defc5af6e5ae69ad2c8a1"
+    },
+    {
+      "path": "backend/scripts/smoke.ts",
+      "bytes": 5477,
+      "mtimeUtc": "2026-11-27T02:22:05.408453+00:00",
+      "sha256": "bfa32339d08338103cc39f33f7a17ad142e0d10b24e0a6243063f8dd9197ba20"
+    },
+    {
+      "path": "backend/src/app.ts",
+      "bytes": 7224,
+      "mtimeUtc": "2026-11-27T04:02:32.936835+00:00",
+      "sha256": "2316c51fdde3e4c290cff5e7ddb7976af509c3e885dd4203ab18870d57d36aa1"
+    },
+    {
+      "path": "backend/src/config.ts",
+      "bytes": 5917,
+      "mtimeUtc": "2026-11-27T04:29:16.456945+00:00",
+      "sha256": "b3aa170204befb9d47856af6c02e77bd002e33852ba22c465caff28c2c17f570"
+    },
+    {
+      "path": "backend/src/responseSchemas.ts",
+      "bytes": 5754,
+      "mtimeUtc": "2026-11-27T03:59:37.213362+00:00",
+      "sha256": "421fb77cb66d4e9fea1722d87f38ff96b8a22434668894e36afc86cfd3faf7ac"
+    },
+    {
+      "path": "backend/src/schemas.ts",
+      "bytes": 9754,
+      "mtimeUtc": "2026-11-27T04:30:12.969580+00:00",
+      "sha256": "54934f9f7ea620be8930236cdf156f731d2a9bc3d23685cbc93f92a98efc15bd"
+    },
+    {
+      "path": "backend/src/server.ts",
+      "bytes": 559,
+      "mtimeUtc": "2026-11-27T01:52:56.239607+00:00",
+      "sha256": "ade547a8e8b903658340ce1a5a81c6868f25615c9daf8631125695f61ffda0a3"
+    },
+    {
+      "path": "backend/src/adapters/core.ts",
+      "bytes": 7193,
+      "mtimeUtc": "2026-11-27T04:30:40.453142+00:00",
+      "sha256": "9b2ef6ad31896e4bd20651cf3b0b83899eeb3df6f0f6c12b1656e3baef94f550"
+    },
+    {
+      "path": "backend/src/adapters/probe.ts",
+      "bytes": 4843,
+      "mtimeUtc": "2026-11-27T04:01:38.631860+00:00",
+      "sha256": "47200dfb4c017c3c0945ac3c84bfb40c8fe71a2ac540eb5af81fb5eb22dc96a7"
+    },
+    {
+      "path": "backend/src/domain/analysis.ts",
+      "bytes": 553,
+      "mtimeUtc": "2026-11-27T01:55:58.846266+00:00",
+      "sha256": "03193c9fc6a0ceb8dc0ca11d7404e139b02f83acde33f1935888951be5086250"
+    },
+    {
+      "path": "backend/src/domain/artifacts.ts",
+      "bytes": 6301,
+      "mtimeUtc": "2026-11-27T04:34:52.988620+00:00",
+      "sha256": "96eda6917e90a4b9439bd2aa57c77b5f0ecafdaf30db79087561d1ec3e19f214"
+    },
+    {
+      "path": "backend/src/domain/datasets.ts",
+      "bytes": 9647,
+      "mtimeUtc": "2026-11-27T02:00:48.430661+00:00",
+      "sha256": "660854b32f9327bc3d07ffda0c4ce66e76dca1d57fff25f11aa9764ea0ade7c0"
+    },
+    {
+      "path": "backend/src/domain/jobs.ts",
+      "bytes": 10964,
+      "mtimeUtc": "2026-11-27T04:30:30.486750+00:00",
+      "sha256": "b6172685bfc16fbfc213641fad52994da0272456619a68a80f4254d917039728"
+    },
+    {
+      "path": "backend/src/domain/models.ts",
+      "bytes": 2183,
+      "mtimeUtc": "2026-11-27T03:56:47.927885+00:00",
+      "sha256": "91589d5565df488a10285d8666b599076b8de13f8972f0a35b2e47dd0f04dc95"
+    },
+    {
+      "path": "backend/src/domain/telemetry.ts",
+      "bytes": 3591,
+      "mtimeUtc": "2026-11-27T04:06:16.797515+00:00",
+      "sha256": "9a1257083cdc8eb4d517c3fee298080895170e553441481294e57353e001f4bf"
+    },
+    {
+      "path": "backend/src/http/auth.ts",
+      "bytes": 1059,
+      "mtimeUtc": "2026-11-27T01:50:11.179112+00:00",
+      "sha256": "ad67a61158da62fecf4b927fdd886d449dd8daeaa252567391922e111a0bbc48"
+    },
+    {
+      "path": "backend/src/http/errors.ts",
+      "bytes": 3448,
+      "mtimeUtc": "2026-11-27T02:23:23.227387+00:00",
+      "sha256": "9b68050aa9f7a1f217e65b42cc165a65e6b5e3ed9116e7222de750da7226bc3c"
+    },
+    {
+      "path": "backend/src/orchestration/events.ts",
+      "bytes": 5563,
+      "mtimeUtc": "2026-11-27T04:32:05.633275+00:00",
+      "sha256": "49956309a6e3959dcdf27545578950f3fb9d6baac522c5525ad3f581052c1141"
+    },
+    {
+      "path": "backend/src/orchestration/jobStore.ts",
+      "bytes": 17227,
+      "mtimeUtc": "2026-11-27T04:37:37.893744+00:00",
+      "sha256": "b85902ff1f899e5af8e776745bda1edf3daf7dd87d5eca1e74e509581030924f"
+    },
+    {
+      "path": "backend/src/orchestration/stateMachine.ts",
+      "bytes": 739,
+      "mtimeUtc": "2026-11-27T04:31:14.747699+00:00",
+      "sha256": "48db6ff2ab368700eb06c3a446aaa7b853f2bce0039d4cf408772190ef3ac8ad"
+    },
+    {
+      "path": "backend/src/orchestration/runner/processRunner.ts",
+      "bytes": 8360,
+      "mtimeUtc": "2026-11-27T04:33:12.500494+00:00",
+      "sha256": "1f8889e37cad9547205d35bdd5e7170eb01c59e3c59a4cbc65a66e155a36e4c9"
+    },
+    {
+      "path": "backend/src/security/jsonDepth.ts",
+      "bytes": 1152,
+      "mtimeUtc": "2026-11-27T04:02:32.561235+00:00",
+      "sha256": "997e83ae7c143ed14dfca93e5e3116826b5adb3f9734907c0f4dc695bd54c34a"
+    },
+    {
+      "path": "backend/src/security/network.ts",
+      "bytes": 3451,
+      "mtimeUtc": "2026-11-27T03:56:47.813320+00:00",
+      "sha256": "1c51870753e74a796eded19f830cd180f4f2ca2d2ebbbc7c35385a7e1a34d4d1"
+    },
+    {
+      "path": "backend/src/security/paths.ts",
+      "bytes": 3632,
+      "mtimeUtc": "2026-11-27T04:01:06.037625+00:00",
+      "sha256": "863dfa99653b1e5eb931675ef1ddb491af7aa6041690656ec9245bdfa554cb21"
+    },
+    {
+      "path": "backend/src/security/redaction.ts",
+      "bytes": 917,
+      "mtimeUtc": "2026-11-27T04:32:09.576442+00:00",
+      "sha256": "1b1053d8e920f1f266fb028b2046662295238e1272a8566de1cc7bcecfc77972"
+    },
+    {
+      "path": "backend/src/storage/atomicWrite.ts",
+      "bytes": 1652,
+      "mtimeUtc": "2026-11-27T04:06:16.669860+00:00",
+      "sha256": "7c5e9565460d791d79cd069936c1efc44cabef6cddd5400cd96cc413ae0a8cdc"
+    },
+    {
+      "path": "backend/test/datasets.test.ts",
+      "bytes": 12596,
+      "mtimeUtc": "2026-11-27T03:57:20.405464+00:00",
+      "sha256": "8621ccf199721061201a20cc0caddd680788699bbe172fa41e0f5fe29b65791a"
+    },
+    {
+      "path": "backend/test/fixtures.ts",
+      "bytes": 5790,
+      "mtimeUtc": "2026-11-27T01:58:11.727638+00:00",
+      "sha256": "26f68c0cbfac06fe519433fc5fbc98782b976025af9e228d53d5a5e62c92c7c0"
+    },
+    {
+      "path": "backend/test/integration.test.ts",
+      "bytes": 24058,
+      "mtimeUtc": "2026-11-27T04:00:18.998299+00:00",
+      "sha256": "fc11d58b0bcdb646a3b4cb555fcb3a0020f74c3f4a6fed0b254b1de6c54fd742"
+    },
+    {
+      "path": "backend/test/jobs.test.ts",
+      "bytes": 11781,
+      "mtimeUtc": "2026-11-27T03:57:20.565038+00:00",
+      "sha256": "74d4b29e29d57775918199e91445b2bfef05482da4e6d8eae92ffa5fed76a6d2"
+    },
+    {
+      "path": "backend/test/r1-security.test.ts",
+      "bytes": 13448,
+      "mtimeUtc": "2026-11-27T04:06:17.349317+00:00",
+      "sha256": "9c4c79f8ebf48407d624d67435b993a0417ca4cf718b82f711ef9daf03b8aa56"
+    },
+    {
+      "path": "backend/test/security.test.ts",
+      "bytes": 16365,
+      "mtimeUtc": "2026-11-27T04:00:19.158154+00:00",
+      "sha256": "e8742139535c1327a289d5d400efc662a6520652001fd3a7c6ac511e4041e129"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "url": "http://127.0.0.1:4174/?viewpoint=iso#/sandbox?scenario=32k",
+  "capturedAt": "2026-11-27T04:15:07.891Z",
+  "captures": [
+    {
+      "theme": "light",
+      "viewpoint": "front",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-front.png",
+      "weightsTransform": "transform: translate3d(500px, 246.936px, 0px) translate(-50%, -50%); visibility: visible;",
+      "materialColors": {
+        "sysfrag": "#5f6a7d",
+        "weights": "#64748b",
+        "gradopt": "#60a5fa",
+        "activations": "#2dd4bf",
+        "logits": "#f59e0b"
+      },
+      "scrollWidth": 1280
+    },
+    {
+      "theme": "light",
+      "viewpoint": "iso",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "light-iso.png",
+      "weightsTransform": "transform: translate3d(500px, 256.05px, 0px) translate(-50%, -50%); visibility: visible;",
+      "materialColors": {
+        "sysfrag": "#5f6a7d",
+        "weights": "#64748b",
+        "gradopt": "#60a5fa",
+        "activations": "#2dd4bf",
+        "logits": "#f59e0b"
+      },
+      "scrollWidth": 1280
+    },
+    {
+      "theme": "light",
+      "viewpoint": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "light-mobile.png",
+      "weightsTransform": "transform: translate3d(204px, 267.16px, 0px) translate(-50%, -50%); visibility: visible;",
+      "materialColors": {
+        "sysfrag": "#5f6a7d",
+        "weights": "#64748b",
+        "gradopt": "#60a5fa",
+        "activations": "#2dd4bf",
+        "logits": "#f59e0b"
+      },
+      "scrollWidth": 390
+    },
+    {
+      "theme": "dark",
+      "viewpoint": "front",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "dark-front.png",
+      "weightsTransform": "transform: translate3d(500px, 246.936px, 0px) translate(-50%, -50%); visibility: visible;",
+      "materialColors": {
+        "sysfrag": "#8b93a0",
+        "weights": "#94a3b8",
+        "gradopt": "#93c5fd",
+        "activations": "#5eead4",
+        "logits": "#fcd34d"
+      },
+      "scrollWidth": 1280
+    },
+    {
+      "theme": "dark",
+      "viewpoint": "iso",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "file": "dark-iso.png",
+      "weightsTransform": "transform: translate3d(500px, 256.05px, 0px) translate(-50%, -50%); visibility: visible;",
+      "materialColors": {
+        "sysfrag": "#8b93a0",
+        "weights": "#94a3b8",
+        "gradopt": "#93c5fd",
+        "activations": "#5eead4",
+        "logits": "#fcd34d"
+      },
+      "scrollWidth": 1280
+    },
+    {
+      "theme": "dark",
+      "viewpoint": "mobile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "file": "dark-mobile.png",
+      "weightsTransform": "transform: translate3d(204px, 267.16px, 0px) translate(-50%, -50%); visibility: visible;",
+      "materialColors": {
+        "sysfrag": "#8b93a0",
+        "weights": "#94a3b8",
+        "gradopt": "#93c5fd",
+        "activations": "#5eead4",
+        "logits": "#fcd34d"
+      },
+      "scrollWidth": 390
+    }
+  ],
+  "consoleErrors": 0
+}

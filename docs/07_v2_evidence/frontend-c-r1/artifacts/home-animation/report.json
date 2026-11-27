@@ -1,0 +1,144 @@
+{
+  "measuredAtUtc": "2026-11-27T04:04:59.252Z",
+  "expected": {
+    "before": "197",
+    "after": "11.66"
+  },
+  "observations": [
+    {
+      "buttonName": "32K",
+      "expectedValue": "197",
+      "frames": [
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        },
+        {
+          "state": "oom",
+          "value": 197,
+          "capacity": 16
+        }
+      ],
+      "contradictionFrames": 0
+    },
+    {
+      "buttonName": "一键瘦身后",
+      "expectedValue": "11.66",
+      "frames": [
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        },
+        {
+          "state": "safe",
+          "value": 11.66,
+          "capacity": 16
+        }
+      ],
+      "contradictionFrames": 0
+    }
+  ],
+  "status": "PASS"
+}

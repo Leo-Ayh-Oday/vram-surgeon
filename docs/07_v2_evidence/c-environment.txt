@@ -1,0 +1,11 @@
+VRAM Surgeon v2 baton C evidence environment
+Date: 2026-11-27
+Node: v18.19.1
+npm: 9.2.0
+Playwright: 1.51.1
+Chromium: 134.0.6998.35
+Firefox: 135.0
+OS: Linux 6.6.87.2-microsoft-standard-WSL2 x64
+CPU count: 16
+Performance data: local laboratory data, not field CWV
+Firefox WebGL: unavailable driver; 2D fallback only

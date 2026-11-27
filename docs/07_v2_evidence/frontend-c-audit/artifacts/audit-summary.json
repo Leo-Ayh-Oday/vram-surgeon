@@ -1,0 +1,64 @@
+{
+  "audit": "VRAM Surgeon v2 baton C independent frontend audit",
+  "auditedAtUtc": "2026-11-27T03:47:00Z",
+  "verdict": "RETURN",
+  "reportPath": "docs/15_FRONTEND_C_AUDIT.md",
+  "findingCount": 3,
+  "findings": [
+    {
+      "id": "V2-C-A01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "summary": "Home status badge and animated number are temporarily inconsistent; formal screenshots captured non-final interpolated values."
+    },
+    {
+      "id": "V2-C-A02",
+      "severity": "LOW",
+      "status": "OPEN",
+      "summary": "Workbench isolation E2E navigates through scenario=8g and can be masked by scenario reset."
+    },
+    {
+      "id": "V2-C-A03",
+      "severity": "LOW",
+      "status": "OPEN",
+      "summary": "axe audit script exits nonzero only for critical/serious violations instead of all violations."
+    }
+  ],
+  "gates": {
+    "automated": "PASS",
+    "security": "PASS",
+    "performance": "PASS",
+    "evidence": "RETURN",
+    "environment": "PENDING"
+  },
+  "keyResults": {
+    "typecheck": "PASS",
+    "unit": "107/107",
+    "coreUnit": "42/42",
+    "build": "PASS",
+    "e2e": "86/86",
+    "r04Repeat3": "6/6",
+    "r04Mutations": "x and scaleX killed; restored 2/2",
+    "axe": "20 scans, 0 violations",
+    "touch": "10 scans, 0 failures",
+    "offlineRehearsal": "6/6, 0 external requests",
+    "inpMs": 32,
+    "lcpMs": 288,
+    "cls": 0.0004875518798828125,
+    "eagerGzipBytes": 214781,
+    "fpsMedian": 59.88023952095874,
+    "drawCallsPeak": 11,
+    "trianglesPeak": 614,
+    "consoleErrors": 0,
+    "idleRafStarts": 0,
+    "core13Frozen": true,
+    "backendUnchangedDuringAudit": true
+  },
+  "environmentPending": [
+    "Firefox real WebGL",
+    "BL-01 HF primary endpoint",
+    "BL-02 native directory picker",
+    "Real GPU calibration"
+  ],
+  "jointSealingAllowed": false
+}

@@ -1,0 +1,15 @@
+{
+  "beforeCount": 37,
+  "afterCount": 40,
+  "added": [
+    "backend/src/domain/repair.ts",
+    "backend/src/http/sse.ts",
+    "backend/src/orchestration/coordinator.ts"
+  ],
+  "removed": [],
+  "changed": [
+    "backend/src/app.ts",
+    "backend/src/responseSchemas.ts"
+  ],
+  "unchangedDuringC R1Audit": false
+}

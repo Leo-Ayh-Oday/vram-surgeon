@@ -1,0 +1,36 @@
+{
+  "fileCount": 37,
+  "unchangedSinceOriginalAudit": false,
+  "added": [
+    "backend/src/domain/artifacts.ts",
+    "backend/src/orchestration/events.ts",
+    "backend/src/orchestration/jobStore.ts",
+    "backend/src/orchestration/runner/processRunner.ts",
+    "backend/src/orchestration/stateMachine.ts",
+    "backend/src/responseSchemas.ts",
+    "backend/src/security/jsonDepth.ts",
+    "backend/test/r1-security.test.ts"
+  ],
+  "removed": [],
+  "changed": [
+    "backend/.env.example",
+    "backend/package-lock.json",
+    "backend/package.json",
+    "backend/src/adapters/core.ts",
+    "backend/src/adapters/probe.ts",
+    "backend/src/app.ts",
+    "backend/src/config.ts",
+    "backend/src/domain/jobs.ts",
+    "backend/src/domain/models.ts",
+    "backend/src/domain/telemetry.ts",
+    "backend/src/schemas.ts",
+    "backend/src/security/network.ts",
+    "backend/src/security/paths.ts",
+    "backend/src/security/redaction.ts",
+    "backend/src/storage/atomicWrite.ts",
+    "backend/test/datasets.test.ts",
+    "backend/test/integration.test.ts",
+    "backend/test/jobs.test.ts",
+    "backend/test/security.test.ts"
+  ]
+}

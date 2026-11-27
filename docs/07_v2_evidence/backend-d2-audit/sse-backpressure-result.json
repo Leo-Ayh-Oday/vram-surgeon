@@ -1,0 +1,8 @@
+{
+  "name": "sse-disconnect-while-backpressured",
+  "finding": "D2-A03",
+  "waitingForDrain": true,
+  "pendingAfterDisconnect": true,
+  "settledAfterSyntheticDrain": true,
+  "interpretation": "close() ends the response but does not resolve the pending drain wait; absent a later drain event the handler remains suspended."
+}

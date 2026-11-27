@@ -1,0 +1,56 @@
+{
+  "node": "v22.23.5",
+  "realRunner": true,
+  "fakeRunner": false,
+  "passed": 3,
+  "total": 3,
+  "results": [
+    {
+      "name": "publish-only-after-durable-flush",
+      "ok": true,
+      "beforeFlush": {
+        "published": [],
+        "metaExists": false
+      },
+      "afterFlush": {
+        "published": [
+          1
+        ],
+        "metaAtPublish": [
+          1
+        ],
+        "metaLastSequence": 1
+      }
+    },
+    {
+      "name": "unpublished-batch-not-client-referenced",
+      "ok": true,
+      "publishedCount": 1,
+      "restartedLastSequence": 1,
+      "unpublishedSequence": 2,
+      "unpublishedCursorError": "EVENT_CURSOR_INVALID",
+      "note": "sequence 2 was never published; only an invalid client cursor can reference it"
+    },
+    {
+      "name": "real-live-sigkill-last-event-id-reconnect",
+      "ok": true,
+      "deliveredSequence": 5,
+      "metaLastSequenceAtDelivery": 5,
+      "recoveryIds": [
+        6
+      ],
+      "retryIds": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "finalLastSequence": 11,
+      "cursorError": false,
+      "sequenceReused": false,
+      "sequenceSkipped": false,
+      "recoveredReason": "PROCESS_LOST"
+    }
+  ]
+}

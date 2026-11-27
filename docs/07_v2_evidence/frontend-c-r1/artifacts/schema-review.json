@@ -1,0 +1,22 @@
+{
+  "requiredFieldsPresent": true,
+  "runtimeNumbersMeasured": true,
+  "screenshotsExist": true,
+  "stateScreenshotCount": 18,
+  "viewpointScreenshotCount": 6,
+  "homeCoreValues": {
+    "before32k": "197",
+    "after32k": "11.66"
+  },
+  "scriptsExist": true,
+  "validatorIsStructuralOnly": true,
+  "manualFieldCheck": {
+    "scene": true,
+    "assets": true,
+    "runtime": true,
+    "fallback": true,
+    "screenshots": true,
+    "verdict": true
+  },
+  "passed": true
+}

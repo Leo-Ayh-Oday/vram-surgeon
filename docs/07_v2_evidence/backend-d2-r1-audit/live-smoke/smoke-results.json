@@ -1,0 +1,228 @@
+{
+  "node": "v22.23.5",
+  "openapi": "3.1.0",
+  "runner": "real-spawn-python-process",
+  "fakeRunner": false,
+  "processSmoke": "PASS",
+  "realGpuTraining": "PENDING_NO_CUDA_AND_NO_WINDOWS",
+  "windowsProcessTree": "PENDING_REAL_WINDOWS",
+  "configuredPython": "/run/user/1000/qoder-remote-worker-OsgX9S/vram-surgeon-integration-zSoFK7/Python 运行时/python3",
+  "scriptName": "真实 smoke 脚本.py",
+  "jobId": "ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2",
+  "terminalStatus": "succeeded",
+  "telemetryStatus": "not-reported",
+  "auditEntries": 6,
+  "eventBounds": {
+    "retainedEvents": 242,
+    "retainedBytes": 40279,
+    "droppedEvents": 256,
+    "segments": 4,
+    "diskBytes": 40279,
+    "maxEvents": 256,
+    "maxBytes": 262144
+  },
+  "failedTelemetry": {
+    "exitCode": 7,
+    "reasonCode": "TRAINING_EXIT_NONZERO",
+    "telemetry": {
+      "status": "validated",
+      "peakReservedGib": 3.8,
+      "capturedAtUtc": "2026-11-27T10:00:00.000Z",
+      "sha256": "569c73481a58ef835d57a1ffadb1f7eb2b4eef349a37aad4c2e75f38ee8fbc4c"
+    },
+    "fileExists": true,
+    "evidence": "fixture-schema-only-not-real-gpu"
+  },
+  "results": [
+    {
+      "endpoint": "/health",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/openapi.json",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/datasets/scan",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2/events",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2/start",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2/start",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2/artifacts",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2/artifacts/download",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/repair/preview",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2/cancel",
+      "status": 409,
+      "ok": true,
+      "code": "INVALID_JOB_STATE"
+    },
+    {
+      "endpoint": "/v1/jobs/ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2/retry",
+      "status": 409,
+      "ok": true,
+      "code": "INVALID_JOB_STATE"
+    },
+    {
+      "endpoint": "/v1/jobs/ca31d93b-47d4-4ad8-a7d0-0b5b4d0057c2/artifacts/download?artifactId=..%2Fsecret",
+      "status": 400,
+      "ok": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "/v1/jobs/00000000-0000-4000-8000-000000000000/start",
+      "status": 404,
+      "ok": true,
+      "code": "JOB_NOT_FOUND"
+    },
+    {
+      "endpoint": "unauthorized-start",
+      "status": 401,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 400,
+      "ok": true,
+      "code": "VALIDATION_ERROR"
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/9fc30233-3938-482d-87dc-95ad6bbd1338/start",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/9fc30233-3938-482d-87dc-95ad6bbd1338/cancel",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/9fc30233-3938-482d-87dc-95ad6bbd1338/cancel",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/9fc30233-3938-482d-87dc-95ad6bbd1338/retry",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/d4ac95d5-c1b9-40f6-9e46-448132185f79/start",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/repair/preview",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/repair/apply",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/7d5ac273-9008-4060-8e9b-4e56e8e6b820/start",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/5a1b1b09-50dd-4275-8c3e-829ab79c5e10/start",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/8e608ac4-5a3d-4acd-bff0-bed3c8c0d552/start",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/db360261-42c8-4444-9717-a31bf4d323ae/start",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/0ee1dafe-9a91-44f5-ad22-7e9525b8301e/start",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/db360261-42c8-4444-9717-a31bf4d323ae/cancel",
+      "status": 200,
+      "ok": true
+    }
+  ]
+}

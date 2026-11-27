@@ -1,0 +1,99 @@
+{
+  "scene": {
+    "adapter": "threejs",
+    "recipe": "spatial-dashboard + exploded-view",
+    "files": [
+      "src/components/VramChamber3D/chamberEngine.ts",
+      "src/components/VramChamber3D/VramChamber3D.tsx",
+      "src/components/VramChamber3D/VramChamber3D.module.css",
+      "src/pages/SandboxPage.tsx",
+      "src/pages/SandboxPage.module.css",
+      "scripts/collect-webgl-metrics.mjs",
+      "scripts/capture-viewpoints.mjs",
+      "scripts/probe-dispose.mjs"
+    ]
+  },
+  "assets": [],
+  "runtime": {
+    "browser": "chromium-headless",
+    "viewport": "1280x800",
+    "fpsMedian": 59.88023952095874,
+    "drawCallsPeak": 11,
+    "trianglesPeak": 614,
+    "textureMemoryMb": 0,
+    "consoleErrors": 0
+  },
+  "fallback": {
+    "mobile": "reduced-scene",
+    "reducedMotion": "static-camera",
+    "webglFailure": "MemoryBar"
+  },
+  "screenshots": [
+    "docs/07_v2_evidence/b-r2-viewpoints/light-front.png",
+    "docs/07_v2_evidence/b-r2-viewpoints/light-iso.png",
+    "docs/07_v2_evidence/b-r2-viewpoints/light-mobile.png",
+    "docs/07_v2_evidence/b-r2-viewpoints/dark-front.png",
+    "docs/07_v2_evidence/b-r2-viewpoints/dark-iso.png",
+    "docs/07_v2_evidence/b-r2-viewpoints/dark-mobile.png"
+  ],
+  "verdict": "REVIEW",
+  "notes": "B-R2 只关闭 3D 首屏 CTA、dispose 直接探测和 Firefox S6 脉冲稳定性。所有数值来自真实布局、资源方法调用、renderer.info/rAF 或核心派生状态。",
+  "repairs": {
+    "R08": {
+      "status": "FIXED-PENDING-REVIEW",
+      "viewport": "1280x800",
+      "healCtaBottom": 370.3,
+      "readoutBottom": 385.3,
+      "touchMinimum": "44x44",
+      "artifact": "docs/07_v2_evidence/logs/b-r2-cockpit-regression.log"
+    },
+    "R09": {
+      "status": "FIXED-PENDING-REVIEW",
+      "probe": "scripts/probe-dispose.mjs",
+      "calls": {
+        "floorGridGeometry": 1,
+        "geometry": 1,
+        "material": 1,
+        "controls": 1,
+        "renderer": 1,
+        "ownedTextureCount": 0
+      },
+      "floorGridMutation": "failed: floorGridGeometry=0",
+      "geometryMutation": "failed: floorGridGeometry=0, geometry=0",
+      "restoredSha": "docs/07_v2_evidence/logs/b-r2-dispose-restoration-sha256.log",
+      "artifact": "docs/07_v2_evidence/b-r2-dispose-probe.json"
+    },
+    "R10": {
+      "status": "FIXED-PENDING-REVIEW",
+      "assertion": "new animation startTime > first startTime and >= step request time - 2ms; duration=600, playState=running, settled=[]",
+      "firefoxRepeat5": "5/5",
+      "firefoxChamberSuite": "11/11",
+      "fullE2E": "76/76",
+      "artifact": "docs/07_v2_evidence/logs/b-r2-firefox-pulse-repeat5.log"
+    }
+  },
+  "measurement": {
+    "metricsScript": "node scripts/collect-webgl-metrics.mjs",
+    "captureScript": "node scripts/capture-viewpoints.mjs",
+    "renderedFrames": 181,
+    "durationMs": 3009.899999988079,
+    "idleRafStarts": 0
+  },
+  "budgets": {
+    "fpsMedianMin": 55,
+    "drawCallsPeakMax": 60,
+    "trianglesPeakMax": 30000,
+    "consoleErrorsMax": 0,
+    "idleRafStartsMax": 0,
+    "eagerGzipBytes": 212646,
+    "eagerGzipBytesMax": 307200,
+    "threeVendorLazy": true
+  },
+  "manualSchemaReview": {
+    "requiredFieldsPresent": true,
+    "runtimeNumbersMeasured": true,
+    "screenshotsExist": true,
+    "scriptsExist": true,
+    "validatorIsStructuralOnly": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "measuredAtUtc": "2026-11-27T03:43:50.316Z",
+  "observations": [
+    {
+      "state": "32K-before",
+      "badge": "overflow",
+      "immediate": "125",
+      "settled": "197"
+    },
+    {
+      "state": "32K-after",
+      "badge": "safe",
+      "immediate": "196",
+      "settled": "11.66"
+    }
+  ],
+  "transientContradiction": true,
+  "status": "OBSERVED"
+}

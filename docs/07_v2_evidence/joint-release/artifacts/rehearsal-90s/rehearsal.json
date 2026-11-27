@@ -1,0 +1,115 @@
+{
+  "measuredAtUtc": "2026-11-27T09:50:09.032Z",
+  "environment": {
+    "node": "v18.19.1",
+    "platform": "linux",
+    "browser": "134.0.6998.35",
+    "viewport": "1280x800"
+  },
+  "baseUrl": "http://127.0.0.1:4174",
+  "backendUrl": "http://127.0.0.1:4178",
+  "durationMs": 90002,
+  "targetDurationMs": 90000,
+  "homeCoreValues": {
+    "before32k": "197",
+    "after32k": "11.66"
+  },
+  "offline": true,
+  "realGpuTraining": "PENDING",
+  "blockedRequests": [],
+  "backendRequests": [
+    {
+      "path": "/health",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/v1/openapi.json",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/v1/analyze",
+      "status": 401,
+      "ok": true
+    },
+    {
+      "path": "/v1/analyze",
+      "status": 403,
+      "ok": true
+    },
+    {
+      "path": "/v1/analyze",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "path": "/v1/models/parse",
+      "status": 403,
+      "ok": true
+    },
+    {
+      "path": "/v1/telemetry/probe",
+      "status": 503,
+      "ok": true
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "backendExternalRequests": [],
+  "browserErrors": [],
+  "steps": [
+    {
+      "name": "joint backend health OpenAPI token CORS analysis and offline semantics",
+      "status": "PASS",
+      "startsAtMs": 13,
+      "durationMs": 1470
+    },
+    {
+      "name": "home 32K overflow and local heal preview",
+      "status": "PASS",
+      "startsAtMs": 7008,
+      "durationMs": 5975
+    },
+    {
+      "name": "sandbox 3D exploded view and formula drawer",
+      "status": "PASS",
+      "startsAtMs": 20002,
+      "durationMs": 3472
+    },
+    {
+      "name": "slider, heal pause, single step, and restore",
+      "status": "PASS",
+      "startsAtMs": 32001,
+      "durationMs": 538
+    },
+    {
+      "name": "fragmentation diagnosis and repair handoff",
+      "status": "PASS",
+      "startsAtMs": 44001,
+      "durationMs": 4622
+    },
+    {
+      "name": "four export artifacts and owned YAML round trip",
+      "status": "PASS",
+      "startsAtMs": 58001,
+      "durationMs": 1933
+    },
+    {
+      "name": "MOCK telemetry pairing and configuration invalidation",
+      "status": "PASS",
+      "startsAtMs": 72001,
+      "durationMs": 2188
+    },
+    {
+      "name": "joint final health and persistent offline boundary",
+      "status": "PASS",
+      "startsAtMs": 85001,
+      "durationMs": 11
+    }
+  ],
+  "status": "PASS"
+}

@@ -1,0 +1,51 @@
+{
+  "measuredAtUtc": "2026-11-27T04:34:12.856Z",
+  "environment": {
+    "node": "v18.19.1",
+    "platform": "linux",
+    "browser": "134.0.6998.35"
+  },
+  "viewports": [
+    "1280x800",
+    "390x844"
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "states": [
+    "home-32k",
+    "home-healed",
+    "sandbox-8g",
+    "sandbox-32k",
+    "sandbox-healed",
+    "sandbox-exploded",
+    "diagnose-fragmentation"
+  ],
+  "homeCoreValues": {
+    "before32k": "197",
+    "after32k": "11.66"
+  },
+  "screenshots": [
+    "diagnose-fragmentation-dark-1280x800.png",
+    "diagnose-fragmentation-light-1280x800.png",
+    "diagnose-fragmentation-light-390x844.png",
+    "home-32k-dark-1280x800.png",
+    "home-32k-light-1280x800.png",
+    "home-32k-light-390x844.png",
+    "home-healed-dark-1280x800.png",
+    "home-healed-light-1280x800.png",
+    "sandbox-32k-dark-1280x800.png",
+    "sandbox-32k-light-1280x800.png",
+    "sandbox-32k-light-390x844.png",
+    "sandbox-8g-dark-1280x800.png",
+    "sandbox-8g-light-1280x800.png",
+    "sandbox-8g-light-390x844.png",
+    "sandbox-exploded-dark-1280x800.png",
+    "sandbox-exploded-light-1280x800.png",
+    "sandbox-healed-dark-1280x800.png",
+    "sandbox-healed-light-1280x800.png"
+  ],
+  "browserErrors": [],
+  "status": "PASS"
+}

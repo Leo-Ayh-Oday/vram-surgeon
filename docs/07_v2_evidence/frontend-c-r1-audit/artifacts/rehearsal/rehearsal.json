@@ -1,0 +1,50 @@
+{
+  "measuredAtUtc": "2026-11-27T04:33:43.446Z",
+  "environment": {
+    "node": "v18.19.1",
+    "platform": "linux",
+    "browser": "134.0.6998.35",
+    "viewport": "1280x800"
+  },
+  "baseUrl": "http://127.0.0.1:4174",
+  "homeCoreValues": {
+    "before32k": "197",
+    "after32k": "11.66"
+  },
+  "offline": true,
+  "blockedRequests": [],
+  "browserErrors": [],
+  "steps": [
+    {
+      "name": "home 32K overflow and local heal preview",
+      "status": "PASS",
+      "durationMs": 2237
+    },
+    {
+      "name": "sandbox 3D exploded view and formula drawer",
+      "status": "PASS",
+      "durationMs": 2384
+    },
+    {
+      "name": "slider, heal pause, single step, and restore",
+      "status": "PASS",
+      "durationMs": 494
+    },
+    {
+      "name": "fragmentation diagnosis and repair handoff",
+      "status": "PASS",
+      "durationMs": 4292
+    },
+    {
+      "name": "four export artifacts and owned YAML round trip",
+      "status": "PASS",
+      "durationMs": 1743
+    },
+    {
+      "name": "MOCK telemetry pairing and configuration invalidation",
+      "status": "PASS",
+      "durationMs": 2015
+    }
+  ],
+  "status": "PASS"
+}

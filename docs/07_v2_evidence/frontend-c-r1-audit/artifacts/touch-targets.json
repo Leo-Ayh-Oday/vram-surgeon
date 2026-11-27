@@ -1,0 +1,63 @@
+{
+  "measuredAtUtc": "2026-11-27T04:33:28.391Z",
+  "environment": {
+    "node": "v18.19.1",
+    "platform": "linux",
+    "browser": "134.0.6998.35"
+  },
+  "criterion": "visible interactive targets >=44x44 CSS px; 0.01px raster-rounding tolerance; proportional data segments excluded",
+  "scans": [
+    {
+      "viewport": "1280x800",
+      "route": "#/",
+      "failures": []
+    },
+    {
+      "viewport": "1280x800",
+      "route": "#/sandbox?scenario=8g",
+      "failures": []
+    },
+    {
+      "viewport": "1280x800",
+      "route": "#/diagnose?scenario=frag",
+      "failures": []
+    },
+    {
+      "viewport": "1280x800",
+      "route": "#/export",
+      "failures": []
+    },
+    {
+      "viewport": "1280x800",
+      "route": "#/benchmark",
+      "failures": []
+    },
+    {
+      "viewport": "390x844",
+      "route": "#/",
+      "failures": []
+    },
+    {
+      "viewport": "390x844",
+      "route": "#/sandbox?scenario=8g",
+      "failures": []
+    },
+    {
+      "viewport": "390x844",
+      "route": "#/diagnose?scenario=frag",
+      "failures": []
+    },
+    {
+      "viewport": "390x844",
+      "route": "#/export",
+      "failures": []
+    },
+    {
+      "viewport": "390x844",
+      "route": "#/benchmark",
+      "failures": []
+    }
+  ],
+  "failureCount": 0,
+  "status": "PASS"
+}

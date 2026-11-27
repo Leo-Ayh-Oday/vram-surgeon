@@ -1,0 +1,61 @@
+{
+  "measuredAtUtc": "2026-11-27T04:25:54.705Z",
+  "transitions": [
+    {
+      "label": "32K-before",
+      "frames": 30,
+      "states": [
+        "oom"
+      ],
+      "values": [
+        197
+      ],
+      "expected": "197",
+      "contradictionFrames": 0
+    },
+    {
+      "label": "32K-after",
+      "frames": 30,
+      "states": [
+        "safe"
+      ],
+      "values": [
+        11.66
+      ],
+      "expected": "11.66",
+      "contradictionFrames": 0
+    },
+    {
+      "label": "8K-after",
+      "frames": 30,
+      "states": [
+        "safe"
+      ],
+      "values": [
+        6.59
+      ],
+      "expected": "6.59",
+      "contradictionFrames": 0
+    },
+    {
+      "label": "8K-before",
+      "frames": 30,
+      "states": [
+        "oom"
+      ],
+      "values": [
+        32.84
+      ],
+      "expected": "32.84",
+      "contradictionFrames": 0
+    }
+  ],
+  "status": "PASS",
+  "workbenchIsolation": {
+    "seqLen": "3072",
+    "value": "13.89",
+    "route": "#/sandbox",
+    "passed": true
+  },
+  "errors": []
+}

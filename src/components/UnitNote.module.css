@@ -1,0 +1,6 @@
+.note {
+  margin-top: 8px;
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}

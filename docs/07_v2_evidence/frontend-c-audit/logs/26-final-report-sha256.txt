@@ -1,0 +1,2 @@
+3fa86e17983066c19cff6c7cf4d190d40da137e01113edfa62a7c261596fe5c9  docs/15_FRONTEND_C_AUDIT.md
+4db09cab612be851a6c9175b13c0991f4939db358375107ffb747cbc726b24ab  docs/07_v2_evidence/frontend-c-audit/artifacts/audit-summary.json

@@ -1,0 +1,44 @@
+{
+  "expectedDeps": [
+    "@fontsource/inter",
+    "@fontsource/jetbrains-mono",
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "react-dom",
+    "three",
+    "yaml"
+  ],
+  "actualDeps": [
+    "@fontsource/inter",
+    "@fontsource/jetbrains-mono",
+    "framer-motion",
+    "lucide-react",
+    "react",
+    "react-dom",
+    "three",
+    "yaml"
+  ],
+  "expectedDev": [
+    "@axe-core/playwright",
+    "@playwright/test",
+    "@types/react",
+    "@types/react-dom",
+    "@types/three",
+    "typescript",
+    "vite",
+    "vitest"
+  ],
+  "actualDev": [
+    "@axe-core/playwright",
+    "@playwright/test",
+    "@types/react",
+    "@types/react-dom",
+    "@types/three",
+    "typescript",
+    "vite",
+    "vitest"
+  ],
+  "dependenciesMatch": true,
+  "devDependenciesMatch": true
+}

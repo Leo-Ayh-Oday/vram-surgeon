@@ -1,0 +1,18 @@
+{
+  "requiredFieldsPresent": true,
+  "sceneAdapter": "threejs",
+  "assetsArray": true,
+  "runtimeNumbersMeasured": true,
+  "screenshotsExist": true,
+  "scriptsExist": true,
+  "validatorIsStructuralOnly": true,
+  "manualFieldCheck": {
+    "scene": true,
+    "assets": true,
+    "runtime": true,
+    "fallback": true,
+    "screenshots": true,
+    "verdict": true
+  },
+  "passed": true
+}

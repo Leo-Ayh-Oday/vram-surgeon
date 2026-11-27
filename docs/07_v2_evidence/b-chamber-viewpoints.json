@@ -1,0 +1,74 @@
+[
+  {
+    "theme": "light",
+    "viewpoint": "front",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "file": "docs/07_v2_evidence/b-chamber-light-front.png",
+    "capture": "viewport",
+    "weightsTransform": "transform: translate3d(500px, 246.936px, 0px) translate(-50%, -50%); visibility: visible;",
+    "scrollWidth": 1280
+  },
+  {
+    "theme": "light",
+    "viewpoint": "iso",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "file": "docs/07_v2_evidence/b-chamber-light-iso.png",
+    "capture": "viewport",
+    "weightsTransform": "transform: translate3d(500px, 256.05px, 0px) translate(-50%, -50%); visibility: visible;",
+    "scrollWidth": 1280
+  },
+  {
+    "theme": "light",
+    "viewpoint": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "file": "docs/07_v2_evidence/b-chamber-light-mobile.png",
+    "capture": "locator",
+    "weightsTransform": "transform: translate3d(204px, 267.16px, 0px) translate(-50%, -50%); visibility: visible;",
+    "scrollWidth": 390
+  },
+  {
+    "theme": "dark",
+    "viewpoint": "front",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "file": "docs/07_v2_evidence/b-chamber-dark-front.png",
+    "capture": "viewport",
+    "weightsTransform": "transform: translate3d(500px, 246.936px, 0px) translate(-50%, -50%); visibility: visible;",
+    "scrollWidth": 1280
+  },
+  {
+    "theme": "dark",
+    "viewpoint": "iso",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "file": "docs/07_v2_evidence/b-chamber-dark-iso.png",
+    "capture": "viewport",
+    "weightsTransform": "transform: translate3d(500px, 256.05px, 0px) translate(-50%, -50%); visibility: visible;",
+    "scrollWidth": 1280
+  },
+  {
+    "theme": "dark",
+    "viewpoint": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "file": "docs/07_v2_evidence/b-chamber-dark-mobile.png",
+    "capture": "locator",
+    "weightsTransform": "transform: translate3d(204px, 267.16px, 0px) translate(-50%, -50%); visibility: visible;",
+    "scrollWidth": 390
+  }
+]

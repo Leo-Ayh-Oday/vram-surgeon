@@ -1,0 +1,31 @@
+{
+  "eagerChunks": [
+    {
+      "path": "/assets/index-BcSPKeZk.js",
+      "bytes": 328509,
+      "gzipBytes": 103628
+    },
+    {
+      "path": "/assets/motion-DYabcae3.js",
+      "bytes": 180096,
+      "gzipBytes": 61422
+    },
+    {
+      "path": "/assets/icons-BVZx7dGC.js",
+      "bytes": 21060,
+      "gzipBytes": 5167
+    },
+    {
+      "path": "/assets/core-engine-Cw2MVdF7.js",
+      "bytes": 126671,
+      "gzipBytes": 42429
+    }
+  ],
+  "eagerGzipBytes": 212646,
+  "limitBytes": 307200,
+  "initialLazyRequests": [],
+  "lazyRequestsAfterClick": [
+    "http://127.0.0.1:4174/assets/VramChamber3D-GeVHTIGF.js",
+    "http://127.0.0.1:4174/assets/three-vendor-D9RAej91.js"
+  ]
+}
