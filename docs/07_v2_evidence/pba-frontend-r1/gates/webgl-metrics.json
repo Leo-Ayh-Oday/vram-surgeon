@@ -1,0 +1,27 @@
+{
+  "url": "http://127.0.0.1:4174/?viewpoint=iso#/sandbox?scenario=32k",
+  "measuredAt": "2026-11-29T08:52:11.394Z",
+  "browser": "chromium-headless",
+  "viewport": "1280x800",
+  "metrics": {
+    "fpsMedian": 59.88023952095874,
+    "drawCallsPeak": 11,
+    "trianglesPeak": 614,
+    "consoleErrors": 0,
+    "idleRafStarts": 0,
+    "renderedFrames": 181,
+    "durationMs": 3010.699999997765,
+    "viewpoint": "iso",
+    "reducedMotion": false
+  },
+  "thresholds": {
+    "fpsMedianMin": 55,
+    "drawCallsPeakMax": 60,
+    "trianglesPeakMax": 30000,
+    "consoleErrorsMax": 0,
+    "idleRafStartsMax": 0
+  },
+  "passed": true,
+  "consoleErrors": 0,
+  "consoleErrorSamples": []
+}

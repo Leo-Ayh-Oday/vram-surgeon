@@ -191,6 +191,121 @@ test('home 3D showcase is lazy, keeps a 2D fallback, and cleans up on route exit
   expect(await page.evaluate(() => Reflect.get(window, '__chamberDebug'))).toBeUndefined();
 });
 
+test('home selection stays synchronized across views, rapid switches, themes, and motion contexts', async ({
+  page,
+}) => {
+  test.setTimeout(90_000);
+  const pageErrors: string[] = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+  const contexts = [
+    { width: 1280, reducedMotion: 'no-preference', dark: false, resizeMobile: true },
+    { width: 1280, reducedMotion: 'no-preference', dark: true, resizeMobile: false },
+    { width: 390, reducedMotion: 'no-preference', dark: false, resizeMobile: false },
+    { width: 1280, reducedMotion: 'reduce', dark: false, resizeMobile: false },
+  ] as const;
+
+  for (const [index, context] of contexts.entries()) {
+    await page.setViewportSize({ width: context.width, height: 844 });
+    await page.emulateMedia({ reducedMotion: context.reducedMotion });
+    await page.goto(`/?pba-case=${index}#/`);
+    if (context.dark) {
+      await page.getByRole('button', { name: '切换到暗色主题' }).click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    }
+    const webgl = await page.evaluate(() => {
+      const canvas = document.createElement('canvas');
+      const available = Boolean(canvas.getContext('webgl2'));
+      canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();
+      return available;
+    });
+    const initially2D = context.width === 390 || context.reducedMotion === 'reduce';
+    if (initially2D) {
+      await expect(page.getByRole('button', { name: '2D 标尺', exact: true })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+    }
+
+    await page.getByRole('button', { name: '3D 解剖', exact: true }).click();
+    if (webgl) {
+      await expect(page.getByTestId('vram-chamber-3d')).toBeVisible();
+      await expect(page.locator('[data-chamber-canvas="true"]')).toHaveCount(1);
+      await page.locator('[data-chamber-layer="weights"]').click();
+      await expect(page.locator('[data-chamber-layer="weights"]')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+    } else {
+      await expect(page.getByRole('button', { name: '2D 标尺', exact: true })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      await page.locator('[data-segment="weights"]').click();
+      await expect(page.locator('[data-segment="weights"]')).toHaveAttribute('aria-pressed', 'true');
+    }
+    await expect(page.getByRole('status')).toContainText('模型权重');
+
+    await page.getByRole('button', { name: '2D 标尺', exact: true }).click();
+    await expect(page.locator('[data-segment="weights"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('status')).toContainText('模型权重');
+
+    if (webgl) {
+      await page.getByRole('button', { name: '3D 解剖', exact: true }).click();
+      await expect(page.locator('[data-chamber-layer="weights"]')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      await expect(page.getByRole('status')).toContainText('模型权重');
+      await page.evaluate(async () => {
+        const clickView = (name: string) => {
+          const button = [...document.querySelectorAll('button')].find(
+            (element) => element.textContent?.trim() === name,
+          );
+          if (!button) {
+            throw new Error(`缺少首页视图按钮：${name}`);
+          }
+          button.click();
+        };
+        for (let index = 0; index < 8; index += 1) {
+          clickView('2D 标尺');
+          await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+          clickView('3D 解剖');
+          await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+        }
+      });
+      await expect(page.getByTestId('vram-chamber-3d')).toBeVisible();
+      await expect(page.locator('[data-chamber-layer="weights"]')).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      expect(await page.locator('[data-chamber-canvas="true"]').count()).toBe(1);
+    }
+
+    if (!context.dark) {
+      await page.getByRole('button', { name: '切换到暗色主题' }).click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+      await expect(page.getByRole('status')).toContainText('模型权重');
+    }
+    if (context.resizeMobile) {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await expect(page.getByRole('button', { name: '2D 标尺', exact: true })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      );
+      await expect(page.locator('[data-segment="weights"]')).toHaveAttribute('aria-pressed', 'true');
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+
+    await page.getByRole('button', { name: '8K', exact: true }).click();
+    await expect(page.getByRole('status')).toHaveCount(0);
+    await expect(page.locator('[data-segment][aria-pressed="true"]')).toHaveCount(0);
+    await expect(page.locator('[data-chamber-layer][aria-pressed="true"]')).toHaveCount(0);
+  }
+  expect(pageErrors).toEqual([]);
+});
+
 test('mobile and reduced-motion home previews default to 2D without horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -236,7 +236,8 @@ export function SandboxPage({ scenario }: SandboxPageProps) {
     if (routeScenario && routeScenario !== activeScenario) {
       loadScenario(routeScenario);
     }
-  }, [routeScenario, activeScenario, loadScenario]);
+    // Workbench changes must not re-apply a stale deep-link scenario.
+  }, [routeScenario, loadScenario]);
 
   useEffect(() => {
     if (viewpoint && supportsChamberWebGL()) {
@@ -370,6 +371,20 @@ export function SandboxPage({ scenario }: SandboxPageProps) {
     }
   }, [activeStep?.stepIndex, advancedOpen]);
 
+  const handleScenarioChange = (value: string) => {
+    if (!isScenarioKey(value)) {
+      return;
+    }
+    const [path, query = ''] = window.location.hash.replace(/^#/, '').split('?');
+    const params = new URLSearchParams(query);
+    params.set('scenario', value);
+    const nextHash = `#${path}?${params.toString()}`;
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    loadScenario(value);
+  };
+
   const handleModelChange = (id: string) => {
     const preset = MODEL_PRESETS.find((item) => item.modelId === id);
     if (preset) {
@@ -437,7 +452,7 @@ export function SandboxPage({ scenario }: SandboxPageProps) {
                 value: key,
                 label: SCENARIOS[key].label,
               }))}
-              onChange={(value) => loadScenario(value as ScenarioKey)}
+              onChange={handleScenarioChange}
             />
           </label>
           <label className={styles.compactField}>

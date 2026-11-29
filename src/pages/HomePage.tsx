@@ -272,6 +272,7 @@ export function HomePage() {
                       size="sm"
                       showCapacityLabel={false}
                       animated={!reducedMotion}
+                      selected={selectedLayer}
                     />
                   }
                 >
@@ -283,6 +284,7 @@ export function HomePage() {
                     resetSignal={0}
                     viewpoint="iso"
                     reducedMotion={reducedMotion}
+                    selectedLayer={selectedLayer}
                     mode="showcase"
                     onSelectLayer={setSelectedLayer}
                     onFailure={() => setView('2d')}
@@ -295,6 +297,7 @@ export function HomePage() {
                   size="sm"
                   showCapacityLabel={false}
                   animated={!reducedMotion}
+                  selected={selectedLayer}
                   onSelect={setSelectedLayer}
                 />
               )}

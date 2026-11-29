@@ -1,0 +1,61 @@
+{
+  "remediation": "PBA frontend R1",
+  "date": "2026-11-29",
+  "status": "FIXED-PENDING-REVIEW",
+  "scope": ["PBA-F01", "PBA-F02", "PBA-S01"],
+  "findings": {
+    "PBA-F01": {
+      "status": "FIXED-PENDING-REVIEW",
+      "fix": "HomePage selectedLayer is shared by MemoryBar and VramChamber3D; 3D engine focus follows the controlled selection.",
+      "regression": "3D→2D→3D, 20 round trips, rapid switching, light/dark, desktop/mobile, reduced-motion, range reset, single-canvas and page-error checks."
+    },
+    "PBA-F02": {
+      "status": "FIXED-PENDING-REVIEW",
+      "fix": "The route scenario effect no longer depends on activeScenario; manual selection updates the Workbench and hash scenario parameter together.",
+      "regression": "Deep-link click and keyboard selection verify URL, scenario, GPU, model and final core VRAM value."
+    },
+    "PBA-S01": {
+      "status": "FIXED-PENDING-REVIEW",
+      "fix": "Vitest 5.1.2 and Playwright 1.65.1 installed with an updated lockfile; Node engine aligned to Vitest requirements.",
+      "regression": "Full npm audit 0 vulnerabilities; production npm audit 0 vulnerabilities."
+    }
+  },
+  "environment": {
+    "node": "v24.21.0",
+    "npm": "11.19.0",
+    "vitest": "5.1.2",
+    "playwright": "1.65.1",
+    "chromiumActuallyUsed": "151.0.7922.34",
+    "firefoxActuallyUsed": "159.0",
+    "browserNote": "Playwright requested Chromium 159, but its CDN download timed out. The existing local Chrome 151 headless-shell binary was reused and is disclosed; Firefox 159 was downloaded successfully. No browser version is misrepresented."
+  },
+  "gates": {
+    "typecheck": { "exitCode": 0, "artifact": "gates/typecheck.log" },
+    "unit": { "exitCode": 0, "tests": 107, "files": 9, "coreTests": 42, "artifact": "gates/unit.log" },
+    "build": { "exitCode": 0, "artifact": "gates/build.log" },
+    "e2e": { "exitCode": 0, "tests": 94, "chromium": 47, "firefox": 47, "skipped": 0, "unexpected": 0, "flaky": 0, "artifact": "gates/e2e.json" },
+    "accessibility": { "exitCode": 0, "scans": 20, "violations": 0, "artifact": "gates/accessibility.json" },
+    "touchTargets": { "exitCode": 0, "scans": 10, "failures": 0, "artifact": "gates/touch-targets.json" },
+    "webVitals": { "exitCode": 0, "inpMs": 200, "lcpMs": 412, "cls": 0.0005396026611328125, "eagerJavaScriptGzipBytes": 216758, "blockedRequests": 0, "browserErrors": 0, "artifact": "gates/web-vitals.json" },
+    "webgl": { "exitCode": 0, "fpsMedian": 59.88023952095874, "drawCallsPeak": 11, "trianglesPeak": 614, "consoleErrors": 0, "idleRafStarts": 0, "artifact": "gates/webgl-metrics.json" },
+    "dispose": { "exitCode": 0, "floorGridGeometry": 1, "geometry": 1, "material": 1, "controls": 1, "renderer": 1, "ownedTextureCount": 0, "artifact": "gates/dispose-probe.json" },
+    "focusedProbe": { "exitCode": 0, "roundTrips": 20, "pageErrors": 0, "artifact": "probes/regression.json" },
+    "fullAudit": { "exitCode": 0, "vulnerabilities": 0, "artifact": "security/root-audit-full.log" },
+    "productionAudit": { "exitCode": 0, "vulnerabilities": 0, "artifact": "security/root-audit-production.log" }
+  },
+  "additionalRequiredGateFix": {
+    "finding": "Mobile Sandbox model combobox was compressed to 27.48px by the header flex layout.",
+    "fix": "Stack the mobile page header and let header controls use the full width.",
+    "result": "Touch-target audit 10/10 scans with 0 failures."
+  },
+  "discipline": {
+    "backendModifiedByThisRemediation": false,
+    "coreModified": false,
+    "contractsModified": false,
+    "docs19Modified": false,
+    "deployed": false,
+    "committed": false,
+    "pushed": false,
+    "awaitingOriginalReviewer": true
+  }
+}

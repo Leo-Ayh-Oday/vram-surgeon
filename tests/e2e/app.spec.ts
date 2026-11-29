@@ -9,7 +9,7 @@ import {
   type TrainingConfig,
 } from '../../src/core';
 import { SCENARIOS } from '../../src/lib/scenarios';
-import { CATEGORY_LABELS, formatGib } from '../../src/lib/vram';
+import { CATEGORY_LABELS, formatGib, modelDisplayName } from '../../src/lib/vram';
 
 type ScenarioKey = '8g' | '32k' | 'frag';
 
@@ -40,6 +40,50 @@ async function setRange(page: Page, label: string, value: number) {
     input.dispatchEvent(new Event('change', { bubbles: true }));
   }, value);
 }
+
+async function expectScenarioState(page: Page, key: ScenarioKey) {
+  const data = fixture(key);
+  await expect(page).toHaveURL(new RegExp(`#/sandbox\\?scenario=${key}$`));
+  await expect(page.getByRole('combobox', { name: '场景', exact: true })).toContainText(
+    SCENARIOS[key].label,
+  );
+  await expect(page.getByRole('combobox', { name: '显卡', exact: true })).toContainText(
+    `${data.gpu.name.replace('NVIDIA GeForce ', '')} · ${data.gpu.vramGb} GB`,
+  );
+  await expect(page.getByRole('combobox', { name: '模型', exact: true })).toContainText(
+    modelDisplayName(data.model.modelId),
+  );
+  await expect(page.getByTestId('vram-value')).toHaveText(
+    formatGib(data.breakdown.summary.totalReservedPeakGib),
+  );
+}
+
+test('scenario deep links initialize once while click and keyboard changes stay synchronized', async ({
+  page,
+}) => {
+  await openSandbox(page, '32k');
+  await expectScenarioState(page, '32k');
+
+  await page.getByRole('combobox', { name: '场景', exact: true }).click();
+  await page.getByRole('option', { name: SCENARIOS['8g'].label, exact: true }).click();
+  await expectScenarioState(page, '8g');
+
+  const scenarioSelect = page.getByRole('combobox', { name: '场景', exact: true });
+  await page.mouse.move(0, 0);
+  await scenarioSelect.focus();
+  await scenarioSelect.press('ArrowDown');
+  await expect(page.getByRole('option', { name: SCENARIOS['32k'].label, exact: true })).toHaveAttribute(
+    'data-active',
+    'true',
+  );
+  await scenarioSelect.press('Enter');
+  await expectScenarioState(page, '32k');
+
+  await scenarioSelect.click();
+  await page.getByRole('option', { name: SCENARIOS['frag'].label, exact: true }).click();
+  await expectScenarioState(page, 'frag');
+  await expect(scenarioSelect).toBeFocused();
+});
 
 test('8G, 32K, and fragmentation golden values come from the core engine', async ({ page }) => {
   for (const key of ['8g', '32k', 'frag'] as const) {

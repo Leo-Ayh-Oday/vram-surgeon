@@ -968,3 +968,61 @@ CWV：INP 32ms；LCP 276ms；CLS 0.00047666；eager gzip 214826 bytes
 未闭环项：仅环境待办（Firefox真实WebGL、BL-01、BL-02、真实GPU校准）
 是否请求进入联合封版：否，等待原审核窗口复验
 ```
+
+## 21. PBA 前端返修 R1
+
+日期：2026-11-29
+状态：**FIXED-PENDING-REVIEW**
+
+本节只处理 `docs/19_PUBLIC_BACKEND_AUDIT.md` 的 PBA-F01、PBA-F02、PBA-S01，并关闭本轮触控门禁发现的移动端模型下拉尺寸问题。未修改 backend、核心、契约、`docs/19` 或部署；未 commit、push 或 deploy。工作树原有 backend/docs13 修改与未跟踪审核资料保持原样。证据独立写入 `docs/07_v2_evidence/pba-frontend-r1/`。
+
+### 21.1 Finding → 根因 → 修复 → 回归
+
+| Finding | 根因 | 修复 | 回归与 artifact |
+| --- | --- | --- | --- |
+| **PBA-F01 MEDIUM** | HomePage 保留 `selectedLayer`，MemoryBar 无受控选中态，VramChamber3D 的本地选中态在卸载重建后丢失 | `src/pages/HomePage.tsx:115,275,287,300` 将同一 `selectedLayer` 传给 2D、3D 与 Suspense fallback；`src/components/MemoryBar.tsx:19,267,284` 增加受控选中样式和 `aria-pressed`；`src/components/VramChamber3D/VramChamber3D.tsx:33,61,108` 支持受控选中并同步引擎焦点 | `tests/e2e/showcase.spec.ts:194` 覆盖 3D→2D→3D、8 轮快速切换、亮暗主题、桌面/移动、reduced-motion、序列切换清空、单 canvas 和 page error；专项探针 `probes/regression.json` 另完成 20 次往返 |
+| **PBA-F02 MEDIUM** | URL scenario effect 依赖 `activeScenario`，手动 Workbench 切换会被旧深链接立即覆盖；下拉未同步 URL | `src/pages/SandboxPage.tsx:233-240` 让 effect 只响应路由参数变化；`:374-391,455` 在手动选择时更新 Workbench 与 hash scenario，并保留其他 hash 参数 | `tests/e2e/app.spec.ts:44-86` 分别以点击和键盘切换 32K/8G/碎片场景，断言 URL、场景、GPU、模型和核心 VRAM 终值；`probes/regression.json` 记录 8G=11.03、32K=197、碎片=11.03 |
+| **PBA-S01 MEDIUM** | Vitest 3.2.7 的 tinypool/mocker 与 Playwright 1.51.1 存在已知漏洞 | `package.json:31,37` 升级 Vitest 5.1.2、Playwright 1.65.1；`:8` 将 Node engine 对齐为 `^22.12.0 || ^24.0.0 || >=26.0.0`；同步更新 lockfile | `security/root-audit-full.log` 完整审计 **0 vulnerabilities**；`security/root-audit-production.log` 生产审计 **0 vulnerabilities**；107 单测、94 E2E、build 全通过 |
+| **触控门返修** | 390px 移动端顶部 flex 将模型下拉压缩至 27.48px | `src/pages/SandboxPage.module.css:1284-1297` 在移动端纵向排列页头并让控件占满宽度 | `gates/touch-targets.json`：10 组扫描、0 失败；模型下拉恢复至少 44×44 CSS px |
+
+### 21.2 最终自动门与专项门
+
+| 顺序 | 命令 / 检查 | 退出码 | 结果 | Artifact |
+| --- | --- | ---: | --- | --- |
+| 1 | `npm run typecheck` | 0 | strict TypeScript 通过 | `gates/typecheck.log` |
+| 2 | `npm test` | 0 | 9 files / **107 tests**；核心 42/42 | `gates/unit.log` |
+| 3 | `npm run build` | 0 | 2701 modules，生产构建成功；three-vendor 558.08KB 懒加载 warning 保留 | `gates/build.log` |
+| 4 | `npx playwright test --reporter=list,json` | 0 | Chromium 47/47 + Firefox 47/47 = **94/94**；0 skipped/unexpected/flaky | `gates/e2e.json`、`gates/e2e.log` |
+| 5 | axe WCAG A/AA | 0 | 20 组扫描，0 violation | `gates/accessibility.json` |
+| 6 | 触控目标 | 0 | 10 组扫描，0 失败 | `gates/touch-targets.json` |
+| 7 | CWV / eager gzip | 0 | INP 200ms、LCP 412ms、CLS 0.00053960、eager gzip 216758 bytes；外部请求 0、browser errors 0 | `gates/web-vitals.json` |
+| 8 | WebGL | 0 | 59.880 FPS、11 draw calls、614 triangles、console errors 0、idle RAF 0 | `gates/webgl-metrics.json` |
+| 9 | dispose | 0 | floorGrid/geometry/material/controls/renderer 各 1，owned textures 0 | `gates/dispose-probe.json` |
+| 10 | PBA 专项探针 | 0 | 20 次 3D/2D 往返后选中态保留、canvas=1；场景 URL/GPU/模型/VRAM 同步；page errors 0 | `probes/regression.json` |
+| 11 | 完整 `npm audit` | 0 | **0 vulnerabilities** | `security/root-audit-full.log` |
+| 12 | 生产 `npm audit --omit=dev` | 0 | **0 vulnerabilities** | `security/root-audit-production.log` |
+
+### 21.3 环境与证据边界
+
+- 门禁运行时：Node v24.21.0、npm 11.19.0、Vitest 5.1.2、Playwright 1.65.1；平台为 Linux WSL2 x86_64。
+- Playwright 1.65.1 默认请求 Chrome 159，但官方 CDN 下载持续超时；本轮复用本机已有 Chrome for Testing **151.0.7922.34** headless-shell，并在 `summary.json` 明确记录，不冒充 Chrome 159。Firefox **159.0** 已通过 Microsoft 下载源成功安装。
+- CWV 为本地 lab 数据，不是公网或真机场外数据；WebGL/Firefox 结果不构成真实 GPU 训练证据。
+- 真实 GPU 校准、Firefox 真实 WebGL、BL-01 HF 主站、BL-02 原生目录 picker 维持 **PENDING/UNVERIFIED**。
+- `git diff -- src/core` 为 0 bytes；核心 42/42。未运行或修改 backend 门禁。
+
+### 21.4 交接摘要
+
+```text
+本棒：PBA frontend R1
+状态：FIXED-PENDING-REVIEW
+PBA-F01：selectedLayer 提升并共享；2D 色块/3D 标签/引擎焦点/公式同步
+PBA-F02：URL scenario 不再持续覆盖手动切换；点击与键盘同步 hash/GPU/模型/VRAM
+PBA-S01：Vitest 5.1.2、Playwright 1.65.1、lockfile 更新；完整/生产 audit 均 0
+附加：移动端模型下拉 27.48px 触控失败已修复为 ≥44px
+命令与退出码：typecheck 0；unit 107/107；build 0；E2E 94/94；axe/touch/CWV/WebGL/dispose/专项探针 0
+浏览器实际版本：Chromium 151.0.7922.34（复用，Chrome159 下载超时）；Firefox 159.0
+冻结：src/core diff=0；backend/契约/docs19/部署未由本棒修改
+是否部署：否
+是否 commit/push：否
+下一步：等待原审核窗口复验，不自行进入联合封版
+```

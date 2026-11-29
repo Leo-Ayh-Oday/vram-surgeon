@@ -1,0 +1,2 @@
+docs/07_v2_evidence/**/*.diff whitespace=-blank-at-eol
+docs/07_v2_evidence/**/*.txt whitespace=-blank-at-eof

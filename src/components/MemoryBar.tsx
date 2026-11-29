@@ -16,6 +16,7 @@ type MemoryBarProps = {
   size?: 'sm' | 'lg';
   showCapacityLabel?: boolean;
   animated?: boolean;
+  selected?: CategoryKey | null;
   onSelect?: (key: CategoryKey) => void;
 };
 
@@ -51,6 +52,7 @@ export function MemoryBar({
   size = 'lg',
   showCapacityLabel = true,
   animated = true,
+  selected = null,
   onSelect,
 }: MemoryBarProps) {
   const total = segments.reduce((sum, segment) => sum + segment.value, 0);
@@ -261,7 +263,9 @@ export function MemoryBar({
                 <motion.button
                   key={segment.key}
                   type="button"
-                  className={`${segmentClass} ${styles.interactive}`}
+                  className={`${segmentClass} ${styles.interactive} ${
+                    selected === segment.key ? styles.segmentSelected : ''
+                  }`}
                   style={style}
                   initial={false}
                   ref={(element) => {
@@ -277,8 +281,10 @@ export function MemoryBar({
                   onFocus={() => setHovered(segment.key)}
                   onBlur={() => setHovered(null)}
                   aria-label={`查看${CATEGORY_LABELS[segment.key]}的公式明细`}
+                  aria-pressed={selected === segment.key}
                   aria-describedby={hovered === segment.key ? tooltipId : undefined}
                   data-segment={segment.key}
+                  data-selected={selected === segment.key ? 'true' : undefined}
                   data-value={segment.value}
                 />
               ) : (

@@ -30,6 +30,7 @@ type VramChamber3DProps = {
   resetSignal: number;
   viewpoint: ChamberViewpoint;
   reducedMotion: boolean;
+  selectedLayer?: CategoryKey | null;
   mode?: 'sandbox' | 'showcase';
   onSelectLayer: (key: CategoryKey | null) => void;
   onFailure: () => void;
@@ -43,6 +44,7 @@ export function VramChamber3D({
   resetSignal,
   viewpoint,
   reducedMotion,
+  selectedLayer,
   mode = 'sandbox',
   onSelectLayer,
   onFailure,
@@ -54,10 +56,16 @@ export function VramChamber3D({
   const onFailureRef = useRef(onFailure);
   const initialViewpointRef = useRef(viewpoint);
   const initialReducedMotionRef = useRef(reducedMotion);
-  const [selected, setSelected] = useState<CategoryKey | null>(null);
+  const [internalSelected, setInternalSelected] = useState<CategoryKey | null>(null);
   const [failed, setFailed] = useState(false);
+  const selected = selectedLayer === undefined ? internalSelected : selectedLayer;
   const layout = useMemo(() => deriveChamberLayout(breakdown, config), [breakdown, config]);
   const segments = useMemo(() => breakdownToSegments(breakdown), [breakdown]);
+
+  const selectLayer = (key: CategoryKey | null) => {
+    setInternalSelected(key);
+    onSelectRef.current(key);
+  };
 
   useEffect(() => {
     onSelectRef.current = onSelectLayer;
@@ -77,10 +85,7 @@ export function VramChamber3D({
     let engine: ChamberEngine;
     try {
       engine = new ChamberEngine(container, initialViewpointRef.current, initialReducedMotionRef.current, {
-        onSelectLayer: (key) => {
-          setSelected(key);
-          onSelectRef.current(key);
-        },
+        onSelectLayer: selectLayer,
         onError: () => {
           setFailed(true);
           onFailureRef.current();
@@ -99,6 +104,14 @@ export function VramChamber3D({
       engineRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (selected) {
+      engineRef.current?.focusLayer(selected);
+    } else {
+      engineRef.current?.clearFocus();
+    }
+  }, [selected]);
 
   useEffect(() => {
     engineRef.current?.updateTargets(layout, immediate);
@@ -122,7 +135,7 @@ export function VramChamber3D({
 
   useEffect(() => {
     if (resetSignal > 0) {
-      setSelected(null);
+      selectLayer(null);
       engineRef.current?.resetView();
     }
   }, [resetSignal]);
@@ -132,9 +145,8 @@ export function VramChamber3D({
       if (event.key !== 'Escape') {
         return;
       }
-      setSelected(null);
+      selectLayer(null);
       engineRef.current?.clearFocus();
-      onSelectRef.current(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -147,7 +159,8 @@ export function VramChamber3D({
         capacity={breakdown.summary.gpuCapacityGib}
         size={mode === 'showcase' ? 'sm' : 'lg'}
         animated={!reducedMotion}
-        onSelect={onSelectLayer}
+        selected={selected}
+        onSelect={selectLayer}
       />
     );
   }
@@ -178,9 +191,8 @@ export function VramChamber3D({
               aria-pressed={selected === key}
               data-chamber-layer={key}
               onClick={() => {
-                setSelected(key);
+                selectLayer(key);
                 engineRef.current?.focusLayer(key);
-                onSelectRef.current(key);
               }}
             >
               <span>{CATEGORY_LABELS[key]}</span>

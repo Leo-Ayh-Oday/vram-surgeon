@@ -1,0 +1,155 @@
+{
+  "baseUrl": "http://127.0.0.1:4174",
+  "measuredAtUtc": "2026-11-29T08:53:56.310Z",
+  "selection": {
+    "initial": {
+      "view3d": "true",
+      "view2d": "false",
+      "formula": null,
+      "selectedLayers": [],
+      "selectedSegments": [],
+      "canvases": 1,
+      "memoryBars": 0,
+      "theme": "light",
+      "overflow": false
+    },
+    "selected3d": {
+      "view3d": "true",
+      "view2d": "false",
+      "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+      "selectedLayers": [
+        "weights"
+      ],
+      "selectedSegments": [],
+      "canvases": 1,
+      "memoryBars": 0,
+      "theme": "light",
+      "overflow": false
+    },
+    "switched2d": {
+      "view3d": "false",
+      "view2d": "true",
+      "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+      "selectedLayers": [],
+      "selectedSegments": [
+        "weights"
+      ],
+      "canvases": 0,
+      "memoryBars": 1,
+      "theme": "light",
+      "overflow": false
+    },
+    "switched3d": {
+      "view3d": "true",
+      "view2d": "false",
+      "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+      "selectedLayers": [
+        "weights"
+      ],
+      "selectedSegments": [],
+      "canvases": 1,
+      "memoryBars": 0,
+      "theme": "light",
+      "overflow": false
+    },
+    "after20RoundTrips": {
+      "view3d": "true",
+      "view2d": "false",
+      "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+      "selectedLayers": [
+        "weights"
+      ],
+      "selectedSegments": [],
+      "canvases": 1,
+      "memoryBars": 0,
+      "theme": "light",
+      "overflow": false
+    },
+    "darkTheme": {
+      "view3d": "true",
+      "view2d": "false",
+      "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+      "selectedLayers": [
+        "weights"
+      ],
+      "selectedSegments": [],
+      "canvases": 1,
+      "memoryBars": 0,
+      "theme": "dark",
+      "overflow": false
+    },
+    "mobile": {
+      "view3d": "false",
+      "view2d": "true",
+      "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+      "selectedLayers": [],
+      "selectedSegments": [
+        "weights"
+      ],
+      "canvases": 0,
+      "memoryBars": 1,
+      "theme": "dark",
+      "overflow": false
+    },
+    "reducedMotion": {
+      "view3d": "true",
+      "view2d": "false",
+      "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+      "selectedLayers": [
+        "weights"
+      ],
+      "selectedSegments": [],
+      "canvases": 1,
+      "memoryBars": 0,
+      "theme": "dark",
+      "overflow": false
+    }
+  },
+  "scenario": {
+    "deepLinkBefore": {
+      "url": "http://127.0.0.1:4174/#/sandbox?scenario=32k",
+      "scenario": "32K 长文本崩溃",
+      "gpu": "RTX 4060 Ti 16GB · 16 GB",
+      "model": "Llama-3.1-8B-Instruct",
+      "vram": "197"
+    },
+    "deepLinkAfterClick8g": {
+      "url": "http://127.0.0.1:4174/#/sandbox?scenario=8g",
+      "scenario": "8G 爆显存抢救",
+      "gpu": "RTX 5050 · 8 GB",
+      "model": "Qwen2.5-7B-Instruct",
+      "vram": "11.03"
+    },
+    "deepLinkAfterClickFrag": {
+      "url": "http://127.0.0.1:4174/#/sandbox?scenario=frag",
+      "scenario": "碎片假性 OOM",
+      "gpu": "RTX 5050 · 8 GB",
+      "model": "Qwen2.5-7B-Instruct",
+      "vram": "11.03"
+    },
+    "plainBefore": {
+      "url": "http://127.0.0.1:4174/#/sandbox",
+      "scenario": "8G 爆显存抢救",
+      "gpu": "RTX 5050 · 8 GB",
+      "model": "Qwen2.5-7B-Instruct",
+      "vram": "11.03"
+    },
+    "plainAfterClick32k": {
+      "url": "http://127.0.0.1:4174/#/sandbox?scenario=32k",
+      "scenario": "32K 长文本崩溃",
+      "gpu": "RTX 4060 Ti 16GB · 16 GB",
+      "model": "Llama-3.1-8B-Instruct",
+      "vram": "197"
+    },
+    "deepLinkAfterKeyboard": {
+      "url": "http://127.0.0.1:4174/#/sandbox?scenario=frag",
+      "scenario": "碎片假性 OOM",
+      "gpu": "RTX 5050 · 8 GB",
+      "model": "Qwen2.5-7B-Instruct",
+      "vram": "11.03"
+    }
+  },
+  "passed": true,
+  "status": "FIXED-PENDING-REVIEW",
+  "pageErrors": []
+}
