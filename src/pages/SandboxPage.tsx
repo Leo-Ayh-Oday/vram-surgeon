@@ -23,6 +23,7 @@ import {
 } from '../core';
 import { AnimatedNumber } from '../components/AnimatedNumber';
 import { MemoryBar } from '../components/MemoryBar';
+import { SelectMenu } from '../components/SelectMenu';
 import { UnitNote } from '../components/UnitNote';
 import { useWorkbench } from '../lib/workbench';
 import { HEAL_STEP_INTERVAL_MS } from '../lib/healPlayback';
@@ -429,58 +430,40 @@ export function SandboxPage({ scenario }: SandboxPageProps) {
         <div className={styles.headerControls}>
           <label className={styles.compactField}>
             <span className={styles.fieldLabel}>场景</span>
-            <span className={styles.selectWrap}>
-              <select
-                className={styles.select}
-                aria-label="场景"
-                value={activeScenario}
-                onChange={(event) => loadScenario(event.target.value as ScenarioKey)}
-              >
-                {(Object.keys(SCENARIOS) as ScenarioKey[]).map((key) => (
-                  <option key={key} value={key}>
-                    {SCENARIOS[key].label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className={styles.chevron} size={14} aria-hidden="true" />
-            </span>
+            <SelectMenu
+              label="场景"
+              value={activeScenario}
+              options={(Object.keys(SCENARIOS) as ScenarioKey[]).map((key) => ({
+                value: key,
+                label: SCENARIOS[key].label,
+              }))}
+              onChange={(value) => loadScenario(value as ScenarioKey)}
+            />
           </label>
           <label className={styles.compactField}>
             <span className={styles.fieldLabel}>显卡</span>
-            <span className={styles.selectWrap}>
-              <select
-                className={styles.select}
-                aria-label="显卡"
-                value={gpu.id}
-                onChange={(event) => setGpu(event.target.value)}
-              >
-                {GPU_PRESETS.map((preset) => (
-                  <option key={preset.id} value={preset.id}>
-                    {preset.name.replace('NVIDIA GeForce ', '')} · {preset.vramGb} GB
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className={styles.chevron} size={14} aria-hidden="true" />
-            </span>
+            <SelectMenu
+              label="显卡"
+              value={gpu.id}
+              options={GPU_PRESETS.map((preset) => ({
+                value: preset.id,
+                label: `${preset.name.replace('NVIDIA GeForce ', '')} · ${preset.vramGb} GB`,
+              }))}
+              onChange={setGpu}
+            />
           </label>
           <label className={`${styles.compactField} ${styles.modelField}`}>
             <span className={styles.fieldLabel}>模型</span>
             <span className={styles.modelRow}>
-              <span className={styles.selectWrap}>
-                <select
-                  className={styles.select}
-                  aria-label="模型"
-                  value={model.modelId}
-                  onChange={(event) => handleModelChange(event.target.value)}
-                >
-                  {modelOptions.map((preset) => (
-                    <option key={preset.modelId} value={preset.modelId}>
-                      {modelDisplayName(preset.modelId)}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className={styles.chevron} size={14} aria-hidden="true" />
-              </span>
+              <SelectMenu
+                label="模型"
+                value={model.modelId}
+                options={modelOptions.map((preset) => ({
+                  value: preset.modelId,
+                  label: modelDisplayName(preset.modelId),
+                }))}
+                onChange={handleModelChange}
+              />
               <button
                 type="button"
                 className={styles.iconButton}
@@ -622,30 +605,17 @@ export function SandboxPage({ scenario }: SandboxPageProps) {
                       <span className={styles.targetNote}>当前手术步骤</span>
                     ) : null}
                   </span>
-                  <span className={styles.selectWrap}>
-                    <select
-                      className={styles.select}
-                      aria-label="优化器"
-                      aria-describedby={optimizerTargeted ? 'surgical-target-note' : undefined}
-                      data-surgical-target={optimizerTargeted ? 'true' : undefined}
-                      value={config.optimizer}
-                      onChange={(event) =>
-                        patch({ optimizer: event.target.value as OptimizerKind })
-                      }
-                    >
-                      {(Object.keys(OPTIMIZER_LABELS) as OptimizerKind[]).map((key) => (
-                        <option key={key} value={key}>
-                          {OPTIMIZER_LABELS[key]}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      className={styles.chevron}
-                      size={16}
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-                  </span>
+                  <SelectMenu
+                    label="优化器"
+                    value={config.optimizer}
+                    options={(Object.keys(OPTIMIZER_LABELS) as OptimizerKind[]).map((key) => ({
+                      value: key,
+                      label: OPTIMIZER_LABELS[key],
+                    }))}
+                    onChange={(value) => patch({ optimizer: value as OptimizerKind })}
+                    describedBy={optimizerTargeted ? 'surgical-target-note' : undefined}
+                    targeted={optimizerTargeted}
+                  />
                 </div>
                 <ToggleRow
                   label="显存防碎片"

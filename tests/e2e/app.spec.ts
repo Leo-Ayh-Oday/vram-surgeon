@@ -313,7 +313,7 @@ test('HuggingFace input rejects private paths without requests and fetches only 
   await input.fill('owner/public-model');
   await dialog.getByRole('button', { name: '拉取模型配置', exact: true }).click();
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole('combobox', { name: '模型', exact: true })).toHaveValue('owner/public-model');
+  await expect(page.getByRole('combobox', { name: '模型', exact: true })).toHaveText('public-model');
   expect(requests).toEqual(['https://huggingface.co/owner/public-model/resolve/main/config.json']);
 });
 
@@ -355,8 +355,8 @@ test('a delayed HuggingFace response cannot replace the model after route naviga
   releaseResponse();
   await page.waitForTimeout(300);
   await page.getByRole('link', { name: '显存沙盘', exact: true }).click();
-  await expect(page.getByRole('combobox', { name: '模型', exact: true })).toHaveValue(
-    'Qwen/Qwen2.5-7B-Instruct',
+  await expect(page.getByRole('combobox', { name: '模型', exact: true })).toHaveText(
+    'Qwen2.5-7B-Instruct',
   );
 });
 
@@ -698,6 +698,39 @@ test('sandbox cockpit keeps every primary control within 1280 by 800 and tooltip
   const tooltipBox = await tooltip.boundingBox();
   const clipBox = await page.locator('[data-memory-track-clip="true"]').boundingBox();
   expect(tooltipBox!.y + tooltipBox!.height).toBeLessThanOrEqual(clipBox!.y);
+});
+
+test('all sandbox dropdowns share accessible animated menu behavior', async ({ page }) => {
+  await openSandbox(page, '32k');
+  await page.getByRole('button', { name: '更多高级设置', exact: true }).click();
+
+  for (const label of ['场景', '显卡', '模型', '优化器']) {
+    const trigger = page.getByRole('combobox', { name: label, exact: true });
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'listbox');
+    const box = await trigger.boundingBox();
+    expect(box?.height).toBeGreaterThanOrEqual(44);
+    await trigger.click();
+    const listbox = page.getByRole('listbox', { name: label, exact: true });
+    await expect(listbox).toBeVisible();
+    await expect(listbox).toHaveCSS('opacity', '1');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(await listbox.getByRole('option').count()).toBeGreaterThan(1);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(listbox).toHaveCount(0);
+  }
+
+  const gpu = page.getByRole('combobox', { name: '显卡', exact: true });
+  const before = await gpu.innerText();
+  await gpu.focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(gpu).not.toHaveText(before);
+
+  const model = page.getByRole('combobox', { name: '模型', exact: true });
+  await model.click();
+  await page.getByRole('heading', { name: '显存沙盘', exact: true }).click();
+  await expect(model).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('every combined surgical patch targets all affected controls and describes every action', async ({ page }) => {
