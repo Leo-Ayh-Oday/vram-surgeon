@@ -62,7 +62,7 @@ export class JobCoordinator {
         await recoverVerifiedProcessTree({
           instanceId: attempt.instanceId, attemptId: attempt.id, startToken: attempt.startToken,
           platform: attempt.platform, process: attempt.process,
-        }, this.config.processRecoveryTimeoutMs);
+        }, this.config.processRecoveryTimeoutMs, this.config.trainingPython);
       }
       await this.store.recover(jobId, 'service-recovery');
     }

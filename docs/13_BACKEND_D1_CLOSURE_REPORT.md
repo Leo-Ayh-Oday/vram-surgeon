@@ -436,3 +436,61 @@ D2 22 项测试覆盖：状态迁移、启动/取消幂等、终态 start 重放
 - 证据目录：`docs/07_v2_evidence/backend-d2-r2/`，包含 `verification-node22.log`、`compiled-event-crash-reconnect.log`、`compiled-process-crash-recovery.log`、`smoke-results.json`、OpenAPI、审计、冻结与源码/证据哈希。
 - 本棒：**backend-D2-R2**；状态：**FIXED-PENDING-REVIEW**。
 - **等待原独立后端审核窗口复验；不得进入联合封版，不自报 VERIFIED。**
+
+---
+
+## 14. PBA 后端返修：Windows 进程归属（2026-11-29）
+
+> 本棒：backend PBA-R1
+> 状态：**FIXED-PENDING-REVIEW**
+> 输入：`docs/19_PUBLIC_BACKEND_AUDIT.md` PBA-A01 HIGH 与 `security/static-review.json`。
+> 范围：只改 backend 进程归属实现/测试、本报告与 `docs/07_v2_evidence/pba-backend-r1/`；未改前端、核心、契约、docs/19 或根依赖；未 commit/push/deploy，未创建子会话，不进入联合封版。
+
+### 14.1 PBA-A01 修复
+
+- 删除固定 `windows-pid:<pid>` token；Windows attempt 现持久化 `windows-creation:<FILETIME>`。
+- 使用配置的 Python 以 argv、`shell:false` 调用服务固定 ctypes 辅助脚本，通过 `OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION)` 与 `GetProcessTimes` 读取进程创建时间。PID 仅作为数值参数，不拼接 shell 命令。
+- 崩溃恢复先重新查询当前 PID 的创建时间：进程不存在则无需终止；创建时间与持久化 token 不一致则判定 PID 已复用，**不调用 taskkill**；查询失败、拒绝访问、超时或 token 非法均 fail closed。
+- 只有创建时间完全匹配才执行 `taskkill /PID <pid> /T /F`（argv、`shell:false`），随后继续查询确认退出；若此时 PID 已被不同创建时间的新进程复用，只视为原进程已退出，不进行第二次终止。
+- runner 捕获身份失败时不再对无法验证的 PID 调用树终止，只直接结束其刚创建的子进程句柄并使 attempt 失败。
+- Linux 的 boot/start token、进程组和 instance/attempt/start-token 环境身份校验保持不变。
+
+### 14.2 回归
+
+- `pba-windows-identity.test.ts`：
+  - 同 PID 不同创建时间：拒绝终止；
+  - 旧 `windows-pid` token：查询和终止均不调用；
+  - 创建时间查询拒绝：fail closed；
+  - 创建时间匹配：终止一次并确认退出；
+  - 真实 Windows 子进程创建时间查询与 taskkill 条件回归已编写，当前 Linux 环境跳过，真机保持 PENDING。
+- POSIX 崩溃后旧训练父子进程回收、retry 并发父进程数 1 的编译回归保持通过。
+- live event SIGKILL 后同 Last-Event-ID 重连保持 sequence 5→6→7..11 连续。
+
+### 14.3 最终门禁（Node v22.23.5）
+
+| 门 | 结果 |
+|---|---|
+| backend `npm install` / `npm run typecheck` | PASS |
+| backend `npm test` | **175 passed / 1 skipped**，12 文件；跳过项仅为 Linux 上不可执行的真实 Windows 回归 |
+| backend `npm run build` | PASS，214.64 KB |
+| OpenAPI 3.1 Parser | PASS，18 paths |
+| 编译后真实 HTTP/SSE smoke | **37/37** |
+| D1 编译后 HTTP smoke | **14/14** |
+| 编译后 POSIX 进程树崩溃恢复 | **1/1** |
+| 编译后 live-event SIGKILL→同 Last-Event-ID 重连 | **1/1** |
+| 冻结核心测试 | **42/42** |
+| 根类型检查与单元测试 | **107/107** |
+| backend 生产 `npm audit` | **0 vulnerabilities** |
+| backend 完整 `npm audit` | **0 HIGH / 0 CRITICAL**；1 LOW esbuild |
+| 根生产 `npm audit` | **0 vulnerabilities** |
+| Zod / Vitest | **4.6.7 / 5.1.2** |
+| 冻结 16 项 SHA / 核心 13 项 | 与基线一致 |
+| 冻结区 diff | **0 bytes** |
+
+### 14.4 环境待办与交接
+
+- **真实 Windows 进程树/崩溃恢复：PENDING。** 当前 Linux/WSL 未执行条件回归中的 Windows API 查询与 taskkill 真机路径；不以模拟测试冒充真机通过。
+- **真实 GPU/Windows 训练、PowerShell 5.1、公网 HF：PENDING。**
+- 证据目录：`docs/07_v2_evidence/pba-backend-r1/`，包含完整门禁、HTTP/SSE、D1、两类编译崩溃恢复、Windows 身份模拟、OpenAPI、审计、冻结与哈希。
+- 本棒：**backend PBA-R1**；状态：**FIXED-PENDING-REVIEW**。
+- **等待原审核窗口复验；不得进入联合封版，不自报 VERIFIED。**

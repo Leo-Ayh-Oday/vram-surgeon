@@ -92,11 +92,8 @@ export function createProcessRunner(dependencies: RunnerDependencies = {}): Trai
     }
     try {
       if (child.pid === undefined) throw new Error('PROCESS_IDENTITY_UNAVAILABLE');
-      hooks.onSpawn?.(captureProcessIdentity(child.pid, platform));
+      hooks.onSpawn?.(await captureProcessIdentity(child.pid, platform, request.executable));
     } catch (error) {
-      if (child.pid !== undefined) {
-        try { terminate(child.pid); } catch { /* the process may already have exited */ }
-      }
       try { child.kill('SIGKILL'); } catch { /* the process may already have exited */ }
       closeSync(stdoutDescriptor);
       closeSync(stderrDescriptor);
