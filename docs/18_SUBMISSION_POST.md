@@ -3,7 +3,7 @@
 > 作品名称：**VRAM Surgeon · 显存医生**
 > 赛道：**StudyHack 学习科研**
 > 开发工具：Qoder
-> 作品链接：【待替换为 Qoder Sites 公网地址】
+> 作品链接：https://vram-surgeon-mwp9ka0l9bk.qoder.zone
 > 代码仓库：https://github.com/Leo-Ayh-Oday/vram-surgeon
 > 当前版本：v0.1.0（本地封版提交 `8f2cfad`）
 
@@ -85,6 +85,8 @@
 - **可打断修复**：Auto-Heal 按真实 SurgicalStep 执行，可暂停、单步、还原。
 - **独立后端**：任务状态机、进程树、SSE、遥测、修复、产物与审计。
 - **安全默认**：本地优先、路径白名单、`shell:false`、显式 HF 联网、无外部上传。
+
+> 当前公网部署形态：**前端公网演示 + 后端本地能力**。公网前端尚未调用后端 API；不得表述为全栈公网部署或公网真实训练编排。
 
 ## 七、测试与证据
 
