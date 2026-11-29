@@ -1,0 +1,26 @@
+{
+  "item": "PBA-A01",
+  "date": "2026-11-29",
+  "status": "CLOSED",
+  "scope": "backend-only-code-and-simulation",
+  "realWindows": "PENDING",
+  "overallAudit": "RETURN",
+  "submission": "BLOCKED",
+  "gates": {
+    "backendTests": "175 passed / 1 skipped",
+    "coreTests": "42/42",
+    "rootTests": "107/107",
+    "openapi": "18 paths / 18 operations",
+    "httpSse": "37/37",
+    "d1Http": "14/14",
+    "posixCrashRecovery": "1/1",
+    "liveEventReconnect": "1/1",
+    "backendProductionAudit": "0 vulnerabilities",
+    "backendFullAudit": "0 HIGH/CRITICAL; 1 LOW esbuild",
+    "rootProductionAudit": "0 vulnerabilities",
+    "core13Frozen": "PASS",
+    "coreDiff": "0 bytes",
+    "frozen16": "NOT_CURRENTLY_PASS_DUE_TO_CONCURRENT_ROOT_PACKAGE_AND_LOCK_CHANGES"
+  },
+  "remainingFindings": ["PBA-F01", "PBA-F02", "PBA-S01"]
+}

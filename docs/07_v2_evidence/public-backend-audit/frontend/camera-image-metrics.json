@@ -1,0 +1,32 @@
+{
+  "dragChangedView": {
+    "changedPixelRatio": 0.1417842136854742,
+    "meanAbsoluteChannelDifference": 9.16469337735094,
+    "diffBoundingBox": [
+      1,
+      37,
+      475,
+      279
+    ]
+  },
+  "remountVsInitial": {
+    "changedPixelRatio": 0.0,
+    "meanAbsoluteChannelDifference": 3.001200480192077e-05,
+    "diffBoundingBox": [
+      466,
+      0,
+      470,
+      2
+    ]
+  },
+  "routeReturnVsInitial": {
+    "changedPixelRatio": 0.0,
+    "meanAbsoluteChannelDifference": 6.752701080432173e-05,
+    "diffBoundingBox": [
+      6,
+      0,
+      470,
+      2
+    ]
+  }
+}

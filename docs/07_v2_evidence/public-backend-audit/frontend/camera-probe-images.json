@@ -1,0 +1,14 @@
+{
+  "box": {
+    "x": 710.59375,
+    "y": 382.171875,
+    "width": 476.390625,
+    "height": 280
+  },
+  "images": [
+    "camera-initial.png",
+    "camera-dragged.png",
+    "camera-remounted.png",
+    "camera-returned.png"
+  ]
+}

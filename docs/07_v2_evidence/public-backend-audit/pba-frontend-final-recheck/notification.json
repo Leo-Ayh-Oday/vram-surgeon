@@ -1,0 +1,16 @@
+{
+  "sentAt": "2026-11-29",
+  "targetSessionId": "00f9fbd5-57d5-4e59-94dd-0af00494b751",
+  "sessionRef": {
+    "authorityEndpointId": "52bb8a70-6ef5-45fd-aa69-1392275537b2",
+    "sessionId": "00f9fbd5-57d5-4e59-94dd-0af00494b751"
+  },
+  "callbackMode": "supervise",
+  "result": "messageSent",
+  "runtimeState": "opening",
+  "conclusion": "PASS",
+  "openFindings": 0,
+  "authorizedRedeployAllowed": true,
+  "contestSubmissionAllowed": true,
+  "submissionCondition": "Authorized redeploy plus public 8/8 asset hash comparison and five-route smoke."
+}

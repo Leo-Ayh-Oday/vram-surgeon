@@ -1,0 +1,110 @@
+{
+  "checkedAt": "2026-11-29T06:54:57.674Z",
+  "publicIndexSha256": "651062f569ab40939ba3d4eab7c5563915ec8668dbecdeb28d85a47ecd036fa8",
+  "localIndexSha256": "d6ad0fa4a5b7b411ce1fbd700ef1bcae86bbe40679c8428d636d1a67cde6ce26",
+  "publicRefs": [
+    "/assets/index-CgZrroB-.js",
+    "/assets/motion-CVrZlIx9.js",
+    "/assets/icons-Cc6yvLRd.js",
+    "/assets/core-engine-Cw2MVdF7.js",
+    "/assets/index-C-_X5RXu.css"
+  ],
+  "localRefs": [
+    "/assets/index-CgZrroB-.js",
+    "/assets/motion-CVrZlIx9.js",
+    "/assets/icons-Cc6yvLRd.js",
+    "/assets/core-engine-Cw2MVdF7.js",
+    "/assets/index-C-_X5RXu.css"
+  ],
+  "refsIdentical": true,
+  "comparisons": [
+    {
+      "name": "index-CgZrroB-.js",
+      "localExists": true,
+      "publicStatus": 200,
+      "localBytes": 335958,
+      "publicBytes": 335958,
+      "localSha256": "29c7ec77c44d5c3eaa8ba727a4611b9eced83219a094e8412c09c06af2d71525",
+      "publicSha256": "29c7ec77c44d5c3eaa8ba727a4611b9eced83219a094e8412c09c06af2d71525",
+      "identical": true
+    },
+    {
+      "name": "motion-CVrZlIx9.js",
+      "localExists": true,
+      "publicStatus": 200,
+      "localBytes": 180096,
+      "publicBytes": 180096,
+      "localSha256": "27b8eb3628328dea5bfe5b86af3a47f0353573801d7f7883df714f29cbd68b36",
+      "publicSha256": "27b8eb3628328dea5bfe5b86af3a47f0353573801d7f7883df714f29cbd68b36",
+      "identical": true
+    },
+    {
+      "name": "icons-Cc6yvLRd.js",
+      "localExists": true,
+      "publicStatus": 200,
+      "localBytes": 22090,
+      "publicBytes": 22090,
+      "localSha256": "36be3087a4705ae2cd498972d6a8ebf1a1482f84e9862853dc5744729978906c",
+      "publicSha256": "36be3087a4705ae2cd498972d6a8ebf1a1482f84e9862853dc5744729978906c",
+      "identical": true
+    },
+    {
+      "name": "core-engine-Cw2MVdF7.js",
+      "localExists": true,
+      "publicStatus": 200,
+      "localBytes": 126671,
+      "publicBytes": 126671,
+      "localSha256": "3bcda41939d6ea0191fa17623d62bf34ba63f08ac21503ff0b0be833671d8261",
+      "publicSha256": "3bcda41939d6ea0191fa17623d62bf34ba63f08ac21503ff0b0be833671d8261",
+      "identical": true
+    },
+    {
+      "name": "index-C-_X5RXu.css",
+      "localExists": true,
+      "publicStatus": 200,
+      "localBytes": 98370,
+      "publicBytes": 98370,
+      "localSha256": "edd27ba1bfe30b7d70b09d12ff759bc082b8762f2e1e010fa94a252dbd785bf1",
+      "publicSha256": "edd27ba1bfe30b7d70b09d12ff759bc082b8762f2e1e010fa94a252dbd785bf1",
+      "identical": true
+    },
+    {
+      "name": "VramChamber3D-C2NgfIma.js",
+      "localExists": true,
+      "publicStatus": 200,
+      "localBytes": 29491,
+      "publicBytes": 29491,
+      "localSha256": "189bd0b8cc7c2d31300adf0cc475cf1b25c4bded2f2d95e560aaefd43efc3f11",
+      "publicSha256": "189bd0b8cc7c2d31300adf0cc475cf1b25c4bded2f2d95e560aaefd43efc3f11",
+      "identical": true
+    },
+    {
+      "name": "VramChamber3D-DH_1MX1a.css",
+      "localExists": true,
+      "publicStatus": 200,
+      "localBytes": 1852,
+      "publicBytes": 1852,
+      "localSha256": "fffa692e5fc481e1339d127330db8240b78709970be9c2fb54f97e1206f9200a",
+      "publicSha256": "fffa692e5fc481e1339d127330db8240b78709970be9c2fb54f97e1206f9200a",
+      "identical": true
+    },
+    {
+      "name": "three-vendor-D9RAej91.js",
+      "localExists": true,
+      "publicStatus": 200,
+      "localBytes": 558080,
+      "publicBytes": 558080,
+      "localSha256": "b5f9ad3c6726cba41d444ee5761bf9fac265d6257d8d87f3903bed16a8f3e2ea",
+      "publicSha256": "b5f9ad3c6726cba41d444ee5761bf9fac265d6257d8d87f3903bed16a8f3e2ea",
+      "identical": true
+    }
+  ],
+  "summary": {
+    "assets": 8,
+    "identical": 8,
+    "missingLocal": [],
+    "missingPublic": [],
+    "mismatched": []
+  },
+  "conclusion": "PUBLIC_DIST_MATCHES_LATEST_LOCAL_BUILD"
+}

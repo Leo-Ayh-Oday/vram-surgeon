@@ -1,0 +1,21 @@
+ M backend/src/orchestration/coordinator.ts
+ M backend/src/orchestration/processOwnership.ts
+ M backend/src/orchestration/runner/processRunner.ts
+ M docs/05_DS_CLOSURE_REPORT.md
+ M docs/07_v2_evidence/sandbox-1280x800.png
+ M docs/13_BACKEND_D1_CLOSURE_REPORT.md
+ M package-lock.json
+ M package.json
+ M src/components/MemoryBar.module.css
+ M src/components/MemoryBar.tsx
+ M src/components/VramChamber3D/VramChamber3D.tsx
+ M src/pages/HomePage.tsx
+ M src/pages/SandboxPage.module.css
+ M src/pages/SandboxPage.tsx
+ M tests/e2e/app.spec.ts
+ M tests/e2e/showcase.spec.ts
+?? backend/test/pba-windows-identity.test.ts
+?? docs/07_v2_evidence/pba-backend-r1/
+?? docs/07_v2_evidence/pba-frontend-r1/
+?? docs/07_v2_evidence/public-backend-audit/
+?? docs/19_PUBLIC_BACKEND_AUDIT.md

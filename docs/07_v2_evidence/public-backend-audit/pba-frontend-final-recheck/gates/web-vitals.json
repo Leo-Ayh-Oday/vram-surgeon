@@ -1,0 +1,52 @@
+{
+  "measuredAtUtc": "2026-11-29T09:10:47.071Z",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "browser": "151.0.7922.34",
+    "viewport": "1280x800",
+    "cpuCount": 16,
+    "labData": true
+  },
+  "url": "http://127.0.0.1:4174/#/",
+  "metrics": {
+    "inpMs": 72,
+    "lcpMs": 456,
+    "cls": 0.000500016689300537,
+    "interactionEntries": 9
+  },
+  "eagerJavaScript": {
+    "files": [
+      {
+        "path": "/assets/index-Sy4ztXFU.js",
+        "sourceBytes": 336396,
+        "gzipBytes": 106938
+      },
+      {
+        "path": "/assets/motion-CVrZlIx9.js",
+        "sourceBytes": 180096,
+        "gzipBytes": 61544
+      },
+      {
+        "path": "/assets/icons-Cc6yvLRd.js",
+        "sourceBytes": 22090,
+        "gzipBytes": 5418
+      },
+      {
+        "path": "/assets/core-engine-Cw2MVdF7.js",
+        "sourceBytes": 126671,
+        "gzipBytes": 42858
+      }
+    ],
+    "totalGzipBytes": 216758
+  },
+  "lazyThreeRequested": true,
+  "blockedRequests": [],
+  "browserErrors": [],
+  "thresholds": {
+    "inpMs": 200,
+    "lcpMs": 1500,
+    "cls": 0.02,
+    "eagerJavaScriptGzipBytes": 307200
+  }
+}

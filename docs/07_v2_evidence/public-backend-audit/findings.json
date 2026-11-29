@@ -1,0 +1,59 @@
+{
+  "audit": "public-backend-audit",
+  "date": "2026-11-29",
+  "conclusion": "RETURN",
+  "findings": [
+    {
+      "id": "PBA-A01",
+      "severity": "HIGH",
+      "status": "OPEN",
+      "title": "Windows 崩溃恢复仅凭 PID 归属，PID 复用可能误杀无关进程树",
+      "location": "backend/src/orchestration/processOwnership.ts:57-62,105-121; backend/src/adapters/probe.ts:24-29",
+      "reproduction": "静态复现：Windows 上 running attempt 崩溃后旧进程退出；若 OS 将其 PID 复用给无关进程，重启时 process.kill(pid,0) 成功，windows-pid:<pid> 校验恒通过，随后执行 taskkill /PID <pid> /T /F。Windows 真机动态验证 PENDING。",
+      "actual": "恢复路径不核对进程创建时间、Job Object 或环境身份，可能终止无关进程及其子树。",
+      "expected": "无法可靠验证旧 attempt 进程归属时 fail closed；不得仅凭可复用 PID 调用进程树终止。",
+      "rootCause": "Windows ProcessIdentity 仅保存 PID，processStartToken 是固定 windows-pid:<pid> 字符串，不含创建时间或不可复用身份。",
+      "recommendation": "使用 Windows Job Object 或持久化并核验进程创建时间等不可复用身份；归属不明时拒绝恢复。补充 PID 复用模拟测试与真实 Windows 回归。",
+      "evidence": ["security/static-review.json", "backend/crash-process-recovery.log"]
+    },
+    {
+      "id": "PBA-F01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "title": "首页 3D/2D 切换后公式与选中视觉状态不同步",
+      "location": "src/pages/HomePage.tsx:112-115,265-307; src/components/VramChamber3D/VramChamber3D.tsx:57,162-189; src/components/MemoryBar.tsx:48-61",
+      "reproduction": "打开公网首页，桌面 1280×800，切到 3D，点击“模型权重”标签，再切 2D，随后切回 3D。",
+      "actual": "公式 Peek 始终显示“模型权重”，但 2D 色块无选中态；切回 3D 后五个标签也全部为 aria-pressed=false。",
+      "expected": "切换视图时 either 清空 formula/selection，或将同一 selectedLayer 同步映射到 2D 色块与 3D 标签/引擎。",
+      "rootCause": "HomePage 的 selectedLayer 在视图切换后保留；VramChamber3D 的 selected 是组件本地状态，卸载重建即丢失；MemoryBar 没有受控 selected 属性。",
+      "recommendation": "提升选中状态到 HomePage，并让 2D/3D 共用；或在 view 变化时显式清空 selectedLayer 和 3D 内部选中。补充 3D→2D→3D 状态同步回归。",
+      "evidence": ["frontend/selection-sync-probe.json", "frontend/results.json"]
+    },
+    {
+      "id": "PBA-F02",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "title": "带 scenario 查询参数的沙盘路由会强制覆盖场景下拉手动选择",
+      "location": "src/pages/SandboxPage.tsx:233-239,433-440",
+      "reproduction": "打开 /#/sandbox?scenario=32k，在“场景”下拉中点击“8G 爆显存抢救”或“碎片假性 OOM”，也可聚焦触发器后用 ArrowDown+Enter。",
+      "actual": "选择立即被回滚为“32K 长文本崩溃”，URL 仍为 ?scenario=32k，显卡/模型/显存值也保持 32K 场景。",
+      "expected": "手动切换场景应更新 Workbench 状态，并同步更新或清除 URL scenario 参数；深链接只作为初始值，不应持续覆盖用户操作。",
+      "rootCause": "useEffect 将 routeScenario 作为永久真源；只要 activeScenario 与 URL 参数不同就再次 loadScenario(routeScenario)，而下拉 onChange 不更新 URL。",
+      "recommendation": "手动切换时同步 hash 查询参数，或仅在挂载/参数变化时应用一次深链接；补充带 scenario 参数的下拉点击与键盘回归。",
+      "evidence": ["frontend/scenario-dropdown-probe.json", "frontend/results.json"]
+    },
+    {
+      "id": "PBA-S01",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "title": "根前端完整依赖审计存在 2 CRITICAL / 2 HIGH / 1 MODERATE",
+      "location": "package.json:30-31; package-lock.json",
+      "reproduction": "在仓库根目录运行 npm audit --registry=https://registry.npmjs.org。",
+      "actual": "5 个漏洞：tinypool 2 CRITICAL，Playwright 1 HIGH，@vitest/mocker/Vitest 1 MODERATE 及另一 HIGH；生产审计为 0。",
+      "expected": "完整开发依赖树无已知 HIGH/CRITICAL，或对仅开发态风险形成明确隔离与接受记录；不能只报告生产审计。",
+      "rootCause": "Vitest 3.2.7 与 Playwright 1.51.1 落后于已修复版本。",
+      "recommendation": "升级 Vitest 至 5.1.2、Playwright 至 >=1.55.1，重跑根 107 单测、E2E、build 与完整 npm audit；保留生产审计 0 证据。",
+      "evidence": ["security/root-audit-full.log", "security/root-audit-production.log", "security/root-vulnerable-versions.txt"]
+    }
+  ]
+}

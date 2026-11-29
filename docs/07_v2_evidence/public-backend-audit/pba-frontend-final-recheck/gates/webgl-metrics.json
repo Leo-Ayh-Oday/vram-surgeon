@@ -1,0 +1,27 @@
+{
+  "url": "http://127.0.0.1:4174/#/",
+  "measuredAt": "2026-11-29T09:10:54.050Z",
+  "browser": "chromium-headless",
+  "viewport": "1280x800",
+  "metrics": {
+    "fpsMedian": 59.88023952095874,
+    "drawCallsPeak": 12,
+    "trianglesPeak": 538,
+    "consoleErrors": 0,
+    "idleRafStarts": 0,
+    "renderedFrames": 173,
+    "durationMs": 3007.3999999999996,
+    "viewpoint": "iso",
+    "reducedMotion": false
+  },
+  "thresholds": {
+    "fpsMedianMin": 55,
+    "drawCallsPeakMax": 60,
+    "trianglesPeakMax": 30000,
+    "consoleErrorsMax": 0,
+    "idleRafStartsMax": 0
+  },
+  "passed": true,
+  "consoleErrors": 0,
+  "consoleErrorSamples": []
+}

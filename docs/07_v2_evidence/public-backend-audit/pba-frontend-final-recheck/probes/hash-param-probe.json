@@ -1,0 +1,9 @@
+{
+  "before": "http://127.0.0.1:4174/#/sandbox?scenario=32k&keep=one%20two",
+  "after": "http://127.0.0.1:4174/#/sandbox?scenario=8g&keep=one+two",
+  "state": {
+    "scenario": "8G 爆显存抢救",
+    "vram": "11.03"
+  },
+  "pass": true
+}

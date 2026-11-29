@@ -1,0 +1,5 @@
+vitest 5.1.2
+@vitest/mocker 5.1.2
+@playwright/test 1.65.1
+playwright 1.65.1
+playwright-core 1.65.1

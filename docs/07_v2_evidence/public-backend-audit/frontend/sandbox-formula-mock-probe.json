@@ -1,0 +1,14 @@
+{
+  "formula": {
+    "dialog": "公式与优化明细每一项显存占用，都能追溯到字节推导。模型权重14.96 GB梯度与优化器0.63 GB激活值173 GB输出层词表峰值0.50 GB系统与碎片8.02 GB模型权重14.96 GBBF16 backbone (mode=lora): 8030261248 × 2 = 16060522496 B = 14.957527160644531 GiB公式与步骤均由核心引擎生成，前端只渲染。",
+    "status": null,
+    "selected": [
+      "weights"
+    ]
+  },
+  "mockBefore": "unconfirmed",
+  "mockPaired": "paired",
+  "mockAfterConfigChange": "unconfirmed",
+  "theoreticalAfter": "— GB",
+  "errors": []
+}

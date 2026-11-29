@@ -1,0 +1,10 @@
+{
+  "routes": 10,
+  "matrixStates": 96,
+  "matrixFailures": 2,
+  "rapidSamples": 160,
+  "errorCount": 0,
+  "warningCount": 154,
+  "externalRequests": [],
+  "backendRequests": []
+}
