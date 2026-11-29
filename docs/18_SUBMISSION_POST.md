@@ -5,7 +5,7 @@
 > 开发工具：Qoder
 > 作品链接：https://vram-surgeon-mwp9ka0l9bk.qoder.zone
 > 代码仓库：https://github.com/Leo-Ayh-Oday/vram-surgeon
-> 当前版本：v0.1.0（本地封版提交 `8f2cfad`）
+> 当前版本：v0.1.0（最终提交 `08d08fe`）
 
 ## 一、自我介绍
 
@@ -90,12 +90,13 @@
 
 ## 七、测试与证据
 
-- 前端：107/107 单测，Chromium/Firefox 各 44/44，共 88/88 E2E。
-- 后端：171/171 测试，OpenAPI 18 paths，真实 HTTP/SSE 37/37，D1 HTTP 14/14。
+- 前端：107/107 单测，Chromium/Firefox E2E 94/94。
+- 后端：175 passed / 1 skipped（仅真实 Windows 回归在 Linux 跳过），OpenAPI 18 paths，真实 HTTP/SSE 37/37，D1 HTTP 14/14。
 - R04：repeat3 6/6，x/scaleX 双变异均被杀死，恢复后 2/2。
-- 性能：INP 40ms、LCP 496ms、CLS 0.000531、eager JS gzip 214,826 bytes。
-- WebGL：59.88 FPS、11 draw calls、614 triangles、console errors 0、idle RAF 0。
+- 性能：INP 72ms、LCP 456ms、CLS 0.0005000、eager JS gzip 216,758 bytes。
+- WebGL：59.88 FPS、12 draw calls、538 triangles、console errors 0、idle RAF 0。
 - 无障碍：axe 20 组 0 violation；触控 10 组 0 failure。
+- 依赖审计：前端完整/生产 npm audit 均 0 vulnerabilities；后端生产 0、完整 0 HIGH/CRITICAL。
 - 90 秒彩排：8/8 步通过，7 张截图，外部请求 0。
 
 完整报告：`docs/17_RELEASE_REPORT.md`。
