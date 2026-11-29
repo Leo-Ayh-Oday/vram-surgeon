@@ -1,0 +1,2 @@
+model_name_or_path: external/model
+finetuning_type: lora

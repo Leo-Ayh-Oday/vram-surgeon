@@ -1,0 +1,120 @@
+{
+  "measuredAtUtc": "2026-11-27T04:34:57.405Z",
+  "baseUrl": "http://127.0.0.1:4174",
+  "browser": "134.0.6998.35",
+  "results": [
+    {
+      "name": "desktop home dynamically requests separate showcase and three chunks",
+      "status": "PASS",
+      "details": [
+        "http://127.0.0.1:4174/assets/VramChamber3D-CxU2CwiM.js",
+        "http://127.0.0.1:4174/assets/three-vendor-D9RAej91.js",
+        "http://127.0.0.1:4174/assets/VramChamber3D-DH_1MX1a.css"
+      ]
+    },
+    {
+      "name": "home range and before/after do not mutate existing Workbench state",
+      "status": "PASS",
+      "details": {
+        "beforeSeq": "3072",
+        "afterSeq": "3072",
+        "beforeValue": "13.89",
+        "afterValue": "13.89"
+      }
+    },
+    {
+      "name": "mobile home defaults to 2D and does not request 3D chunks",
+      "status": "PASS",
+      "details": {
+        "mobileChunkRequests": []
+      }
+    },
+    {
+      "name": "reduced-motion desktop defaults to 2D and does not request 3D chunks",
+      "status": "PASS",
+      "details": {
+        "reducedChunkRequests": []
+      }
+    },
+    {
+      "name": "WebGL2 unavailable falls back to MemoryBar without white screen",
+      "status": "PASS",
+      "details": {
+        "fallbackVisible": true
+      }
+    },
+    {
+      "name": "five home/sandbox cycles dispose engines and remove global hooks",
+      "status": "PASS",
+      "details": {
+        "disposalCount": 11,
+        "cycleErrors": []
+      }
+    },
+    {
+      "name": "actual RAF stops after static chamber settles",
+      "status": "PASS",
+      "details": {
+        "requested": 0,
+        "fired": 0
+      }
+    },
+    {
+      "name": "actual RAF stops after metrics sampling and auto-rotation end",
+      "status": "PASS",
+      "details": {
+        "postMetricsRaf": {
+          "requested": 0,
+          "fired": 0
+        },
+        "metrics": {
+          "fpsMedian": 59.880239520962,
+          "drawCallsPeak": 11,
+          "trianglesPeak": 614,
+          "consoleErrors": 0,
+          "idleRafStarts": 0,
+          "renderedFrames": 179,
+          "durationMs": 3007.5999999880805,
+          "viewpoint": "iso",
+          "reducedMotion": false
+        }
+      }
+    },
+    {
+      "name": "fragmentation SVG uses custom core ratios, has no WebGL, and fits mobile",
+      "status": "PASS",
+      "details": {
+        "capacity": 16,
+        "allocated": 10,
+        "gap": 2,
+        "tried": 5,
+        "requestRatio": 0.3125,
+        "renderedRequestRatio": 0.3124999457815909,
+        "allocatedRatio": 0.625,
+        "canvasCount": 0,
+        "overflow": false
+      }
+    },
+    {
+      "name": "diagnosis handoff retains repair context and healed config can restore",
+      "status": "PASS",
+      "details": {
+        "expandableAfterHeal": true,
+        "expandableAfterRestore": false
+      }
+    },
+    {
+      "name": "offline blocker aborts a deliberately injected non-localhost request",
+      "status": "PASS",
+      "details": {
+        "fetchOutcome": "blocked",
+        "blocked": [
+          "https://offline-audit.invalid/probe"
+        ]
+      }
+    }
+  ],
+  "externalRequests": [],
+  "browserErrors": [],
+  "status": "PASS"
+}

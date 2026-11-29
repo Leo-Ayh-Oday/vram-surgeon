@@ -1,0 +1,7 @@
+docs/13_BACKEND_D1_CLOSURE_REPORT.md:444: trailing whitespace.
++> 本棒：backend PBA-R1  
+docs/13_BACKEND_D1_CLOSURE_REPORT.md:445: trailing whitespace.
++> 状态：**FIXED-PENDING-REVIEW**  
+docs/13_BACKEND_D1_CLOSURE_REPORT.md:446: trailing whitespace.
++> 输入：`docs/19_PUBLIC_BACKEND_AUDIT.md` PBA-A01 HIGH 与 `security/static-review.json`。  
+diff_check_exit=2

@@ -1,0 +1,110 @@
+.figure {
+  margin: 20px 0 0;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+
+.svgLabel,
+.regionLabel,
+.svgNote {
+  fill: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.svgLabel,
+.regionLabel {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.svgNote {
+  fill: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.requestTrack {
+  fill: var(--track);
+  stroke: var(--border);
+}
+
+.requestBlock {
+  fill: var(--danger);
+}
+
+.rail {
+  fill: var(--track);
+  stroke: var(--border);
+}
+
+.allocatedBlock {
+  fill: var(--viz-gradopt);
+}
+
+.gapBlock {
+  stroke: var(--surface);
+  stroke-width: 1;
+}
+
+.divider {
+  stroke: var(--surface);
+  stroke-width: 3;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.caption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.caption i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.allocatedDot {
+  background: var(--viz-gradopt);
+}
+
+.gapDot {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+}
+
+.requestDot {
+  background: var(--danger);
+}
+
+.disclosure {
+  margin-top: 10px;
+  color: var(--text-tertiary);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 520px) {
+  .svgLabel,
+  .regionLabel {
+    font-size: 15px;
+  }
+
+  .svgNote {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "indexSha256": "ca24aeb18b57b4bbbc250ceb9eb8675900d38d51a0ea2f5025efac079f6cbe04",
+  "assets": [
+    {
+      "file": "VramChamber3D-BzKc8_m9.js",
+      "bytes": 29624,
+      "sha256": "c3adfb8ffdcf0c2053a8bc8ef6ba31ccf2ab5fce430e68a1db740b6c00102d5d"
+    },
+    {
+      "file": "VramChamber3D-DH_1MX1a.css",
+      "bytes": 1852,
+      "sha256": "fffa692e5fc481e1339d127330db8240b78709970be9c2fb54f97e1206f9200a"
+    },
+    {
+      "file": "core-engine-Cw2MVdF7.js",
+      "bytes": 126671,
+      "sha256": "3bcda41939d6ea0191fa17623d62bf34ba63f08ac21503ff0b0be833671d8261"
+    },
+    {
+      "file": "icons-Cc6yvLRd.js",
+      "bytes": 22090,
+      "sha256": "36be3087a4705ae2cd498972d6a8ebf1a1482f84e9862853dc5744729978906c"
+    },
+    {
+      "file": "index-1VsmMkCY.css",
+      "bytes": 98609,
+      "sha256": "e6e724619d4c6474fdfc12ee9453ef28fb048ee393bc1b7a5b64e0812500f08e"
+    },
+    {
+      "file": "index-Sy4ztXFU.js",
+      "bytes": 336396,
+      "sha256": "dec2d03fd1b4ee9ed4582051c22b22a4a8f1e3c088ab0540fef17531a345192e"
+    },
+    {
+      "file": "motion-CVrZlIx9.js",
+      "bytes": 180096,
+      "sha256": "27b8eb3628328dea5bfe5b86af3a47f0353573801d7f7883df714f29cbd68b36"
+    },
+    {
+      "file": "three-vendor-D9RAej91.js",
+      "bytes": 558080,
+      "sha256": "b5f9ad3c6726cba41d444ee5761bf9fac265d6257d8d87f3903bed16a8f3e2ea"
+    }
+  ]
+}

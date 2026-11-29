@@ -1,0 +1,103 @@
+{
+  "scene": {
+    "adapter": "threejs",
+    "recipe": "home-showcase + sandbox-spatial-dashboard + exploded-view",
+    "files": [
+      "src/components/VramChamber3D/chamberEngine.ts",
+      "src/components/VramChamber3D/VramChamber3D.tsx",
+      "src/components/VramChamber3D/VramChamber3D.module.css",
+      "src/pages/HomePage.tsx",
+      "src/pages/HomePage.module.css",
+      "src/pages/SandboxPage.tsx",
+      "src/pages/SandboxPage.module.css",
+      "scripts/collect-webgl-metrics.mjs",
+      "scripts/capture-viewpoints.mjs",
+      "scripts/capture-baton-c.mjs",
+      "scripts/probe-dispose.mjs"
+    ]
+  },
+  "assets": [],
+  "runtime": {
+    "browser": "chromium-headless 134.0.6998.35",
+    "viewport": "1280x800",
+    "fpsMedian": 59.88023952095874,
+    "drawCallsPeak": 11,
+    "trianglesPeak": 614,
+    "textureMemoryMb": 0,
+    "consoleErrors": 0
+  },
+  "fallback": {
+    "mobile": "reduced-scene",
+    "reducedMotion": "static-camera",
+    "webglFailure": "MemoryBar"
+  },
+  "screenshots": [
+    "docs/07_v2_evidence/c-final-viewpoints/light-front.png",
+    "docs/07_v2_evidence/c-final-viewpoints/light-iso.png",
+    "docs/07_v2_evidence/c-final-viewpoints/light-mobile.png",
+    "docs/07_v2_evidence/c-final-viewpoints/dark-front.png",
+    "docs/07_v2_evidence/c-final-viewpoints/dark-iso.png",
+    "docs/07_v2_evidence/c-final-viewpoints/dark-mobile.png",
+    "docs/07_v2_evidence/c-screenshots/home-32k-light-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/home-32k-dark-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/home-healed-light-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/home-healed-dark-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-8g-light-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-8g-dark-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-32k-light-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-32k-dark-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-healed-light-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-healed-dark-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-exploded-light-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-exploded-dark-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/home-32k-light-390x844.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-8g-light-390x844.png",
+    "docs/07_v2_evidence/c-screenshots/sandbox-32k-light-390x844.png",
+    "docs/07_v2_evidence/c-screenshots/diagnose-fragmentation-light-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/diagnose-fragmentation-dark-1280x800.png",
+    "docs/07_v2_evidence/c-screenshots/diagnose-fragmentation-light-390x844.png"
+  ],
+  "verdict": "REVIEW",
+  "notes": "v2 棒 C 交付证据。首页 2K/8K/32K 与优化前后均来自本机核心计算；3D 为独立懒加载 chunk，移动端和 reduced-motion 默认 2D。急救碎片图只使用探针已有字段，并明确未提供最大连续空闲指标。",
+  "measurement": {
+    "metricsArtifact": "docs/07_v2_evidence/c-webgl-metrics/metrics.json",
+    "renderedFrames": 181,
+    "durationMs": 3007.9000000059605,
+    "idleRafStarts": 0,
+    "disposeArtifact": "docs/07_v2_evidence/c-dispose-probe.json",
+    "disposeCalls": {
+      "floorGridGeometry": 1,
+      "geometry": 1,
+      "material": 1,
+      "controls": 1,
+      "renderer": 1,
+      "ownedTextureCount": 0
+    }
+  },
+  "budgets": {
+    "fpsMedianMin": 55,
+    "drawCallsPeakMax": 60,
+    "trianglesPeakMax": 30000,
+    "consoleErrorsMax": 0,
+    "idleRafStartsMax": 0,
+    "eagerGzipBytes": 214781,
+    "eagerGzipBytesMax": 307200,
+    "threeVendorLazy": true,
+    "labInpMs": 32,
+    "labLcpMs": 276,
+    "labCls": 0.00047666015625
+  },
+  "rehearsal": {
+    "artifact": "docs/07_v2_evidence/c-rehearsal/rehearsal.json",
+    "offline": true,
+    "blockedRequests": 0,
+    "stepsPassed": 6
+  },
+  "manualSchemaReview": {
+    "requiredFieldsPresent": true,
+    "runtimeNumbersMeasured": true,
+    "screenshotsExist": true,
+    "scriptsExist": true,
+    "validatorIsStructuralOnly": true
+  }
+}

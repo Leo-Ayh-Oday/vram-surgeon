@@ -1,0 +1,14 @@
+{
+  "url": "http://127.0.0.1:4174/?viewpoint=iso#/sandbox?scenario=8g",
+  "measuredAt": "2026-11-29T09:12:40.336Z",
+  "calls": {
+    "floorGridGeometry": 1,
+    "geometry": 1,
+    "material": 1,
+    "controls": 1,
+    "renderer": 1,
+    "ownedTextureCount": 0
+  },
+  "errors": [],
+  "passed": true
+}

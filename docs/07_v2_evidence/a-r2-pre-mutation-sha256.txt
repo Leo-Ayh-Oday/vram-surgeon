@@ -1,0 +1,4 @@
+037f0d00f1e6fc7a197a9d75363dcfad0f5c252def015aef1f3269640b968f4c  src/components/MemoryBar.tsx
+c841702843930902d0f722058fa836eaca3a6c1bef90c4b460fe3a4251ada994  src/components/MemoryBar.module.css
+ad05d5ac1882cc62193949ae3320dbcfebd76ff2e3de6a2d082052c50e7673a4  src/pages/SandboxPage.tsx
+b252718787ce452389361ef12c50abc92da222bd477089ecb1854bc12e875a55  tests/e2e/app.spec.ts

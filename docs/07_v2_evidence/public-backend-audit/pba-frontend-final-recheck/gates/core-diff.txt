@@ -1,0 +1,1 @@
+core_diff_exit=0

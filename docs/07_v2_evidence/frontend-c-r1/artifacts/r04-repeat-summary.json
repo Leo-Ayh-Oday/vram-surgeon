@@ -1,0 +1,7 @@
+{
+  "runs": 6,
+  "maxLeftErrorPx": 7.81658935546875,
+  "maxWidthErrorPx": 11.5419921875,
+  "tolerancePx": 12,
+  "passed": true
+}

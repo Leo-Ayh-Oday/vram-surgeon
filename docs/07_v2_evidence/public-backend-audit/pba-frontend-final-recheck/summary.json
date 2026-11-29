@@ -1,0 +1,50 @@
+{
+  "audit": "PBA final recheck",
+  "date": "2026-11-29",
+  "conclusion": "PASS",
+  "openFindings": 0,
+  "findings": {
+    "PBA-A01": "CLOSED",
+    "PBA-F01": "CLOSED",
+    "PBA-F02": "CLOSED",
+    "PBA-S01": "CLOSED"
+  },
+  "gates": {
+    "typecheck": "PASS",
+    "unit": "107/107",
+    "core": "42/42",
+    "build": "PASS",
+    "e2e": "94/94",
+    "accessibility": "20 scans / 0 violations",
+    "touchTargets": "10 scans / 0 failures",
+    "webVitals": { "inpMs": 72, "lcpMs": 456, "cls": 0.000500016689300537, "eagerJavaScriptGzipBytes": 216758, "blockedRequests": 0, "browserErrors": 0 },
+    "webgl": { "fpsMedian": 59.88023952095874, "drawCallsPeak": 12, "trianglesPeak": 538, "consoleErrors": 0, "idleRafStarts": 0 },
+    "dispose": { "floorGridGeometry": 1, "geometry": 1, "material": 1, "controls": 1, "renderer": 1, "ownedTextureCount": 0 },
+    "rootFullAudit": "0 vulnerabilities",
+    "rootProductionAudit": "0 vulnerabilities",
+    "backendRegression": "175 passed / 1 skipped",
+    "frontendSnapshot": "PASS",
+    "backendPbaA01Snapshot": "PASS",
+    "pbaAlignedFrozen16": "PASS",
+    "coreDiff": "0 bytes"
+  },
+  "deployment": {
+    "currentPublic": "OLD_DEPLOYMENT_EXPECTED",
+    "localBuildReady": true,
+    "authorizedRedeployAllowed": true,
+    "contestSubmissionAllowed": true,
+    "submissionCondition": "Redeploy the audited local build, then verify public 8/8 JS/CSS asset hashes and five-route smoke before formal submission."
+  },
+  "environmentPending": [
+    "real GPU training/calibration",
+    "real Windows",
+    "PowerShell 5.1",
+    "public Hugging Face / BL-01",
+    "BL-02 native directory picker",
+    "Firefox real WebGL"
+  ],
+  "nonBlockingNotes": [
+    "docs/13 PBA chapter has three Markdown trailing-double-space lines; product code and gates are unaffected.",
+    "Legacy backend frozen16 differs only in root package.json/package-lock.json due to the approved S01 dependency upgrade; the PBA-aligned frozen16 passes."
+  ]
+}

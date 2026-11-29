@@ -1,0 +1,18 @@
+import { chromium, expect } from '@playwright/test';
+import { writeFileSync } from 'node:fs';
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+await page.goto('http://127.0.0.1:4174/#/sandbox?scenario=32k&keep=one%20two', { waitUntil: 'networkidle' });
+const before = page.url();
+await page.getByRole('combobox', { name: '场景', exact: true }).click();
+await page.getByRole('option', { name: '8G 爆显存抢救', exact: true }).click();
+await expect(page.getByTestId('vram-value')).toHaveText('11.03');
+const after = page.url();
+const state = await page.evaluate(() => ({ scenario: document.querySelector('[role="combobox"][aria-label="场景"]')?.textContent?.trim(), vram: document.querySelector('[data-testid="vram-value"]')?.textContent?.trim() }));
+const url = new URL(after);
+const hash = new URLSearchParams(url.hash.split('?')[1]);
+const pass = hash.get('scenario') === '8g' && hash.get('keep') === 'one two' && state.scenario === '8G 爆显存抢救' && state.vram === '11.03';
+writeFileSync('docs/07_v2_evidence/public-backend-audit/pba-frontend-final-recheck/probes/hash-param-probe.json', JSON.stringify({ before, after, state, pass }, null, 2));
+console.log(JSON.stringify({ before, after, state, pass }, null, 2));
+await browser.close();
+if (!pass) process.exitCode = 1;

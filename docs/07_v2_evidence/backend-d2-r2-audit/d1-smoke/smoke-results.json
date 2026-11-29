@@ -1,0 +1,79 @@
+{
+  "node": "v22.23.5",
+  "openapi": "3.1.0",
+  "realProbe": "PENDING_UNAVAILABLE_503",
+  "results": [
+    {
+      "endpoint": "/health",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/openapi.json",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/analyze",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/artifacts/preview",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/models/parse",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/models/parse",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/models/parse",
+      "status": 403,
+      "ok": true,
+      "code": "NETWORK_DISABLED"
+    },
+    {
+      "endpoint": "/v1/telemetry/import",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/telemetry/import",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/telemetry/probe",
+      "status": 503,
+      "ok": true,
+      "code": "PROBE_UNAVAILABLE"
+    },
+    {
+      "endpoint": "/v1/datasets/scan",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/datasets/allocate",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "endpoint": "/v1/jobs/0ab998af-c5b2-4dc3-a26c-dd1bd2a0d7b6",
+      "status": 200,
+      "ok": true
+    }
+  ]
+}

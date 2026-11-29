@@ -1,0 +1,4 @@
+104c4ff3402f927a1a93b4ce3351e88485fb3b194ac6eb1fd7c01340e54321df  docs/07_v2_evidence/joint-release/artifacts/frontend-product-sha256.txt
+e0ebfc325e10feac454953dd6c35f057da076d55932470d09698645dbfc8df28  docs/07_v2_evidence/joint-release/artifacts/backend-product-sha256.txt
+3bc0718a2b096ac0530669d867cc48dfbff957685858ff9d3be3413f0faf3a86  docs/07_v2_evidence/joint-release/artifacts/release-component-sha256.txt
+c210fef830e13cee6eb49d08e9f0a0686f0802478a5100620af3e21d6b2bc2b1  docs/07_v2_evidence/joint-release/artifacts/frozen-static-audit.json

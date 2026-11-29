@@ -1,0 +1,6 @@
+v18.19.1
+9.2.0
+v22.23.5
+Version 1.51.1
+Linux localhost 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+NVIDIA GeForce RTX 3060 Laptop GPU, 595.97, 6144 MiB

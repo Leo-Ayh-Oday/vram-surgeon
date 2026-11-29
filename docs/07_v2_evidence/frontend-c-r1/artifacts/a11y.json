@@ -1,0 +1,134 @@
+{
+  "measuredAtUtc": "2026-11-27T04:14:25.506Z",
+  "environment": {
+    "browser": "134.0.6998.35",
+    "node": "v18.19.1",
+    "platform": "linux",
+    "labData": true
+  },
+  "standard": "WCAG 2.2 A/AA via axe tags wcag2a/wcag2aa/wcag21a/wcag21aa",
+  "scans": [
+    {
+      "route": "#/",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/sandbox?scenario=8g",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/diagnose?scenario=frag",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/export",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/benchmark",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/sandbox?scenario=8g",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/diagnose?scenario=frag",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/export",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/benchmark",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": []
+    },
+    {
+      "route": "#/",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": []
+    },
+    {
+      "route": "#/sandbox?scenario=8g",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": []
+    },
+    {
+      "route": "#/diagnose?scenario=frag",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": []
+    },
+    {
+      "route": "#/export",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": []
+    },
+    {
+      "route": "#/benchmark",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": []
+    },
+    {
+      "route": "#/",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": []
+    },
+    {
+      "route": "#/sandbox?scenario=8g",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": []
+    },
+    {
+      "route": "#/diagnose?scenario=frag",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": []
+    },
+    {
+      "route": "#/export",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": []
+    },
+    {
+      "route": "#/benchmark",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": []
+    }
+  ],
+  "violationCount": 0,
+  "criticalOrSeriousCount": 0
+}

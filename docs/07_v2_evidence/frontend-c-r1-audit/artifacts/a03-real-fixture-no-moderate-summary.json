@@ -1,0 +1,9 @@
+{
+  "measuredAtUtc": "2026-11-27T04:26:20.210Z",
+  "fixture": "local heading-order moderate violation",
+  "exitCode": 0,
+  "violationCount": 0,
+  "criticalOrSeriousCount": 0,
+  "impacts": [],
+  "passed": false
+}

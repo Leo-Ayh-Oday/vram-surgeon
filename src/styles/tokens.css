@@ -1,0 +1,189 @@
+/* =============================================================================
+ * 显存医生 — 设计 Token
+ * 方向：现代、通透、克制。浅灰画布 + 纯白卡片 + 柔和层级；暗色为哑光深灰。
+ * 纪律：UI 用 Inter / 系统中文字体；数字、公式、代码用 JetBrains Mono。
+ * ============================================================================= */
+
+:root {
+  --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system,
+    sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* 布局 */
+  --nav-h: 56px;
+  --container: 1200px;
+  --container-wide: 1440px;
+
+  /* 字号阶梯 */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 40px;
+  --text-5xl: 52px;
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* 层级 */
+  --z-nav: 20;
+  --z-drawer: 40;
+  --z-modal: 60;
+  --z-tooltip: 80;
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-muted: #f8f9fb;
+  --surface-hover: #f3f4f6;
+  --border: #e6e8ec;
+  --border-strong: #d5d9e0;
+
+  --text: #111827;
+  --text-secondary: #4b5563;
+  --text-tertiary: #5f6a7d;
+
+  --primary: #111827;
+  --primary-text: #ffffff;
+  --primary-hover: #1f2937;
+
+  --nav-active-bg: #f3f4f6;
+  --track: #eef1f5;
+  --selection: rgba(17, 24, 39, 0.12);
+
+  --danger: #c81e1e;
+  --danger-soft: #fef2f2;
+  --danger-border: #fecaca;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --success-border: #a7f3d0;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --warning-border: #fde68a;
+
+  --tooltip-bg: #111827;
+  --tooltip-text: #f9fafb;
+  --overlay: rgba(15, 23, 42, 0.36);
+  --focus-ring: #111827;
+
+  --code-bg: #f8f9fb;
+  --code-border: #e6e8ec;
+  --code-text: #1f2937;
+  --code-muted: #5f6a7d;
+  --code-key: #1d4ed8;
+  --code-string: #047857;
+
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.18);
+  --shadow-button: 0 1px 2px rgba(15, 23, 42, 0.08);
+
+  /* 显存分类色（现代柔和色阶，数据专用） */
+  --viz-weights: #64748b;
+  --viz-gradopt: #60a5fa;
+  --viz-activations: #2dd4bf;
+  --viz-logits: #f59e0b;
+  --hatch-sysfrag: repeating-linear-gradient(
+    45deg,
+    rgba(100, 116, 139, 0.3) 0 2px,
+    transparent 2px 6px
+  );
+  --hatch-overflow: repeating-linear-gradient(
+    45deg,
+    rgba(220, 38, 38, 0.2) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0f1115;
+  --surface: #171a21;
+  --surface-muted: #1d2129;
+  --surface-hover: #222734;
+  --border: #262b36;
+  --border-strong: #343b48;
+
+  --text: #e8eaed;
+  --text-secondary: #a6adb8;
+  --text-tertiary: #8b93a0;
+
+  --primary: #f3f4f6;
+  --primary-text: #111827;
+  --primary-hover: #ffffff;
+
+  --nav-active-bg: #222734;
+  --track: #232833;
+  --selection: rgba(243, 244, 246, 0.18);
+
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --danger-border: rgba(248, 113, 113, 0.3);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.3);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+  --warning-border: rgba(251, 191, 36, 0.3);
+
+  --tooltip-bg: #f3f4f6;
+  --tooltip-text: #111827;
+  --overlay: rgba(0, 0, 0, 0.55);
+  --focus-ring: #f3f4f6;
+
+  --code-bg: #12151b;
+  --code-border: #262b36;
+  --code-text: #d7dbe2;
+  --code-muted: #8b93a0;
+  --code-key: #93c5fd;
+  --code-string: #6ee7b7;
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-button: 0 1px 2px rgba(0, 0, 0, 0.4);
+
+  --viz-weights: #94a3b8;
+  --viz-gradopt: #93c5fd;
+  --viz-activations: #5eead4;
+  --viz-logits: #fcd34d;
+  --hatch-sysfrag: repeating-linear-gradient(
+    45deg,
+    rgba(148, 163, 184, 0.28) 0 2px,
+    transparent 2px 6px
+  );
+  --hatch-overflow: repeating-linear-gradient(
+    45deg,
+    rgba(248, 113, 113, 0.24) 0 2px,
+    transparent 2px 6px
+  );
+}

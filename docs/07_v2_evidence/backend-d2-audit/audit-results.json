@@ -1,0 +1,189 @@
+{
+  "node": "v22.23.5",
+  "realRunner": true,
+  "fakeRunner": false,
+  "realGpuTraining": "PENDING_NO_CUDA_AND_NO_WINDOWS",
+  "passed": 14,
+  "total": 14,
+  "results": [
+    {
+      "name": "health",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "openapi-3.1",
+      "ok": true,
+      "paths": 18
+    },
+    {
+      "name": "d1-http-regression",
+      "ok": true,
+      "fixtureOnlyTelemetry": true,
+      "results": [
+        {
+          "name": "health",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "openapi",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "analyze",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "models-parse",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "telemetry-import-fixture",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "telemetry-probe-unavailable",
+          "ok": true,
+          "status": 503
+        },
+        {
+          "name": "datasets-scan",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "datasets-allocate",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "artifacts-preview",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "jobs-create",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "jobs-get",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "jobs-idempotent",
+          "ok": true,
+          "status": 200
+        },
+        {
+          "name": "unauthorized",
+          "ok": true,
+          "status": 401
+        },
+        {
+          "name": "path-traversal",
+          "ok": true,
+          "status": 400
+        }
+      ]
+    },
+    {
+      "0": {
+        "status": 200,
+        "body": "{\"data\":{\"id\":\"901b4410-0c38-49a7-9193-b307148c4a2e\",\"createdAtUtc\":\"2026-11-27T05:46:29.864Z\",\"updatedAtUtc\":\"2026-11-27T05:46:29.864Z\",\"gpu\":{\"id\":\"rtx-5050-8g\",\"name\":\"NVIDIA GeForce RTX 5050\",\"vramGb\":8,\"architecture\":\"Blackwell\",\"memoryBusWidthBits\":128,\"memoryBandwidthGbPerSec\":320,\"fp16Tflops\":52.7,\"int8Tflops\":105.4,\"supportsBf16\":true,\"supportsFp8\":true},\"model\":{\"modelId\":\"Qwen/Qwen2.5-7B-Instruct\",\"numParams\":7615487488,\"hiddenSize\":3584,\"intermediateSize\":18944,\"numHiddenLayers\":28,\""
+      },
+      "1": {
+        "status": 200,
+        "body": "{\"data\":{\"id\":\"901b4410-0c38-49a7-9193-b307148c4a2e\",\"createdAtUtc\":\"2026-11-27T05:46:29.864Z\",\"updatedAtUtc\":\"2026-11-27T05:46:29.864Z\",\"gpu\":{\"id\":\"rtx-5050-8g\",\"name\":\"NVIDIA GeForce RTX 5050\",\"vramGb\":8,\"architecture\":\"Blackwell\",\"memoryBusWidthBits\":128,\"memoryBandwidthGbPerSec\":320,\"fp16Tflops\":52.7,\"int8Tflops\":105.4,\"supportsBf16\":true,\"supportsFp8\":true},\"model\":{\"modelId\":\"Qwen/Qwen2.5-7B-Instruct\",\"numParams\":7615487488,\"hiddenSize\":3584,\"intermediateSize\":18944,\"numHiddenLayers\":28,\""
+      },
+      "name": "start-responses",
+      "ok": true
+    },
+    {
+      "name": "real-python-quick-start-idempotent",
+      "ok": true,
+      "status": "succeeded",
+      "attempts": 1,
+      "audit": 5
+    },
+    {
+      "name": "live-sse-order-terminal",
+      "ok": true,
+      "bytes": 1675
+    },
+    {
+      "name": "runner-argv-env-redaction",
+      "ok": true,
+      "stdout": "argv=['中文 参数']\noffline=1\nleak=[redacted]\npath=[path]\n"
+    },
+    {
+      "name": "artifact-download-hash",
+      "ok": true,
+      "status": 200,
+      "sha256": "59e2957c830384c213c740c0d03323dc0803ba5f82481cf811060897f2be9aff"
+    },
+    {
+      "name": "repair-core-atomic-idempotent",
+      "ok": true,
+      "attempts": 2,
+      "source": "repair"
+    },
+    {
+      "name": "failed-process-telemetry-loss",
+      "ok": true,
+      "finding": "D2-A04",
+      "jobStatus": "failed",
+      "exitCode": 7,
+      "telemetry": {
+        "status": "not-reported",
+        "peakReservedGib": null
+      },
+      "telemetryFileExists": false
+    },
+    {
+      "name": "live-cancel-tree-idempotent",
+      "ok": true,
+      "parent": 968031,
+      "child": 968032,
+      "parentAlive": false,
+      "childAlive": false,
+      "attempts": 1
+    },
+    {
+      "name": "log-limit-enforced",
+      "ok": true,
+      "stdoutBytes": 1024,
+      "reason": "LOG_LIMIT_EXCEEDED"
+    },
+    {
+      "name": "event-store-amplification",
+      "ok": true,
+      "finding": "D2-A02",
+      "eventLines": 497,
+      "eventBytes": 82689,
+      "stdoutBytes": 1024,
+      "amplification": 80.75,
+      "projectedDefaultMaxGiB": 1292.02
+    },
+    {
+      "name": "crash-recovery-orphan-process",
+      "ok": true,
+      "finding": "D2-A01",
+      "oldParent": 968148,
+      "oldChild": 968149,
+      "oldAliveAfterCrash": true,
+      "recoveredStatus": "failed",
+      "recoveredReason": "PROCESS_LOST",
+      "retryStatus": 200,
+      "newParent": 968160,
+      "oldStillAliveAfterRetry": true,
+      "concurrentGpuProcesses": 2
+    }
+  ]
+}

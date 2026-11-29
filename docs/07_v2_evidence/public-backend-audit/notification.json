@@ -1,0 +1,12 @@
+{
+  "sentAt": "2026-11-29",
+  "targetSessionId": "00f9fbd5-57d5-4e59-94dd-0af00494b751",
+  "sessionRef": {
+    "authorityEndpointId": "52bb8a70-6ef5-45fd-aa69-1392275537b2",
+    "sessionId": "00f9fbd5-57d5-4e59-94dd-0af00494b751"
+  },
+  "callbackMode": "supervise",
+  "result": "messageSent",
+  "runtimeState": "opening",
+  "note": "首次带本地绝对路径附件被 MCP 拒绝；随后不带附件发送成功。"
+}

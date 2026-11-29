@@ -1,0 +1,47 @@
+{
+  "samples": [
+    {
+      "pressed3d": "true",
+      "pressed2d": "false",
+      "canvases": 0,
+      "memoryBars": 1,
+      "chamber": 0
+    },
+    {
+      "pressed3d": "true",
+      "pressed2d": "false",
+      "canvases": 0,
+      "memoryBars": 1,
+      "chamber": 0
+    },
+    {
+      "pressed3d": "true",
+      "pressed2d": "false",
+      "canvases": 0,
+      "memoryBars": 1,
+      "chamber": 0
+    },
+    {
+      "pressed3d": "true",
+      "pressed2d": "false",
+      "canvases": 1,
+      "memoryBars": 0,
+      "chamber": 1
+    },
+    {
+      "pressed3d": "true",
+      "pressed2d": "false",
+      "canvases": 1,
+      "memoryBars": 0,
+      "chamber": 1
+    },
+    {
+      "pressed3d": "true",
+      "pressed2d": "false",
+      "canvases": 1,
+      "memoryBars": 0,
+      "chamber": 1
+    }
+  ],
+  "conclusion": "LAZY_FALLBACK_RESOLVES_TO_3D"
+}

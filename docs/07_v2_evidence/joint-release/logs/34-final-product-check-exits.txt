@@ -1,0 +1,2 @@
+frontend_products_exit=0
+backend_products_exit=0

@@ -1,0 +1,47 @@
+{
+  "node": "v22.23.5",
+  "realWindows": "PENDING",
+  "checks": [
+    {
+      "name": "same-pid-different-creation",
+      "queries": 1,
+      "terminations": 0,
+      "error": "PROCESS_OWNERSHIP_UNVERIFIED",
+      "pass": true
+    },
+    {
+      "name": "legacy-pid-token",
+      "queries": 0,
+      "terminations": 0,
+      "error": "PROCESS_OWNERSHIP_UNVERIFIED",
+      "pass": true
+    },
+    {
+      "name": "query-access-denied",
+      "queries": 1,
+      "terminations": 0,
+      "error": "PROCESS_OWNERSHIP_UNVERIFIED",
+      "pass": true
+    },
+    {
+      "name": "malformed-token",
+      "queries": 0,
+      "terminations": 0,
+      "error": "PROCESS_OWNERSHIP_UNVERIFIED",
+      "pass": true
+    },
+    {
+      "name": "matching-creation-then-exit",
+      "queries": 2,
+      "terminations": 1,
+      "pass": true
+    },
+    {
+      "name": "matching-creation-then-pid-reused-after-kill",
+      "queries": 2,
+      "terminations": 1,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

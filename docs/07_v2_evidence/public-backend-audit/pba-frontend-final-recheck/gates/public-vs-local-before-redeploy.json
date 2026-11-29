@@ -1,0 +1,20 @@
+{
+  "publicSha256": "651062f569ab40939ba3d4eab7c5563915ec8668dbecdeb28d85a47ecd036fa8",
+  "localSha256": "ca24aeb18b57b4bbbc250ceb9eb8675900d38d51a0ea2f5025efac079f6cbe04",
+  "publicRefs": [
+    "/assets/index-CgZrroB-.js",
+    "/assets/motion-CVrZlIx9.js",
+    "/assets/icons-Cc6yvLRd.js",
+    "/assets/core-engine-Cw2MVdF7.js",
+    "/assets/index-C-_X5RXu.css"
+  ],
+  "localRefs": [
+    "/assets/index-Sy4ztXFU.js",
+    "/assets/motion-CVrZlIx9.js",
+    "/assets/icons-Cc6yvLRd.js",
+    "/assets/core-engine-Cw2MVdF7.js",
+    "/assets/index-1VsmMkCY.css"
+  ],
+  "identical": false,
+  "note": "Public is expected to remain the old deployment until an authorized redeploy; mismatch is not a product finding."
+}

@@ -1,0 +1,71 @@
+{
+  "rows": [
+    {
+      "path": "package.json",
+      "expected": "6b342dd90badabc783ba3a3aa2ac487108cf0bd12b5401990a66001344a62aac",
+      "actual": "6b342dd90badabc783ba3a3aa2ac487108cf0bd12b5401990a66001344a62aac",
+      "ok": true
+    },
+    {
+      "path": "package-lock.json",
+      "expected": "c01a5007115d927b57027fd973141c871b5de5d48e4b0156356479331d72187c",
+      "actual": "c01a5007115d927b57027fd973141c871b5de5d48e4b0156356479331d72187c",
+      "ok": true
+    },
+    {
+      "path": "src/components/MemoryBar.tsx",
+      "expected": "3f7a24d0b205a44d4501dd0105fca239d1115966b96d2f1098bf726fb6a680b3",
+      "actual": "3f7a24d0b205a44d4501dd0105fca239d1115966b96d2f1098bf726fb6a680b3",
+      "ok": true
+    },
+    {
+      "path": "src/components/MemoryBar.module.css",
+      "expected": "bdb5c8b72cd4a07cd2c3f3f968c0f801fcb3dbef6b16cb1f2d37886598fadd76",
+      "actual": "bdb5c8b72cd4a07cd2c3f3f968c0f801fcb3dbef6b16cb1f2d37886598fadd76",
+      "ok": true
+    },
+    {
+      "path": "src/components/VramChamber3D/VramChamber3D.tsx",
+      "expected": "1aa6fd774aab5feef32520cf824bef21f600cd12b6ef8d4598ba47a3a8e32542",
+      "actual": "1aa6fd774aab5feef32520cf824bef21f600cd12b6ef8d4598ba47a3a8e32542",
+      "ok": true
+    },
+    {
+      "path": "src/pages/HomePage.tsx",
+      "expected": "c31b4d944fcb5708e831d0f735dc894377ba8ff584d84d8aaa1b1068b73b288e",
+      "actual": "c31b4d944fcb5708e831d0f735dc894377ba8ff584d84d8aaa1b1068b73b288e",
+      "ok": true
+    },
+    {
+      "path": "src/pages/SandboxPage.tsx",
+      "expected": "3c0ae71ca3f44fbf723a511e09a31ded02e8a91ea01185374ba662aaaaab869d",
+      "actual": "3c0ae71ca3f44fbf723a511e09a31ded02e8a91ea01185374ba662aaaaab869d",
+      "ok": true
+    },
+    {
+      "path": "src/pages/SandboxPage.module.css",
+      "expected": "16b051cb5ad60b12caba954fb7d04aeac3cffbdd44fa372c86f1cd175224aca2",
+      "actual": "16b051cb5ad60b12caba954fb7d04aeac3cffbdd44fa372c86f1cd175224aca2",
+      "ok": true
+    },
+    {
+      "path": "tests/e2e/app.spec.ts",
+      "expected": "6910c83b67f61e0a495ccd8e140f6960cd09501d2b3119e9ccece792ae72e7eb",
+      "actual": "6910c83b67f61e0a495ccd8e140f6960cd09501d2b3119e9ccece792ae72e7eb",
+      "ok": true
+    },
+    {
+      "path": "tests/e2e/showcase.spec.ts",
+      "expected": "1f1812decad7e86c4a16a1cfc78d7bf6e63e6c8759cb22df69a9aeb151aade55",
+      "actual": "1f1812decad7e86c4a16a1cfc78d7bf6e63e6c8759cb22df69a9aeb151aade55",
+      "ok": true
+    },
+    {
+      "path": "docs/05_DS_CLOSURE_REPORT.md",
+      "expected": "d737feefa6892ceae0fb40405a3b56967d67c20158b6dee322333b09601804ce",
+      "actual": "d737feefa6892ceae0fb40405a3b56967d67c20158b6dee322333b09601804ce",
+      "ok": true
+    }
+  ],
+  "pass": true
+}

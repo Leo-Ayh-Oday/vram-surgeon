@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-29T08:15:51.159Z",
+  "checks": [
+    {
+      "id": "NO_LEGACY_PID_TOKEN",
+      "pass": true
+    },
+    {
+      "id": "CREATION_TIME_TOKEN",
+      "pass": true
+    },
+    {
+      "id": "WINDOWS_API_QUERY",
+      "pass": true
+    },
+    {
+      "id": "QUERY_ARGV_SHELL_FALSE",
+      "pass": true
+    },
+    {
+      "id": "TOKEN_VALIDATED_BEFORE_QUERY",
+      "pass": true
+    },
+    {
+      "id": "QUERY_FAILURE_FAILS_CLOSED",
+      "pass": true
+    },
+    {
+      "id": "CREATION_MISMATCH_NO_TERMINATE",
+      "pass": true
+    },
+    {
+      "id": "TERMINATE_AFTER_MATCH",
+      "pass": true
+    },
+    {
+      "id": "TASKKILL_ARGV_SHELL_FALSE",
+      "pass": true
+    },
+    {
+      "id": "RUNNER_IDENTITY_FAILURE_NO_TREE_TERMINATE",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

@@ -1,0 +1,67 @@
+{
+  "scene": {
+    "adapter": "threejs",
+    "recipe": "spatial-dashboard + exploded-view",
+    "files": [
+      "src/components/VramChamber3D/chamberMath.ts",
+      "src/components/VramChamber3D/chamberEngine.ts",
+      "src/components/VramChamber3D/VramChamber3D.tsx",
+      "src/components/VramChamber3D/VramChamber3D.module.css"
+    ]
+  },
+  "assets": [],
+  "runtime": {
+    "browser": "chrome-headless-swiftshader",
+    "viewport": "1280x800",
+    "fpsMedian": 59.88023952095874,
+    "drawCallsPeak": 11,
+    "trianglesPeak": 614,
+    "textureMemoryMb": 0,
+    "consoleErrors": 0
+  },
+  "fallback": {
+    "mobile": "reduced-scene",
+    "reducedMotion": "static-camera",
+    "webglFailure": "MemoryBar"
+  },
+  "screenshots": [
+    "docs/07_v2_evidence/b-chamber-light-front.png",
+    "docs/07_v2_evidence/b-chamber-light-iso.png",
+    "docs/07_v2_evidence/b-chamber-light-mobile.png",
+    "docs/07_v2_evidence/b-chamber-dark-front.png",
+    "docs/07_v2_evidence/b-chamber-dark-iso.png",
+    "docs/07_v2_evidence/b-chamber-dark-mobile.png",
+    "docs/07_v2_evidence/b-viewpoint-captures/front.png",
+    "docs/07_v2_evidence/b-viewpoint-captures/iso.png",
+    "docs/07_v2_evidence/b-viewpoint-captures/mobile.png"
+  ],
+  "verdict": "REVIEW",
+  "notes": "所有几何与标签来自冻结核心或 Workbench 派生状态；无外部模型、纹理或 CDN 资产。Chrome 指标由真实 renderer.info 与 rAF 采样。Firefox 当前 WSL 无可用 WebGL 驱动，已预检并静默回退 MemoryBar；双浏览器均验证降级、公式与五次路由清理。",
+  "measurement": {
+    "source": "docs/07_v2_evidence/b-webgl-metrics/metrics.json",
+    "log": "docs/07_v2_evidence/logs/b-webgl-metrics.log",
+    "renderedFrames": 177,
+    "durationMs": 3000.0000000059604,
+    "idleRafStarts": 0,
+    "viewpoint": "iso",
+    "reducedMotion": false,
+    "scriptNote": "本地 collect-webgl-metrics.mjs 副本增加 Emulation.setDeviceMetricsOverride；上游脚本在 headless 默认 800x600 下会把舞台置于屏外，导致 IntersectionObserver 暂停且指标永不返回。采样与 renderer.info 读取逻辑未改。"
+  },
+  "budgets": {
+    "fpsMedianMin": 55,
+    "drawCallsPeakMax": 60,
+    "trianglesPeakMax": 30000,
+    "consoleErrorsMax": 0,
+    "idleRafStartsMax": 0
+  },
+  "manualSchemaReview": {
+    "requiredSceneFields": true,
+    "requiredAssetsArray": true,
+    "requiredRuntimeObject": true,
+    "requiredFallbackObject": true,
+    "requiredVerdict": true,
+    "runtimeNumbersAreMeasured": true,
+    "screenshotsExist": true,
+    "validatorIsStructuralOnly": true
+  }
+}

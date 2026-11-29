@@ -1,0 +1,233 @@
+{
+  "measuredAtUtc": "2026-11-27T04:42:57.017Z",
+  "schema": {
+    "valid": true,
+    "errors": []
+  },
+  "files": {
+    "checked": 34,
+    "missingFiles": []
+  },
+  "screenshots": {
+    "stateCount": 18,
+    "stateCoreValues": {
+      "before32k": "197",
+      "after32k": "11.66"
+    },
+    "browserErrors": [],
+    "viewpointCount": 6
+  },
+  "a01": {
+    "status": "PASS",
+    "transitions": [
+      {
+        "label": "32K-before",
+        "frames": 30,
+        "states": [
+          "oom"
+        ],
+        "values": [
+          197
+        ],
+        "expected": "197",
+        "contradictionFrames": 0
+      },
+      {
+        "label": "32K-after",
+        "frames": 30,
+        "states": [
+          "safe"
+        ],
+        "values": [
+          11.66
+        ],
+        "expected": "11.66",
+        "contradictionFrames": 0
+      },
+      {
+        "label": "8K-after",
+        "frames": 30,
+        "states": [
+          "safe"
+        ],
+        "values": [
+          6.59
+        ],
+        "expected": "6.59",
+        "contradictionFrames": 0
+      },
+      {
+        "label": "8K-before",
+        "frames": 30,
+        "states": [
+          "oom"
+        ],
+        "values": [
+          32.84
+        ],
+        "expected": "32.84",
+        "contradictionFrames": 0
+      }
+    ],
+    "contradictionFrames": 0
+  },
+  "a02": {
+    "status": "PASS",
+    "workbenchIsolation": {
+      "seqLen": "3072",
+      "value": "13.89",
+      "route": "#/sandbox",
+      "passed": true
+    }
+  },
+  "a03": {
+    "status": "PASS",
+    "measuredAtUtc": "2026-11-27T04:32:31.777Z",
+    "method": "Inject a moderate AxeBuilder result while executing the actual audit-accessibility.mjs; real browser navigation remains real.",
+    "exitCode": 1,
+    "scans": 20,
+    "violationCount": 20,
+    "criticalOrSeriousCount": 0,
+    "impacts": [
+      "moderate"
+    ],
+    "passed": true
+  },
+  "runtime": {
+    "delivery": {
+      "browser": "chromium-headless 134.0.6998.35",
+      "viewport": "1280x800",
+      "fpsMedian": 59.88023952095874,
+      "drawCallsPeak": 11,
+      "trianglesPeak": 614,
+      "textureMemoryMb": 0,
+      "consoleErrors": 0
+    },
+    "independent": {
+      "fpsMedian": 59.88023952095792,
+      "drawCallsPeak": 11,
+      "trianglesPeak": 614,
+      "consoleErrors": 0,
+      "idleRafStarts": 0,
+      "renderedFrames": 153,
+      "durationMs": 3020.900000023842,
+      "viewpoint": "iso",
+      "reducedMotion": false
+    },
+    "disposePassed": true
+  },
+  "budgets": {
+    "delivery": {
+      "fpsMedianMin": 55,
+      "drawCallsPeakMax": 60,
+      "trianglesPeakMax": 30000,
+      "consoleErrorsMax": 0,
+      "idleRafStartsMax": 0,
+      "eagerGzipBytes": 214826,
+      "eagerGzipBytesMax": 307200,
+      "threeVendorLazy": true,
+      "labInpMs": 32,
+      "labLcpMs": 276,
+      "labCls": 0.00047666015625
+    },
+    "independent": {
+      "measuredAtUtc": "2026-11-27T04:35:09.385Z",
+      "environment": {
+        "node": "v18.19.1",
+        "platform": "linux",
+        "browser": "134.0.6998.35",
+        "viewport": "1280x800",
+        "cpuCount": 16,
+        "labData": true
+      },
+      "url": "http://127.0.0.1:4174/#/",
+      "metrics": {
+        "inpMs": 32,
+        "lcpMs": 308,
+        "cls": 0.00047666015625,
+        "interactionEntries": 9
+      },
+      "eagerJavaScript": {
+        "files": [
+          {
+            "path": "/assets/index-CVJBnkdk.js",
+            "sourceBytes": 334214,
+            "gzipBytes": 105568
+          },
+          {
+            "path": "/assets/motion-CVrZlIx9.js",
+            "sourceBytes": 180096,
+            "gzipBytes": 61422
+          },
+          {
+            "path": "/assets/icons-ChH-4IVQ.js",
+            "sourceBytes": 22090,
+            "gzipBytes": 5407
+          },
+          {
+            "path": "/assets/core-engine-Cw2MVdF7.js",
+            "sourceBytes": 126671,
+            "gzipBytes": 42429
+          }
+        ],
+        "totalGzipBytes": 214826
+      },
+      "lazyThreeRequested": true,
+      "blockedRequests": [],
+      "browserErrors": [],
+      "thresholds": {
+        "inpMs": 200,
+        "lcpMs": 1500,
+        "cls": 0.02,
+        "eagerJavaScriptGzipBytes": 307200
+      }
+    }
+  },
+  "rehearsal": {
+    "status": "PASS",
+    "steps": 6,
+    "blockedRequests": 0,
+    "browserErrors": 0,
+    "homeCoreValues": {
+      "before32k": "197",
+      "after32k": "11.66"
+    }
+  },
+  "a11y": {
+    "scans": 20,
+    "violationCount": 0
+  },
+  "touch": {
+    "scans": 10,
+    "failureCount": 0
+  },
+  "r04": {
+    "status": "PASS",
+    "repeatFrames": 6,
+    "maxLeftErrorPx": 7.33331298828125,
+    "maxWidthErrorPx": 11.033447265625,
+    "tolerancePx": 12,
+    "mutationsKilled": true,
+    "restoredPassed": true,
+    "workspaceSourceUnchanged": true
+  },
+  "independentProbes": {
+    "status": "PASS",
+    "checks": 11
+  },
+  "checks": {
+    "schemaValid": true,
+    "screenshotsComplete": true,
+    "a01Closed": true,
+    "a02Closed": true,
+    "a03Closed": true,
+    "runtimePassed": true,
+    "budgetsPassed": true,
+    "rehearsalPassed": true,
+    "a11yZero": true,
+    "touchZero": true,
+    "r04Passed": true,
+    "probesPassed": true
+  },
+  "status": "PASS"
+}

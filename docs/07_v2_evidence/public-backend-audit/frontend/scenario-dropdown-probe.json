@@ -1,0 +1,45 @@
+{
+  "deepLinkBefore": {
+    "url": "https://vram-surgeon-mwp9ka0l9bk.qoder.zone/#/sandbox?scenario=32k",
+    "scenario": "32K 长文本崩溃",
+    "gpu": "RTX 4060 Ti 16GB · 16 GB",
+    "model": "Llama-3.1-8B-Instruct",
+    "vram": "197"
+  },
+  "deepLinkAfterClick8g": {
+    "url": "https://vram-surgeon-mwp9ka0l9bk.qoder.zone/#/sandbox?scenario=32k",
+    "scenario": "32K 长文本崩溃",
+    "gpu": "RTX 4060 Ti 16GB · 16 GB",
+    "model": "Llama-3.1-8B-Instruct",
+    "vram": "197"
+  },
+  "deepLinkAfterClickFrag": {
+    "url": "https://vram-surgeon-mwp9ka0l9bk.qoder.zone/#/sandbox?scenario=32k",
+    "scenario": "32K 长文本崩溃",
+    "gpu": "RTX 4060 Ti 16GB · 16 GB",
+    "model": "Llama-3.1-8B-Instruct",
+    "vram": "197"
+  },
+  "plainBefore": {
+    "url": "https://vram-surgeon-mwp9ka0l9bk.qoder.zone/#/sandbox",
+    "scenario": "8G 爆显存抢救",
+    "gpu": "RTX 5050 · 8 GB",
+    "model": "Qwen2.5-7B-Instruct",
+    "vram": "11.03"
+  },
+  "plainAfterClick32k": {
+    "url": "https://vram-surgeon-mwp9ka0l9bk.qoder.zone/#/sandbox",
+    "scenario": "32K 长文本崩溃",
+    "gpu": "RTX 4060 Ti 16GB · 16 GB",
+    "model": "Llama-3.1-8B-Instruct",
+    "vram": "197"
+  },
+  "deepLinkAfterKeyboard": {
+    "url": "https://vram-surgeon-mwp9ka0l9bk.qoder.zone/#/sandbox?scenario=32k",
+    "scenario": "32K 长文本崩溃",
+    "gpu": "RTX 4060 Ti 16GB · 16 GB",
+    "model": "Llama-3.1-8B-Instruct",
+    "vram": "197"
+  },
+  "finding": true
+}

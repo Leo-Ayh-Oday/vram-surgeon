@@ -1,0 +1,539 @@
+{
+  "measuredAtUtc": "2026-11-27T09:41:29.451Z",
+  "frozen": {
+    "core13": {
+      "name": "core13",
+      "count": 13,
+      "mismatches": [],
+      "checks": [
+        {
+          "path": "src/core/types.ts",
+          "expected": "e4fe39aab0296c0a728452a2a418cfa340130c17336eb6afe1df08c26da6c0a7",
+          "actual": "e4fe39aab0296c0a728452a2a418cfa340130c17336eb6afe1df08c26da6c0a7"
+        },
+        {
+          "path": "src/core/constants.ts",
+          "expected": "e7c42a3d1f0c70e5183086842c06e6e33bd5d3fceefb101280db97ec6ce5c6f4",
+          "actual": "e7c42a3d1f0c70e5183086842c06e6e33bd5d3fceefb101280db97ec6ce5c6f4"
+        },
+        {
+          "path": "src/core/index.ts",
+          "expected": "720c0d9d681a52515f11c9b0b8a45721aedbf588745eefa1929879e569ac179c",
+          "actual": "720c0d9d681a52515f11c9b0b8a45721aedbf588745eefa1929879e569ac179c"
+        },
+        {
+          "path": "src/core/codegen/index.ts",
+          "expected": "eb84146773e7d5a4f6908ce7724685ad13da4f5e805f367fee884fc605612273",
+          "actual": "eb84146773e7d5a4f6908ce7724685ad13da4f5e805f367fee884fc605612273"
+        },
+        {
+          "path": "src/core/hf-parser/index.ts",
+          "expected": "9f06c98ed576faf241d05fa35f354777c62882d9356ee76459c111ad9f8226cb",
+          "actual": "9f06c98ed576faf241d05fa35f354777c62882d9356ee76459c111ad9f8226cb"
+        },
+        {
+          "path": "src/core/oom-diagnostician/index.ts",
+          "expected": "f22c40e7d332f9cb19605565d70d7d41bdacfb530b6a1a8dd4149e0b13a7bf5c",
+          "actual": "f22c40e7d332f9cb19605565d70d7d41bdacfb530b6a1a8dd4149e0b13a7bf5c"
+        },
+        {
+          "path": "src/core/physics-engine/index.ts",
+          "expected": "a764fcf08a918df0cb3e771818c306380d34c3406c725e8c152589a28fcab5be",
+          "actual": "a764fcf08a918df0cb3e771818c306380d34c3406c725e8c152589a28fcab5be"
+        },
+        {
+          "path": "src/core/presets/gpus.ts",
+          "expected": "1887380fe037a69416fef5df569f58f4f16de775c1c8196654b065d4d4103ee8",
+          "actual": "1887380fe037a69416fef5df569f58f4f16de775c1c8196654b065d4d4103ee8"
+        },
+        {
+          "path": "src/core/presets/models.ts",
+          "expected": "340ecff733e8a91f96d14cf995406dc4cdafc8c076cb192dc14cffce340ca913",
+          "actual": "340ecff733e8a91f96d14cf995406dc4cdafc8c076cb192dc14cffce340ca913"
+        },
+        {
+          "path": "src/core/__tests__/engine.test.ts",
+          "expected": "14afdaf973085316064ad29c932f553270ccde0939d88372e2452e7fd96c25e5",
+          "actual": "14afdaf973085316064ad29c932f553270ccde0939d88372e2452e7fd96c25e5"
+        },
+        {
+          "path": "docs/01_ARCH_CONTRACT.md",
+          "expected": "0309dbfeacf72d96d8568435e9121b01fca92cda38d5a16dba66e273af4ec0f7",
+          "actual": "0309dbfeacf72d96d8568435e9121b01fca92cda38d5a16dba66e273af4ec0f7"
+        },
+        {
+          "path": "tsconfig.json",
+          "expected": "125096a90fcb1565875bf29403f3e580fcc0a28f5e68ade27057383166af4cd2",
+          "actual": "125096a90fcb1565875bf29403f3e580fcc0a28f5e68ade27057383166af4cd2"
+        },
+        {
+          "path": "vitest.config.ts",
+          "expected": "a5cfec9e09389322d645456b444a4af0c3dbfab70e26d97c22103eba721212c3",
+          "actual": "a5cfec9e09389322d645456b444a4af0c3dbfab70e26d97c22103eba721212c3"
+        }
+      ]
+    },
+    "backend16": {
+      "name": "backend16",
+      "count": 16,
+      "mismatches": [],
+      "checks": [
+        {
+          "path": "src/core/types.ts",
+          "expected": "e4fe39aab0296c0a728452a2a418cfa340130c17336eb6afe1df08c26da6c0a7",
+          "actual": "e4fe39aab0296c0a728452a2a418cfa340130c17336eb6afe1df08c26da6c0a7"
+        },
+        {
+          "path": "src/core/constants.ts",
+          "expected": "e7c42a3d1f0c70e5183086842c06e6e33bd5d3fceefb101280db97ec6ce5c6f4",
+          "actual": "e7c42a3d1f0c70e5183086842c06e6e33bd5d3fceefb101280db97ec6ce5c6f4"
+        },
+        {
+          "path": "src/core/index.ts",
+          "expected": "720c0d9d681a52515f11c9b0b8a45721aedbf588745eefa1929879e569ac179c",
+          "actual": "720c0d9d681a52515f11c9b0b8a45721aedbf588745eefa1929879e569ac179c"
+        },
+        {
+          "path": "src/core/presets/gpus.ts",
+          "expected": "1887380fe037a69416fef5df569f58f4f16de775c1c8196654b065d4d4103ee8",
+          "actual": "1887380fe037a69416fef5df569f58f4f16de775c1c8196654b065d4d4103ee8"
+        },
+        {
+          "path": "src/core/presets/models.ts",
+          "expected": "340ecff733e8a91f96d14cf995406dc4cdafc8c076cb192dc14cffce340ca913",
+          "actual": "340ecff733e8a91f96d14cf995406dc4cdafc8c076cb192dc14cffce340ca913"
+        },
+        {
+          "path": "src/core/hf-parser/index.ts",
+          "expected": "9f06c98ed576faf241d05fa35f354777c62882d9356ee76459c111ad9f8226cb",
+          "actual": "9f06c98ed576faf241d05fa35f354777c62882d9356ee76459c111ad9f8226cb"
+        },
+        {
+          "path": "src/core/physics-engine/index.ts",
+          "expected": "a764fcf08a918df0cb3e771818c306380d34c3406c725e8c152589a28fcab5be",
+          "actual": "a764fcf08a918df0cb3e771818c306380d34c3406c725e8c152589a28fcab5be"
+        },
+        {
+          "path": "src/core/oom-diagnostician/index.ts",
+          "expected": "f22c40e7d332f9cb19605565d70d7d41bdacfb530b6a1a8dd4149e0b13a7bf5c",
+          "actual": "f22c40e7d332f9cb19605565d70d7d41bdacfb530b6a1a8dd4149e0b13a7bf5c"
+        },
+        {
+          "path": "src/core/codegen/index.ts",
+          "expected": "eb84146773e7d5a4f6908ce7724685ad13da4f5e805f367fee884fc605612273",
+          "actual": "eb84146773e7d5a4f6908ce7724685ad13da4f5e805f367fee884fc605612273"
+        },
+        {
+          "path": "python-probe/vram_telemetry_probe.py",
+          "expected": "996895d1454bd90d01388a6f641c35451d56d1b0f16ca1b28d6cdad0e10607cd",
+          "actual": "996895d1454bd90d01388a6f641c35451d56d1b0f16ca1b28d6cdad0e10607cd"
+        },
+        {
+          "path": "python-probe/sample_rtx5050_telemetry.json",
+          "expected": "e6b31df07bc4c5c73bd8b97bd501bdeae1fc5cebb56d1b56ffcf9124a2f7fea3",
+          "actual": "e6b31df07bc4c5c73bd8b97bd501bdeae1fc5cebb56d1b56ffcf9124a2f7fea3"
+        },
+        {
+          "path": "docs/01_ARCH_CONTRACT.md",
+          "expected": "0309dbfeacf72d96d8568435e9121b01fca92cda38d5a16dba66e273af4ec0f7",
+          "actual": "0309dbfeacf72d96d8568435e9121b01fca92cda38d5a16dba66e273af4ec0f7"
+        },
+        {
+          "path": "tsconfig.json",
+          "expected": "125096a90fcb1565875bf29403f3e580fcc0a28f5e68ade27057383166af4cd2",
+          "actual": "125096a90fcb1565875bf29403f3e580fcc0a28f5e68ade27057383166af4cd2"
+        },
+        {
+          "path": "vitest.config.ts",
+          "expected": "a5cfec9e09389322d645456b444a4af0c3dbfab70e26d97c22103eba721212c3",
+          "actual": "a5cfec9e09389322d645456b444a4af0c3dbfab70e26d97c22103eba721212c3"
+        },
+        {
+          "path": "package.json",
+          "expected": "b519664e837978e98788b616946e634e8a6ba287e018fb19d60a1fe9bfef1ac9",
+          "actual": "b519664e837978e98788b616946e634e8a6ba287e018fb19d60a1fe9bfef1ac9"
+        },
+        {
+          "path": "package-lock.json",
+          "expected": "95884825c8a2089548e70bebb72361b7e118cef44256cd1a1c11bf73546af46e",
+          "actual": "95884825c8a2089548e70bebb72361b7e118cef44256cd1a1c11bf73546af46e"
+        }
+      ]
+    },
+    "frontendSources": {
+      "name": "frontendSources",
+      "count": 7,
+      "mismatches": [],
+      "checks": [
+        {
+          "path": "src/pages/HomePage.tsx",
+          "expected": "8380077b2f431ff894c9d7547cae1c323e479a62d35f15b85e9def21bcd8bbdb",
+          "actual": "8380077b2f431ff894c9d7547cae1c323e479a62d35f15b85e9def21bcd8bbdb"
+        },
+        {
+          "path": "tests/e2e/showcase.spec.ts",
+          "expected": "4861376449087061b5361a7043e2bb3374a271874c1cc2e8016eee430b06822b",
+          "actual": "4861376449087061b5361a7043e2bb3374a271874c1cc2e8016eee430b06822b"
+        },
+        {
+          "path": "scripts/audit-accessibility.mjs",
+          "expected": "0dd0d1ce83c8d2ffbf19dd308ccaaeecc5044bc41c4685fff3230abf54a86592",
+          "actual": "0dd0d1ce83c8d2ffbf19dd308ccaaeecc5044bc41c4685fff3230abf54a86592"
+        },
+        {
+          "path": "scripts/capture-baton-c.mjs",
+          "expected": "4a3d1feff4c8e08fd23cfeafe0e8eee49183ab11ad700ed4981058b79f77d52b",
+          "actual": "4a3d1feff4c8e08fd23cfeafe0e8eee49183ab11ad700ed4981058b79f77d52b"
+        },
+        {
+          "path": "scripts/rehearse-offline.mjs",
+          "expected": "075ace136e5c6866bdd82005dfeb1622b7e688edbc335182ca6e5c1e6e009d4f",
+          "actual": "075ace136e5c6866bdd82005dfeb1622b7e688edbc335182ca6e5c1e6e009d4f"
+        },
+        {
+          "path": "scripts/load-core.mjs",
+          "expected": "7b2e548ad774488bb68b76325a4a0b3d0db00d432ecae40d5b5c568db56ad1cd",
+          "actual": "7b2e548ad774488bb68b76325a4a0b3d0db00d432ecae40d5b5c568db56ad1cd"
+        },
+        {
+          "path": "src/components/MemoryBar.tsx",
+          "expected": "037f0d00f1e6fc7a197a9d75363dcfad0f5c252def015aef1f3269640b968f4c",
+          "actual": "037f0d00f1e6fc7a197a9d75363dcfad0f5c252def015aef1f3269640b968f4c"
+        }
+      ]
+    },
+    "backendSources": {
+      "name": "backendSources",
+      "count": 44,
+      "mismatches": [],
+      "checks": [
+        {
+          "path": "backend/scripts/d2-smoke.ts",
+          "expected": "149c985701e5cb729dfef23b5b9f4c7c5189d58c84e244d5e0ba6fd1aaedd64a",
+          "actual": "149c985701e5cb729dfef23b5b9f4c7c5189d58c84e244d5e0ba6fd1aaedd64a"
+        },
+        {
+          "path": "backend/scripts/smoke.ts",
+          "expected": "bfa32339d08338103cc39f33f7a17ad142e0d10b24e0a6243063f8dd9197ba20",
+          "actual": "bfa32339d08338103cc39f33f7a17ad142e0d10b24e0a6243063f8dd9197ba20"
+        },
+        {
+          "path": "backend/src/adapters/core.ts",
+          "expected": "9b2ef6ad31896e4bd20651cf3b0b83899eeb3df6f0f6c12b1656e3baef94f550",
+          "actual": "9b2ef6ad31896e4bd20651cf3b0b83899eeb3df6f0f6c12b1656e3baef94f550"
+        },
+        {
+          "path": "backend/src/adapters/probe.ts",
+          "expected": "47200dfb4c017c3c0945ac3c84bfb40c8fe71a2ac540eb5af81fb5eb22dc96a7",
+          "actual": "47200dfb4c017c3c0945ac3c84bfb40c8fe71a2ac540eb5af81fb5eb22dc96a7"
+        },
+        {
+          "path": "backend/src/app.ts",
+          "expected": "c5a685db72bb3500faa5fe99560e07eaf11f8432008496ace3f20ad844d0262e",
+          "actual": "c5a685db72bb3500faa5fe99560e07eaf11f8432008496ace3f20ad844d0262e"
+        },
+        {
+          "path": "backend/src/config.ts",
+          "expected": "5f1d38e02a7979d2a999ba4a9ec82737603e8759d55cc41f1470798c44738342",
+          "actual": "5f1d38e02a7979d2a999ba4a9ec82737603e8759d55cc41f1470798c44738342"
+        },
+        {
+          "path": "backend/src/domain/analysis.ts",
+          "expected": "03193c9fc6a0ceb8dc0ca11d7404e139b02f83acde33f1935888951be5086250",
+          "actual": "03193c9fc6a0ceb8dc0ca11d7404e139b02f83acde33f1935888951be5086250"
+        },
+        {
+          "path": "backend/src/domain/artifacts.ts",
+          "expected": "96eda6917e90a4b9439bd2aa57c77b5f0ecafdaf30db79087561d1ec3e19f214",
+          "actual": "96eda6917e90a4b9439bd2aa57c77b5f0ecafdaf30db79087561d1ec3e19f214"
+        },
+        {
+          "path": "backend/src/domain/datasets.ts",
+          "expected": "660854b32f9327bc3d07ffda0c4ce66e76dca1d57fff25f11aa9764ea0ade7c0",
+          "actual": "660854b32f9327bc3d07ffda0c4ce66e76dca1d57fff25f11aa9764ea0ade7c0"
+        },
+        {
+          "path": "backend/src/domain/jobs.ts",
+          "expected": "b6172685bfc16fbfc213641fad52994da0272456619a68a80f4254d917039728",
+          "actual": "b6172685bfc16fbfc213641fad52994da0272456619a68a80f4254d917039728"
+        },
+        {
+          "path": "backend/src/domain/models.ts",
+          "expected": "91589d5565df488a10285d8666b599076b8de13f8972f0a35b2e47dd0f04dc95",
+          "actual": "91589d5565df488a10285d8666b599076b8de13f8972f0a35b2e47dd0f04dc95"
+        },
+        {
+          "path": "backend/src/domain/repair.ts",
+          "expected": "2383a4a7899f4e48e0985299374961954acf88325062a093eac050d45a7d40ae",
+          "actual": "2383a4a7899f4e48e0985299374961954acf88325062a093eac050d45a7d40ae"
+        },
+        {
+          "path": "backend/src/domain/telemetry.ts",
+          "expected": "9a1257083cdc8eb4d517c3fee298080895170e553441481294e57353e001f4bf",
+          "actual": "9a1257083cdc8eb4d517c3fee298080895170e553441481294e57353e001f4bf"
+        },
+        {
+          "path": "backend/src/http/auth.ts",
+          "expected": "ad67a61158da62fecf4b927fdd886d449dd8daeaa252567391922e111a0bbc48",
+          "actual": "ad67a61158da62fecf4b927fdd886d449dd8daeaa252567391922e111a0bbc48"
+        },
+        {
+          "path": "backend/src/http/errors.ts",
+          "expected": "4dcf27368e98d66684b368c8c2a1c7ff768e853880ea9b0e9bf8f51e307652b3",
+          "actual": "4dcf27368e98d66684b368c8c2a1c7ff768e853880ea9b0e9bf8f51e307652b3"
+        },
+        {
+          "path": "backend/src/http/sse.ts",
+          "expected": "0daedb4ff95bca258d1c3d89d80668a655a7b655070255774d521b7919c6541b",
+          "actual": "0daedb4ff95bca258d1c3d89d80668a655a7b655070255774d521b7919c6541b"
+        },
+        {
+          "path": "backend/src/orchestration/coordinator.ts",
+          "expected": "4a50606791d8e0a4b78c3a4cbe464f12b7d2e0c6b2647a485a6659fa86f35cbd",
+          "actual": "4a50606791d8e0a4b78c3a4cbe464f12b7d2e0c6b2647a485a6659fa86f35cbd"
+        },
+        {
+          "path": "backend/src/orchestration/eventStore.ts",
+          "expected": "5ecbca86592d32f49d9ebcd4b47e4204c948482ff4781352c5a328554b813148",
+          "actual": "5ecbca86592d32f49d9ebcd4b47e4204c948482ff4781352c5a328554b813148"
+        },
+        {
+          "path": "backend/src/orchestration/events.ts",
+          "expected": "16d751536d14243f254ee21e5c18ba5b3ef3972d566e962d914d0faeca50498a",
+          "actual": "16d751536d14243f254ee21e5c18ba5b3ef3972d566e962d914d0faeca50498a"
+        },
+        {
+          "path": "backend/src/orchestration/instanceLock.ts",
+          "expected": "13e09477812415a4473b721477c4ef01538875a057e20145fcbce7b23999d004",
+          "actual": "13e09477812415a4473b721477c4ef01538875a057e20145fcbce7b23999d004"
+        },
+        {
+          "path": "backend/src/orchestration/jobStore.ts",
+          "expected": "47fcc82d1c35e9626cd2ed024098ad66efa6e83d0a73fc5e0774334ae80b32cc",
+          "actual": "47fcc82d1c35e9626cd2ed024098ad66efa6e83d0a73fc5e0774334ae80b32cc"
+        },
+        {
+          "path": "backend/src/orchestration/processOwnership.ts",
+          "expected": "f72c2a39407ee03bec60b420dd65a963efe51ec82325ebf6ff6cb1c03e1836af",
+          "actual": "f72c2a39407ee03bec60b420dd65a963efe51ec82325ebf6ff6cb1c03e1836af"
+        },
+        {
+          "path": "backend/src/orchestration/runner/processRunner.ts",
+          "expected": "c369ff4c587b303f04d91514011f43d6da08ce6a9342530799ac7c20263c4f87",
+          "actual": "c369ff4c587b303f04d91514011f43d6da08ce6a9342530799ac7c20263c4f87"
+        },
+        {
+          "path": "backend/src/orchestration/stateMachine.ts",
+          "expected": "48db6ff2ab368700eb06c3a446aaa7b853f2bce0039d4cf408772190ef3ac8ad",
+          "actual": "48db6ff2ab368700eb06c3a446aaa7b853f2bce0039d4cf408772190ef3ac8ad"
+        },
+        {
+          "path": "backend/src/responseSchemas.ts",
+          "expected": "83b63f67f8a33e011f30710a223bc17f77f46bf4f899d516216db6c2c50681f7",
+          "actual": "83b63f67f8a33e011f30710a223bc17f77f46bf4f899d516216db6c2c50681f7"
+        },
+        {
+          "path": "backend/src/schemas.ts",
+          "expected": "10e89b5527e58cf8d694a66216a1dabcfa2c79fa9f686ae8a680ca5200fcedec",
+          "actual": "10e89b5527e58cf8d694a66216a1dabcfa2c79fa9f686ae8a680ca5200fcedec"
+        },
+        {
+          "path": "backend/src/security/jsonDepth.ts",
+          "expected": "997e83ae7c143ed14dfca93e5e3116826b5adb3f9734907c0f4dc695bd54c34a",
+          "actual": "997e83ae7c143ed14dfca93e5e3116826b5adb3f9734907c0f4dc695bd54c34a"
+        },
+        {
+          "path": "backend/src/security/network.ts",
+          "expected": "1c51870753e74a796eded19f830cd180f4f2ca2d2ebbbc7c35385a7e1a34d4d1",
+          "actual": "1c51870753e74a796eded19f830cd180f4f2ca2d2ebbbc7c35385a7e1a34d4d1"
+        },
+        {
+          "path": "backend/src/security/paths.ts",
+          "expected": "863dfa99653b1e5eb931675ef1ddb491af7aa6041690656ec9245bdfa554cb21",
+          "actual": "863dfa99653b1e5eb931675ef1ddb491af7aa6041690656ec9245bdfa554cb21"
+        },
+        {
+          "path": "backend/src/security/redaction.ts",
+          "expected": "1b1053d8e920f1f266fb028b2046662295238e1272a8566de1cc7bcecfc77972",
+          "actual": "1b1053d8e920f1f266fb028b2046662295238e1272a8566de1cc7bcecfc77972"
+        },
+        {
+          "path": "backend/src/server.ts",
+          "expected": "ade547a8e8b903658340ce1a5a81c6868f25615c9daf8631125695f61ffda0a3",
+          "actual": "ade547a8e8b903658340ce1a5a81c6868f25615c9daf8631125695f61ffda0a3"
+        },
+        {
+          "path": "backend/src/storage/atomicWrite.ts",
+          "expected": "7c5e9565460d791d79cd069936c1efc44cabef6cddd5400cd96cc413ae0a8cdc",
+          "actual": "7c5e9565460d791d79cd069936c1efc44cabef6cddd5400cd96cc413ae0a8cdc"
+        },
+        {
+          "path": "backend/test/d2-orchestration.test.ts",
+          "expected": "13a7bf54e882ba3d407567529c826b5835981d02842e2b2f44d7ae0c9894d2c4",
+          "actual": "13a7bf54e882ba3d407567529c826b5835981d02842e2b2f44d7ae0c9894d2c4"
+        },
+        {
+          "path": "backend/test/d2-r1-events.test.ts",
+          "expected": "36e5889d8ff2d2530275d9cef4e97e3e711ef4f524b0642d7e2010e392d06809",
+          "actual": "36e5889d8ff2d2530275d9cef4e97e3e711ef4f524b0642d7e2010e392d06809"
+        },
+        {
+          "path": "backend/test/d2-r1-process-recovery.test.ts",
+          "expected": "d5d4af263355187bd81589afe3979b6fdb44266314ea61a601422ffc017e948f",
+          "actual": "d5d4af263355187bd81589afe3979b6fdb44266314ea61a601422ffc017e948f"
+        },
+        {
+          "path": "backend/test/d2-r1-sse.test.ts",
+          "expected": "e45a69fb0b8c769331d7c2d448f63b2021e7ea70033a8f43495c8803046844a0",
+          "actual": "e45a69fb0b8c769331d7c2d448f63b2021e7ea70033a8f43495c8803046844a0"
+        },
+        {
+          "path": "backend/test/d2-r1-telemetry.test.ts",
+          "expected": "10f8859ec3974983687f1cffd301347006c313bb47bc40eae146ee2570016c8c",
+          "actual": "10f8859ec3974983687f1cffd301347006c313bb47bc40eae146ee2570016c8c"
+        },
+        {
+          "path": "backend/test/d2-r2-event-crash.test.ts",
+          "expected": "d312307cc90daabfa8b8be3116bafe83e266df16d364556072decf50a3c00412",
+          "actual": "d312307cc90daabfa8b8be3116bafe83e266df16d364556072decf50a3c00412"
+        },
+        {
+          "path": "backend/test/datasets.test.ts",
+          "expected": "bc870787ee88885df811827fe4a0f1bd67b27401b76aa1f5a951f2a6b4443ebe",
+          "actual": "bc870787ee88885df811827fe4a0f1bd67b27401b76aa1f5a951f2a6b4443ebe"
+        },
+        {
+          "path": "backend/test/fixtures.ts",
+          "expected": "26f68c0cbfac06fe519433fc5fbc98782b976025af9e228d53d5a5e62c92c7c0",
+          "actual": "26f68c0cbfac06fe519433fc5fbc98782b976025af9e228d53d5a5e62c92c7c0"
+        },
+        {
+          "path": "backend/test/integration.test.ts",
+          "expected": "6d34c7231638218a8d855407de7fd91eac6ed3a6ff76cc41b19600f9828c6260",
+          "actual": "6d34c7231638218a8d855407de7fd91eac6ed3a6ff76cc41b19600f9828c6260"
+        },
+        {
+          "path": "backend/test/jobs.test.ts",
+          "expected": "6209627e16dda3e9c8d3838880784876305a23a8bc123ac3ffcc93c02cbf5c46",
+          "actual": "6209627e16dda3e9c8d3838880784876305a23a8bc123ac3ffcc93c02cbf5c46"
+        },
+        {
+          "path": "backend/test/r1-security.test.ts",
+          "expected": "9c4c79f8ebf48407d624d67435b993a0417ca4cf718b82f711ef9daf03b8aa56",
+          "actual": "9c4c79f8ebf48407d624d67435b993a0417ca4cf718b82f711ef9daf03b8aa56"
+        },
+        {
+          "path": "backend/test/security.test.ts",
+          "expected": "e8742139535c1327a289d5d400efc662a6520652001fd3a7c6ac511e4041e129",
+          "actual": "e8742139535c1327a289d5d400efc662a6520652001fd3a7c6ac511e4041e129"
+        }
+      ]
+    }
+  },
+  "coreDiff": {
+    "exitCode": 0,
+    "bytes": 0,
+    "output": ""
+  },
+  "package": {
+    "rootDependencies": [
+      "@fontsource/inter",
+      "@fontsource/jetbrains-mono",
+      "framer-motion",
+      "lucide-react",
+      "react",
+      "react-dom",
+      "three",
+      "yaml"
+    ],
+    "rootDevDependencies": [
+      "@axe-core/playwright",
+      "@playwright/test",
+      "@types/react",
+      "@types/react-dom",
+      "@types/three",
+      "typescript",
+      "vite",
+      "vitest"
+    ],
+    "backendDependencies": [
+      "@fastify/cors",
+      "@fastify/swagger",
+      "fastify",
+      "yaml",
+      "zod"
+    ],
+    "backendDevDependencies": [
+      "@apidevtools/swagger-parser",
+      "@types/node",
+      "tsup",
+      "tsx",
+      "typescript",
+      "vitest"
+    ],
+    "rootWhitelistMatch": true,
+    "backendWhitelistMatch": true
+  },
+  "strictTypes": {
+    "root": {
+      "strict": true,
+      "noImplicitAny": true,
+      "noUnusedLocals": true,
+      "noUnusedParameters": true
+    },
+    "backend": {
+      "strict": true,
+      "noImplicitAny": true,
+      "noUnusedLocals": true,
+      "noUnusedParameters": true
+    }
+  },
+  "suppressionFindings": [],
+  "dangerousFindings": [],
+  "springLines": [
+    {
+      "location": "src/components/AnimatedNumber.tsx:24",
+      "text": "stiffness: 420,"
+    },
+    {
+      "location": "src/components/AnimatedNumber.tsx:25",
+      "text": "damping: 32,"
+    },
+    {
+      "location": "src/components/FragmentationMap.tsx:18",
+      "text": "const SPRING = { stiffness: 380, damping: 30, mass: 0.9 } as const;"
+    },
+    {
+      "location": "src/components/MemoryBar.tsx:46",
+      "text": "const SPRING = { type: 'spring', stiffness: 380, damping: 30, mass: 0.9 } as const;"
+    },
+    {
+      "location": "src/components/Navbar.tsx:23",
+      "text": "const PILL_TRANSITION = { type: 'spring', stiffness: 420, damping: 32 } as const;"
+    },
+    {
+      "location": "src/components/VramChamber3D/chamberEngine.ts:84",
+      "text": "const SPRING = { stiffness: 380, damping: 30, mass: 0.9 } as const;"
+    }
+  ],
+  "invalidSpringLines": [],
+  "frontendBackendReferences": [],
+  "coreImporters": [
+    "backend/src/adapters/core.ts"
+  ],
+  "checks": {
+    "core13Frozen": true,
+    "backend16Frozen": true,
+    "frontendSourcesMatch": true,
+    "backendSourcesMatch": true,
+    "coreDiffZero": true,
+    "packageWhitelist": true,
+    "strictTypes": true,
+    "noTypeSuppressions": true,
+    "noDangerousPrimitives": true,
+    "twoSpringsOnly": true,
+    "frontendNoBackendImports": true,
+    "backendCoreAdapterOnly": true
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,414 @@
+{
+  "measuredAtUtc": "2026-11-27T04:32:31.655Z",
+  "environment": {
+    "browser": "134.0.6998.35",
+    "node": "v18.19.1",
+    "platform": "linux",
+    "labData": true
+  },
+  "standard": "WCAG 2.2 A/AA via axe tags wcag2a/wcag2aa/wcag21a/wcag21aa",
+  "scans": [
+    {
+      "route": "#/",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/sandbox?scenario=8g",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/diagnose?scenario=frag",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/export",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/benchmark",
+      "theme": "light",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/sandbox?scenario=8g",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/diagnose?scenario=frag",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/export",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/benchmark",
+      "theme": "dark",
+      "viewport": "1280x800",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/sandbox?scenario=8g",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/diagnose?scenario=frag",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/export",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/benchmark",
+      "theme": "light",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/sandbox?scenario=8g",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/diagnose?scenario=frag",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/export",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "route": "#/benchmark",
+      "theme": "dark",
+      "viewport": "390x844",
+      "violations": [
+        {
+          "id": "audit-fixture-moderate",
+          "impact": "moderate",
+          "help": "Injected moderate result for exit-gate verification",
+          "nodes": [
+            {
+              "target": [
+                "main"
+              ],
+              "summary": "Injected moderate violation; not a product finding"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "violationCount": 20,
+  "criticalOrSeriousCount": 0
+}

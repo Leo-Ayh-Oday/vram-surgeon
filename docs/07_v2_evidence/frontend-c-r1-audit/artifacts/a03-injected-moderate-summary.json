@@ -1,0 +1,12 @@
+{
+  "measuredAtUtc": "2026-11-27T04:32:31.777Z",
+  "method": "Inject a moderate AxeBuilder result while executing the actual audit-accessibility.mjs; real browser navigation remains real.",
+  "exitCode": 1,
+  "scans": 20,
+  "violationCount": 20,
+  "criticalOrSeriousCount": 0,
+  "impacts": [
+    "moderate"
+  ],
+  "passed": true
+}

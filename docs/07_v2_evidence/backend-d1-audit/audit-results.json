@@ -1,0 +1,365 @@
+{
+  "auditedAtUtc": "2026-11-27T03:28:37.954Z",
+  "node": "v22.23.5",
+  "platform": "linux",
+  "realHttp": true,
+  "temporaryStorage": true,
+  "results": [
+    {
+      "name": "GET /health",
+      "ok": true,
+      "status": 200,
+      "coreVersion": "1.1.3",
+      "frozenHashCount": 13
+    },
+    {
+      "name": "GET /v1/openapi.json validates as OpenAPI 3.1",
+      "ok": true,
+      "status": 200,
+      "version": "3.1.0",
+      "analyzeDataSchema": {}
+    },
+    {
+      "name": "POST /v1/analyze equals frozen core field-for-field",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "POST /v1/artifacts/preview equals frozen core field-for-field",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "name": "POST /v1/models/parse local inline/file and disabled HF",
+      "ok": true,
+      "inline": 200,
+      "localFile": 200,
+      "disabledHf": 403
+    },
+    {
+      "name": "POST /v1/telemetry/import isolates mock and persists nonmock",
+      "ok": true,
+      "mock": {
+        "report": {
+          "schemaVersion": "vram-telemetry/1",
+          "probeVersion": "1.1.1-mock",
+          "capturedAtUtc": "2026-11-18T08:12:34.542024+00:00",
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5050",
+            "driverVersion": "572.16",
+            "cudaRuntimeVersion": "12.8",
+            "totalCapacityGib": 8,
+            "computeCapability": "12.0"
+          },
+          "torch": {
+            "torchVersion": "2.7.0+cu128",
+            "cudaAvailable": true,
+            "allocatorBackend": "native",
+            "expandableSegmentsEnabled": false
+          },
+          "os": {
+            "platform": "windows",
+            "osEnv": "windows_wddm",
+            "displayAttached": true,
+            "driverModel": "wddm"
+          },
+          "calibration": {
+            "cudaContextGib": 0.652,
+            "emptyProcessBaselineGib": 1.402,
+            "fragmentationRatio": 0.087,
+            "measuredBandwidthGbPerSec": 298.4
+          },
+          "samples": [
+            {
+              "stepIndex": 1,
+              "phase": "forward",
+              "allocatedGib": 0.72119140625,
+              "reservedGib": 1.43593505859375,
+              "maxAllocatedGib": 0.72119140625,
+              "maxReservedGib": 1.43593505859375,
+              "deviceFreeGib": 5.81406494140625
+            },
+            {
+              "stepIndex": 2,
+              "phase": "logits_spike",
+              "allocatedGib": 3.62158203125,
+              "reservedGib": 4.5886596679687495,
+              "maxAllocatedGib": 3.62158203125,
+              "maxReservedGib": 4.5886596679687495,
+              "deviceFreeGib": 2.6613403320312505
+            },
+            {
+              "stepIndex": 3,
+              "phase": "backward",
+              "allocatedGib": 4.0556640625,
+              "reservedGib": 5.0605068359375,
+              "maxAllocatedGib": 4.0556640625,
+              "maxReservedGib": 5.0605068359375,
+              "deviceFreeGib": 2.1894931640625
+            },
+            {
+              "stepIndex": 4,
+              "phase": "optimizer_step",
+              "allocatedGib": 1.736328125,
+              "reservedGib": 2.539388671875,
+              "maxAllocatedGib": 1.736328125,
+              "maxReservedGib": 2.539388671875,
+              "deviceFreeGib": 4.710611328125
+            }
+          ]
+        },
+        "mock": true,
+        "calibrationRecorded": false,
+        "coreVersion": "1.1.3",
+        "coreSha256": {
+          "types": "e4fe39aab0296c0a728452a2a418cfa340130c17336eb6afe1df08c26da6c0a7",
+          "constants": "e7c42a3d1f0c70e5183086842c06e6e33bd5d3fceefb101280db97ec6ce5c6f4",
+          "index": "720c0d9d681a52515f11c9b0b8a45721aedbf588745eefa1929879e569ac179c",
+          "gpuPresets": "1887380fe037a69416fef5df569f58f4f16de775c1c8196654b065d4d4103ee8",
+          "modelPresets": "340ecff733e8a91f96d14cf995406dc4cdafc8c076cb192dc14cffce340ca913",
+          "hfParser": "9f06c98ed576faf241d05fa35f354777c62882d9356ee76459c111ad9f8226cb",
+          "physicsEngine": "a764fcf08a918df0cb3e771818c306380d34c3406c725e8c152589a28fcab5be",
+          "oomDiagnostician": "f22c40e7d332f9cb19605565d70d7d41bdacfb530b6a1a8dd4149e0b13a7bf5c",
+          "codegen": "eb84146773e7d5a4f6908ce7724685ad13da4f5e805f367fee884fc605612273",
+          "telemetryProbe": "996895d1454bd90d01388a6f641c35451d56d1b0f16ca1b28d6cdad0e10607cd",
+          "telemetrySample": "e6b31df07bc4c5c73bd8b97bd501bdeae1fc5cebb56d1b56ffcf9124a2f7fea3",
+          "architectureContract": "0309dbfeacf72d96d8568435e9121b01fca92cda38d5a16dba66e273af4ec0f7",
+          "tsconfig": "125096a90fcb1565875bf29403f3e580fcc0a28f5e68ade27057383166af4cd2"
+        }
+      },
+      "real": {
+        "report": {
+          "schemaVersion": "vram-telemetry/1",
+          "probeVersion": "vram-surgeon-probe/1.0.0",
+          "capturedAtUtc": "2026-11-27T10:00:00.000Z",
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 5050",
+            "driverVersion": "570.00",
+            "cudaRuntimeVersion": "12.8",
+            "totalCapacityGib": 8,
+            "computeCapability": "12.0"
+          },
+          "torch": {
+            "torchVersion": "2.8.0",
+            "cudaAvailable": true,
+            "allocatorBackend": "native",
+            "expandableSegmentsEnabled": true
+          },
+          "os": {
+            "platform": "linux",
+            "osEnv": "linux_headless",
+            "displayAttached": false,
+            "driverModel": "unknown"
+          },
+          "calibration": {
+            "cudaContextGib": 0.65,
+            "emptyProcessBaselineGib": 0.7,
+            "fragmentationRatio": 0.035,
+            "measuredBandwidthGbPerSec": null
+          },
+          "samples": [
+            {
+              "stepIndex": 0,
+              "phase": "weights_load",
+              "allocatedGib": 1.2,
+              "reservedGib": 1.3,
+              "maxAllocatedGib": 1.2,
+              "maxReservedGib": 1.3,
+              "deviceFreeGib": 6.7
+            },
+            {
+              "stepIndex": 1,
+              "phase": "forward",
+              "allocatedGib": 3.4,
+              "reservedGib": 3.8,
+              "maxAllocatedGib": 3.6,
+              "maxReservedGib": 3.8,
+              "deviceFreeGib": 4.2
+            }
+          ]
+        },
+        "mock": false,
+        "calibrationRecorded": true,
+        "coreVersion": "1.1.3",
+        "coreSha256": {
+          "types": "e4fe39aab0296c0a728452a2a418cfa340130c17336eb6afe1df08c26da6c0a7",
+          "constants": "e7c42a3d1f0c70e5183086842c06e6e33bd5d3fceefb101280db97ec6ce5c6f4",
+          "index": "720c0d9d681a52515f11c9b0b8a45721aedbf588745eefa1929879e569ac179c",
+          "gpuPresets": "1887380fe037a69416fef5df569f58f4f16de775c1c8196654b065d4d4103ee8",
+          "modelPresets": "340ecff733e8a91f96d14cf995406dc4cdafc8c076cb192dc14cffce340ca913",
+          "hfParser": "9f06c98ed576faf241d05fa35f354777c62882d9356ee76459c111ad9f8226cb",
+          "physicsEngine": "a764fcf08a918df0cb3e771818c306380d34c3406c725e8c152589a28fcab5be",
+          "oomDiagnostician": "f22c40e7d332f9cb19605565d70d7d41bdacfb530b6a1a8dd4149e0b13a7bf5c",
+          "codegen": "eb84146773e7d5a4f6908ce7724685ad13da4f5e805f367fee884fc605612273",
+          "telemetryProbe": "996895d1454bd90d01388a6f641c35451d56d1b0f16ca1b28d6cdad0e10607cd",
+          "telemetrySample": "e6b31df07bc4c5c73bd8b97bd501bdeae1fc5cebb56d1b56ffcf9124a2f7fea3",
+          "architectureContract": "0309dbfeacf72d96d8568435e9121b01fca92cda38d5a16dba66e273af4ec0f7",
+          "tsconfig": "125096a90fcb1565875bf29403f3e580fcc0a28f5e68ade27057383166af4cd2"
+        }
+      }
+    },
+    {
+      "name": "POST /v1/telemetry/probe is honestly unavailable without CUDA",
+      "ok": true,
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "PROBE_UNAVAILABLE",
+          "message": "Telemetry probe is unavailable.",
+          "requestId": "9f0db6bd-2058-4ce1-aaab-d884e6d73be5",
+          "details": {}
+        }
+      }
+    },
+    {
+      "name": "POST /v1/datasets/scan and allocate",
+      "ok": true,
+      "fileCount": 4,
+      "tokenEstimate": {
+        "exact": false,
+        "method": "bytes_div_4",
+        "estimatedTokens": 29
+      }
+    },
+    {
+      "name": "POST/GET /v1/jobs creates and reuses immutable draft",
+      "ok": true,
+      "jobId": "c8a383ab-f804-4669-9f15-9461f07928b3",
+      "repeatedJobId": "c8a383ab-f804-4669-9f15-9461f07928b3"
+    },
+    {
+      "name": "Concurrent duplicate job creation is idempotent",
+      "ok": true,
+      "uniqueJobIds": 1
+    },
+    {
+      "name": "Token, Origin, and CORS preflight gates",
+      "ok": true,
+      "unauthorized": 401,
+      "badOrigin": 403,
+      "preflight": 204
+    },
+    {
+      "name": "Traversal, symlink escape, and NUL path gates",
+      "ok": true,
+      "traversal": 400,
+      "symlink": 400,
+      "nul": 400
+    },
+    {
+      "name": "Malformed JSON, strict schema, and media type gates",
+      "ok": true,
+      "malformed": 400,
+      "unknownField": 400,
+      "wrongMediaType": 400
+    },
+    {
+      "name": "Request body byte limit and error redaction",
+      "ok": true,
+      "status": 413
+    },
+    {
+      "name": "Audit probe execution completed",
+      "ok": true,
+      "realHttpBase": "http://127.0.0.1:43316",
+      "resultCount": 14,
+      "reproductionCount": 13
+    }
+  ],
+  "reproductions": [
+    {
+      "id": "D1-A06",
+      "confirmed": true,
+      "status": 400,
+      "code": "VALIDATION_ERROR",
+      "nestingDepth": 20000,
+      "requestBytes": 40850,
+      "interpretation": "JSON parsing succeeded and reached schema validation; no depth-specific rejection exists."
+    },
+    {
+      "id": "D1-A01",
+      "confirmed": true,
+      "status": 200,
+      "calibrationRecorded": true,
+      "os": {
+        "platform": "windows",
+        "osEnv": "linux_headless",
+        "displayAttached": true,
+        "driverModel": "tcc"
+      }
+    },
+    {
+      "id": "D1-A02",
+      "confirmed": true,
+      "status": 200,
+      "calibrationRecorded": true,
+      "cudaAvailable": false,
+      "deviceFreeGib": 1000000,
+      "totalCapacityGib": 8
+    },
+    {
+      "id": "D1-A03",
+      "confirmed": true,
+      "status": 200,
+      "returnedCoreVersion": "tampered-version",
+      "returnedTypesSha": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "id": "D1-A03",
+      "confirmed": true,
+      "case": "corrupt-jsonl-audit",
+      "status": 200,
+      "auditPathRedacted": true
+    },
+    {
+      "id": "D1-A09",
+      "confirmed": true,
+      "requestId": "audit-telemetry-collision",
+      "firstTimestamp": "2026-11-27T10:00:00.000Z",
+      "finalTimestamp": "2026-11-27T11:00:00.000Z"
+    },
+    {
+      "id": "D1-A07",
+      "confirmed": true,
+      "accepted": true,
+      "canonicalHomeRedacted": true
+    },
+    {
+      "id": "D1-A05",
+      "confirmed": true,
+      "configuredPathRedacted": true,
+      "error": "PROBE_PYTHON_INVALID"
+    },
+    {
+      "id": "D1-A08",
+      "confirmed": true,
+      "outputEscapedArtifactRoot": true,
+      "absolutePathsRedacted": true
+    },
+    {
+      "id": "D1-A10",
+      "confirmed": true,
+      "requests": 2,
+      "mirrorAllowedWithoutConfig": true
+    },
+    {
+      "id": "D1-A10",
+      "confirmed": true,
+      "responseBytes": 5243164,
+      "parsedSuccessfully": true
+    },
+    {
+      "id": "D1-A11",
+      "confirmed": true,
+      "analyzeResponseDataSchema": {}
+    },
+    {
+      "id": "D1-A12",
+      "confirmed": true,
+      "declaredZodRange": "^3.24.2",
+      "advisory": "GHSA-mrhx-c7xc-m3w5",
+      "reachableUnconstrainedArray": "draftJobObjectSchema.dataset.allocation has min(1) but no max before superRefine",
+      "mitigation": "Bearer token and 3 MiB body limit reduce exposure but do not provide the advisory-required collection bound."
+    }
+  ]
+}

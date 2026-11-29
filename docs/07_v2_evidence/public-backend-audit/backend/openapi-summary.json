@@ -1,0 +1,25 @@
+{
+  "openapi": "3.1.0",
+  "paths": 18,
+  "operations": 18,
+  "pathNames": [
+    "/health",
+    "/v1/analyze",
+    "/v1/models/parse",
+    "/v1/telemetry/import",
+    "/v1/telemetry/probe",
+    "/v1/datasets/scan",
+    "/v1/datasets/allocate",
+    "/v1/artifacts/preview",
+    "/v1/jobs",
+    "/v1/jobs/{id}",
+    "/v1/jobs/{id}/start",
+    "/v1/jobs/{id}/cancel",
+    "/v1/jobs/{id}/retry",
+    "/v1/jobs/{id}/events",
+    "/v1/jobs/{id}/artifacts",
+    "/v1/jobs/{id}/artifacts/download",
+    "/v1/repair/preview",
+    "/v1/repair/apply"
+  ]
+}

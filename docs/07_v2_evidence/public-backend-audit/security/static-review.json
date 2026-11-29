@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-11-29T06:57:04.047Z",
+  "checks": [
+    {
+      "id": "STATE_MACHINE_FROZEN",
+      "ok": true,
+      "detail": "draft→validating→queued→running→terminal; failed/cancelled→queued only"
+    },
+    {
+      "id": "SPAWN_ARGV_SHELL_FALSE",
+      "ok": true,
+      "detail": "training runner uses argv and shell:false"
+    },
+    {
+      "id": "POSIX_DETACHED_GROUP",
+      "ok": true,
+      "detail": "POSIX detached process group"
+    },
+    {
+      "id": "WINDOWS_TASKILL_ARGV",
+      "ok": true,
+      "detail": "Windows taskkill argv shell:false"
+    },
+    {
+      "id": "WINDOWS_PID_REUSE_GUARD_PRESENT",
+      "ok": false,
+      "detail": "Windows identity is PID-only; no creation-time or environment ownership check before taskkill"
+    },
+    {
+      "id": "LINUX_IDENTITY_ENV_GUARD",
+      "ok": true,
+      "detail": "Linux recovery verifies instance/attempt/start-token environment"
+    },
+    {
+      "id": "SSE_DRAIN_DISCONNECT_RACE",
+      "ok": true,
+      "detail": "drain and disconnect share cancellable waiters"
+    },
+    {
+      "id": "SSE_LIMITS",
+      "ok": true,
+      "detail": "global connection and queue byte limits configured"
+    },
+    {
+      "id": "EVENT_PERSIST_BEFORE_PUBLISH",
+      "ok": true,
+      "detail": "meta committed before live publish"
+    },
+    {
+      "id": "EVENT_STREAM_REPLAY",
+      "ok": true,
+      "detail": "segmented streaming replay"
+    },
+    {
+      "id": "FRONTEND_NO_BACKEND_CALL",
+      "ok": true,
+      "detail": "current frontend source has no backend API/SSE/WebSocket call"
+    },
+    {
+      "id": "DIST_NO_BACKEND_CALL",
+      "ok": true,
+      "detail": "built frontend assets contain no backend endpoint markers"
+    },
+    {
+      "id": "CORE_IMPORT_BOUNDARY",
+      "ok": true,
+      "detail": "backend core import isolated in adapters/core.ts"
+    }
+  ],
+  "summary": {
+    "total": 13,
+    "passed": 12,
+    "failed": [
+      "WINDOWS_PID_REUSE_GUARD_PRESENT"
+    ]
+  }
+}

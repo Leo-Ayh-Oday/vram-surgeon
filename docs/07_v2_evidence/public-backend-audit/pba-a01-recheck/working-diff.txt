@@ -1,0 +1,258 @@
+diff --git a/backend/src/orchestration/coordinator.ts b/backend/src/orchestration/coordinator.ts
+index 174be1f..1deadf5 100644
+--- a/backend/src/orchestration/coordinator.ts
++++ b/backend/src/orchestration/coordinator.ts
+@@ -62,7 +62,7 @@ export class JobCoordinator {
+         await recoverVerifiedProcessTree({
+           instanceId: attempt.instanceId, attemptId: attempt.id, startToken: attempt.startToken,
+           platform: attempt.platform, process: attempt.process,
+-        }, this.config.processRecoveryTimeoutMs);
++        }, this.config.processRecoveryTimeoutMs, this.config.trainingPython);
+       }
+       await this.store.recover(jobId, 'service-recovery');
+     }
+diff --git a/backend/src/orchestration/processOwnership.ts b/backend/src/orchestration/processOwnership.ts
+index 18c04cf..7c5feeb 100644
+--- a/backend/src/orchestration/processOwnership.ts
++++ b/backend/src/orchestration/processOwnership.ts
+@@ -1,6 +1,6 @@
+ import { spawn } from 'node:child_process';
+ import { readdirSync, readFileSync } from 'node:fs';
+-import { createProcessTerminator } from '../adapters/probe.js';
++import { z } from 'zod';
+ import { ApiError } from '../http/errors.js';
+ 
+ export interface ProcessIdentity {
+@@ -23,6 +23,113 @@ interface LinuxStat {
+   startToken: string;
+ }
+ 
++export interface WindowsProcessState {
++  exists: boolean;
++  creationTime?: string;
++}
++
++export type WindowsIdentityQuery = (pid: number) => Promise<WindowsProcessState>;
++export type WindowsTreeTerminator = (pid: number) => Promise<void>;
++
++const windowsIdentityResultSchema = z.union([
++  z.object({ exists: z.literal(false) }).strict(),
++  z.object({ exists: z.literal(true), creationTime: z.string().regex(/^[0-9]{1,20}$/) }).strict(),
++]);
++
++const WINDOWS_IDENTITY_SCRIPT = String.raw`
++import ctypes
++import json
++import sys
++from ctypes import wintypes
++pid = int(sys.argv[1])
++kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
++kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
++kernel32.OpenProcess.restype = wintypes.HANDLE
++kernel32.GetProcessTimes.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.FILETIME), ctypes.POINTER(wintypes.FILETIME), ctypes.POINTER(wintypes.FILETIME), ctypes.POINTER(wintypes.FILETIME)]
++kernel32.GetProcessTimes.restype = wintypes.BOOL
++kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
++kernel32.CloseHandle.restype = wintypes.BOOL
++handle = kernel32.OpenProcess(0x1000, False, pid)
++if not handle:
++    if ctypes.get_last_error() == 87:
++        print(json.dumps({"exists": False}))
++        sys.exit(0)
++    sys.exit(2)
++try:
++    creation = wintypes.FILETIME()
++    exit_time = wintypes.FILETIME()
++    kernel_time = wintypes.FILETIME()
++    user_time = wintypes.FILETIME()
++    if not kernel32.GetProcessTimes(handle, ctypes.byref(creation), ctypes.byref(exit_time), ctypes.byref(kernel_time), ctypes.byref(user_time)):
++        sys.exit(2)
++    value = (creation.dwHighDateTime << 32) | creation.dwLowDateTime
++    print(json.dumps({"exists": True, "creationTime": str(value)}))
++finally:
++    kernel32.CloseHandle(handle)
++`;
++
++function managementEnvironment(): NodeJS.ProcessEnv {
++  return {
++    PATH: process.env.PATH ?? '', SystemRoot: process.env.SystemRoot ?? '', WINDIR: process.env.WINDIR ?? '',
++    TEMP: process.env.TEMP ?? '', TMP: process.env.TMP ?? '', PYTHONIOENCODING: 'utf-8',
++  };
++}
++
++export async function queryWindowsProcessCreation(executable: string, pid: number): Promise<WindowsProcessState> {
++  if (!Number.isInteger(pid) || pid <= 0) throw new Error('PROCESS_IDENTITY_UNAVAILABLE');
++  return new Promise((resolve, reject) => {
++    const child = spawn(executable, ['-c', WINDOWS_IDENTITY_SCRIPT, String(pid)], {
++      env: managementEnvironment(), shell: false, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true,
++    });
++    let stdout = '';
++    let settled = false;
++    const timer = setTimeout(() => {
++      if (settled) return;
++      settled = true;
++      child.kill('SIGKILL');
++      reject(new Error('PROCESS_IDENTITY_UNAVAILABLE'));
++    }, 5000);
++    timer.unref();
++    child.stdout?.on('data', (chunk: Buffer) => {
++      stdout += chunk.toString('utf8');
++      if (Buffer.byteLength(stdout, 'utf8') > 4096) {
++        if (!settled) {
++          settled = true;
++          clearTimeout(timer);
++          child.kill('SIGKILL');
++          reject(new Error('PROCESS_IDENTITY_UNAVAILABLE'));
++        }
++      }
++    });
++    child.stderr?.resume();
++    child.once('error', () => {
++      if (settled) return;
++      settled = true;
++      clearTimeout(timer);
++      reject(new Error('PROCESS_IDENTITY_UNAVAILABLE'));
++    });
++    child.once('close', (code) => {
++      if (settled) return;
++      settled = true;
++      clearTimeout(timer);
++      if (code !== 0) { reject(new Error('PROCESS_IDENTITY_UNAVAILABLE')); return; }
++      try { resolve(windowsIdentityResultSchema.parse(JSON.parse(stdout) as unknown)); }
++      catch { reject(new Error('PROCESS_IDENTITY_UNAVAILABLE')); }
++    });
++  });
++}
++
++export async function terminateWindowsTree(pid: number): Promise<void> {
++  if (!Number.isInteger(pid) || pid <= 0) throw new Error('PROCESS_OWNERSHIP_UNVERIFIED');
++  await new Promise<void>((resolve, reject) => {
++    const child = spawn('taskkill', ['/PID', String(pid), '/T', '/F'], {
++      env: managementEnvironment(), shell: false, stdio: 'ignore', windowsHide: true,
++    });
++    child.once('error', () => reject(new Error('PROCESS_OWNERSHIP_UNVERIFIED')));
++    child.once('close', (code) => code === 0 ? resolve() : reject(new Error('PROCESS_OWNERSHIP_UNVERIFIED')));
++  });
++}
++
+ function bootId(): string | undefined {
+   try { return readFileSync('/proc/sys/kernel/random/boot_id', 'utf8').trim(); }
+   catch { return undefined; }
+@@ -37,11 +144,7 @@ function linuxStat(pid: number): LinuxStat | undefined {
+     const startTime = fields[19];
+     const currentBoot = bootId();
+     if (startTime === undefined || currentBoot === undefined) return undefined;
+-    return {
+-      state: fields[0] ?? '',
+-      processGroupId: Number(fields[2]),
+-      startToken: `${currentBoot}:${startTime}`,
+-    };
++    return { state: fields[0] ?? '', processGroupId: Number(fields[2]), startToken: `${currentBoot}:${startTime}` };
+   } catch { return undefined; }
+ }
+ 
+@@ -54,9 +157,13 @@ function hasIdentity(pid: number, ownership: AttemptProcessOwnership): boolean {
+   } catch { return false; }
+ }
+ 
+-export function captureProcessIdentity(pid: number, platform: NodeJS.Platform): ProcessIdentity {
++export async function captureProcessIdentity(pid: number, platform: NodeJS.Platform, executable: string): Promise<ProcessIdentity> {
+   if (!Number.isInteger(pid) || pid <= 0) throw new Error('PROCESS_IDENTITY_UNAVAILABLE');
+-  if (platform === 'win32') return { pid, processGroupId: null, processStartToken: `windows-pid:${pid}` };
++  if (platform === 'win32') {
++    const current = await queryWindowsProcessCreation(executable, pid);
++    if (!current.exists || current.creationTime === undefined) throw new Error('PROCESS_IDENTITY_UNAVAILABLE');
++    return { pid, processGroupId: null, processStartToken: `windows-creation:${current.creationTime}` };
++  }
+   const stats = linuxStat(pid);
+   if (stats === undefined || stats.processGroupId !== pid) throw new Error('PROCESS_IDENTITY_UNAVAILABLE');
+   return { pid, processGroupId: stats.processGroupId, processStartToken: stats.startToken };
+@@ -102,23 +209,45 @@ function delay(milliseconds: number): Promise<void> {
+   return new Promise((resolve) => setTimeout(resolve, milliseconds));
+ }
+ 
+-export async function recoverVerifiedProcessTree(ownership: AttemptProcessOwnership, timeoutMs: number): Promise<void> {
++export async function recoverVerifiedWindowsProcess(
++  ownership: AttemptProcessOwnership,
++  timeoutMs: number,
++  query: WindowsIdentityQuery,
++  terminate: WindowsTreeTerminator,
++): Promise<void> {
++  if (ownership.platform !== 'win32' || ownership.process.processGroupId !== null) throw unverified();
++  const match = /^windows-creation:([0-9]{1,20})$/.exec(ownership.process.processStartToken);
++  if (match === null) throw unverified();
++  const expectedCreation = match[1];
++  let current: WindowsProcessState;
++  try { current = await query(ownership.process.pid); }
++  catch { throw unverified(); }
++  if (!current.exists) return;
++  if (current.creationTime !== expectedCreation) throw unverified();
++  try { await terminate(ownership.process.pid); }
++  catch { throw unverified(); }
++  const deadline = Date.now() + timeoutMs;
++  while (Date.now() < deadline) {
++    let after: WindowsProcessState;
++    try { after = await query(ownership.process.pid); }
++    catch { throw unverified(); }
++    if (!after.exists || after.creationTime !== expectedCreation) return;
++    await delay(50);
++  }
++  throw timeout();
++}
++
++export async function recoverVerifiedProcessTree(ownership: AttemptProcessOwnership, timeoutMs: number, executable: string): Promise<void> {
+   if (ownership.platform !== process.platform) throw unverified();
+   if (ownership.process.processGroupId === null && process.platform !== 'win32') throw unverified();
+   if (process.platform === 'win32') {
+-    let alive = false;
+-    try { process.kill(ownership.process.pid, 0); alive = true; }
+-    catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw unverified(); }
+-    if (!alive) return;
+-    if (ownership.process.processStartToken !== `windows-pid:${ownership.process.pid}`) throw unverified();
+-    createProcessTerminator('win32', spawn)(ownership.process.pid);
+-    const deadline = Date.now() + timeoutMs;
+-    while (Date.now() < deadline) {
+-      try { process.kill(ownership.process.pid, 0); }
+-      catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') return; }
+-      await delay(50);
+-    }
+-    throw timeout();
++    await recoverVerifiedWindowsProcess(
++      ownership,
++      timeoutMs,
++      (pid) => queryWindowsProcessCreation(executable, pid),
++      terminateWindowsTree,
++    );
++    return;
+   }
+ 
+   const leader = linuxStat(ownership.process.pid);
+diff --git a/backend/src/orchestration/runner/processRunner.ts b/backend/src/orchestration/runner/processRunner.ts
+index a2bfd81..356ab7d 100644
+--- a/backend/src/orchestration/runner/processRunner.ts
++++ b/backend/src/orchestration/runner/processRunner.ts
+@@ -92,11 +92,8 @@ export function createProcessRunner(dependencies: RunnerDependencies = {}): Trai
+     }
+     try {
+       if (child.pid === undefined) throw new Error('PROCESS_IDENTITY_UNAVAILABLE');
+-      hooks.onSpawn?.(captureProcessIdentity(child.pid, platform));
++      hooks.onSpawn?.(await captureProcessIdentity(child.pid, platform, request.executable));
+     } catch (error) {
+-      if (child.pid !== undefined) {
+-        try { terminate(child.pid); } catch { /* the process may already have exited */ }
+-      }
+       try { child.kill('SIGKILL'); } catch { /* the process may already have exited */ }
+       closeSync(stdoutDescriptor);
+       closeSync(stderrDescriptor);
+diff --git a/package.json b/package.json
+index 934beb4..1f40d59 100644
+--- a/package.json
++++ b/package.json
+@@ -5,7 +5,7 @@
+   "description": "VRAM Surgeon - 大模型微调与部署显存解剖及自动抢救引擎 (2026 Qoder 高校创造力大赛 StudyHack)",
+   "type": "module",
+   "engines": {
+-    "node": ">=18.0.0"
++    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+   },
+   "scripts": {
+     "dev": "vite",

@@ -1,0 +1,41 @@
+{
+  "initial": {
+    "view3d": "true",
+    "view2d": "false",
+    "formula": null,
+    "selectedLayers": [],
+    "selectedSegments": [],
+    "canvases": 1,
+    "memoryBars": 0
+  },
+  "selected3d": {
+    "view3d": "true",
+    "view2d": "false",
+    "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+    "selectedLayers": [
+      "weights"
+    ],
+    "selectedSegments": [],
+    "canvases": 1,
+    "memoryBars": 0
+  },
+  "switched2d": {
+    "view3d": "false",
+    "view2d": "true",
+    "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+    "selectedLayers": [],
+    "selectedSegments": [],
+    "canvases": 0,
+    "memoryBars": 1
+  },
+  "switched3d": {
+    "view3d": "true",
+    "view2d": "false",
+    "formula": "模型权重QLoRA 4-bit (NF4 double-quant): 7615487488 × 0.515869140625 = 3928594985.875 B = 3.6587891968665645 GiB",
+    "selectedLayers": [],
+    "selectedSegments": [],
+    "canvases": 1,
+    "memoryBars": 0
+  },
+  "finding": true
+}

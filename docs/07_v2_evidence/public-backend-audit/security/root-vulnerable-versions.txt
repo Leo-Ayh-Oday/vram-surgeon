@@ -1,0 +1,5 @@
+vitest ^3.2.4 3.2.7
+@playwright/test ^1.51.1 1.51.1
+playwright undefined 1.51.1
+tinypool undefined 1.1.1
+@vitest/mocker undefined 3.2.7

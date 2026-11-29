@@ -1,0 +1,62 @@
+{
+  "initial": {
+    "label": "initial-iso",
+    "sha256": "dc0d0206371a8d507fd190bce293f5cc099dc5409f46c9247d20e9d77a9eb1de",
+    "box": {
+      "x": 711.59375,
+      "y": 383.171875,
+      "width": 474.390625,
+      "height": 278
+    },
+    "buffer": {
+      "width": 474,
+      "height": 278
+    }
+  },
+  "dragged": {
+    "label": "after-orbit-drag",
+    "sha256": "dc0d0206371a8d507fd190bce293f5cc099dc5409f46c9247d20e9d77a9eb1de",
+    "box": {
+      "x": 711.59375,
+      "y": 383.171875,
+      "width": 474.390625,
+      "height": 278
+    },
+    "buffer": {
+      "width": 474,
+      "height": 278
+    }
+  },
+  "remounted": {
+    "label": "after-2d-3d-remount",
+    "sha256": "c8df32f00db524338655867e32624d5c9be886a1452445fdf942dc220dbbbf57",
+    "box": {
+      "x": 711.59375,
+      "y": 383.171875,
+      "width": 474.390625,
+      "height": 278
+    },
+    "buffer": {
+      "width": 474,
+      "height": 278
+    }
+  },
+  "returned": {
+    "label": "after-route-return",
+    "sha256": "c9eb4407ee4872ea2d270884ce5c87f5fc350d09be82702c84e0468c6e737fd4",
+    "box": {
+      "x": 711.59375,
+      "y": 383.171875,
+      "width": 474.390625,
+      "height": 278
+    },
+    "buffer": {
+      "width": 474,
+      "height": 278
+    }
+  },
+  "dragChangedView": false,
+  "remountResetIso": false,
+  "routeReturnResetIso": false,
+  "errors": []
+}

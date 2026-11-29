@@ -1,0 +1,127 @@
+{
+  "capturedAtUtc": "2026-11-25T12:37:02.421Z",
+  "environment": {
+    "runtime": "Node fetch through src/core/hf-parser/index.ts",
+    "nodeVersion": "v18.19.1",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "repoId": "Qwen/Qwen2.5-7B-Instruct",
+  "primaryBaseUrl": "https://huggingface.co",
+  "mirrorBaseUrl": "https://hf-mirror.com",
+  "configPath": "resolve/main/config.json",
+  "disclosure": "Only the public repo ID is sent. Controlled outages are explicitly labelled and do not claim an HTTP response.",
+  "cases": [
+    {
+      "name": "primary-live-attempt",
+      "failureMode": "none",
+      "status": "BLOCKED",
+      "error": null,
+      "normalized": {
+        "modelId": "Qwen/Qwen2.5-7B-Instruct",
+        "numParams": 7615487488,
+        "hiddenSize": 3584,
+        "intermediateSize": 18944,
+        "numHiddenLayers": 28,
+        "numAttentionHeads": 28,
+        "numKeyValueHeads": 4,
+        "headDim": 128,
+        "vocabSize": 152064,
+        "tieWordEmbeddings": false,
+        "maxPositionEmbeddings": 32768
+      },
+      "requests": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json",
+          "startedAtUtc": "2026-11-25T12:36:51.123Z",
+          "finishedAtUtc": "2026-11-25T12:37:00.707Z",
+          "httpStatus": null,
+          "statusText": null,
+          "error": "fetch failed"
+        },
+        {
+          "url": "https://hf-mirror.com/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json",
+          "startedAtUtc": "2026-11-25T12:37:00.708Z",
+          "finishedAtUtc": "2026-11-25T12:37:02.002Z",
+          "httpStatus": 200,
+          "statusText": "OK",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "controlled-primary-outage-live-mirror-fallback",
+      "failureMode": "controlled-primary-outage",
+      "status": "PASS",
+      "error": null,
+      "normalized": {
+        "modelId": "Qwen/Qwen2.5-7B-Instruct",
+        "numParams": 7615487488,
+        "hiddenSize": 3584,
+        "intermediateSize": 18944,
+        "numHiddenLayers": 28,
+        "numAttentionHeads": 28,
+        "numKeyValueHeads": 4,
+        "headDim": 128,
+        "vocabSize": 152064,
+        "tieWordEmbeddings": false,
+        "maxPositionEmbeddings": 32768
+      },
+      "requests": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json",
+          "startedAtUtc": "2026-11-25T12:37:02.013Z",
+          "finishedAtUtc": "2026-11-25T12:37:02.014Z",
+          "httpStatus": null,
+          "statusText": null,
+          "error": "Controlled controlled-primary-outage; no HTTP request sent"
+        },
+        {
+          "url": "https://hf-mirror.com/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json",
+          "startedAtUtc": "2026-11-25T12:37:02.014Z",
+          "finishedAtUtc": "2026-11-25T12:37:02.419Z",
+          "httpStatus": 200,
+          "statusText": "OK",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "controlled-double-outage-local-import-fallback",
+      "failureMode": "controlled-all-outage",
+      "status": "PASS",
+      "error": "[hf-parser] failed to fetch model spec for 'Qwen/Qwen2.5-7B-Instruct' from both endpoints. primary(huggingface): Error: [hf-parser] fetch failed (https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json): TypeError: Controlled controlled-all-outage; no HTTP request sent; fallback(hf-mirror): Error: [hf-parser] fetch failed (https://hf-mirror.com/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json): TypeError: Controlled controlled-all-outage; no HTTP request sent",
+      "normalized": {
+        "modelId": "local/custom",
+        "numParams": 248013824,
+        "hiddenSize": 1024,
+        "intermediateSize": 4096,
+        "numHiddenLayers": 12,
+        "numAttentionHeads": 16,
+        "numKeyValueHeads": 4,
+        "headDim": 64,
+        "vocabSize": 32000,
+        "tieWordEmbeddings": false,
+        "maxPositionEmbeddings": 8192
+      },
+      "requests": [
+        {
+          "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json",
+          "startedAtUtc": "2026-11-25T12:37:02.421Z",
+          "finishedAtUtc": "2026-11-25T12:37:02.421Z",
+          "httpStatus": null,
+          "statusText": null,
+          "error": "Controlled controlled-all-outage; no HTTP request sent"
+        },
+        {
+          "url": "https://hf-mirror.com/Qwen/Qwen2.5-7B-Instruct/resolve/main/config.json",
+          "startedAtUtc": "2026-11-25T12:37:02.421Z",
+          "finishedAtUtc": "2026-11-25T12:37:02.421Z",
+          "httpStatus": null,
+          "statusText": null,
+          "error": "Controlled controlled-all-outage; no HTTP request sent"
+        }
+      ]
+    }
+  ]
+}

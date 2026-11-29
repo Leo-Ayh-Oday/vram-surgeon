@@ -1,0 +1,55 @@
+{
+  "startedAtUtc": "2026-11-27T04:11:46.325Z",
+  "sourcePath": "src/components/MemoryBar.tsx",
+  "originalSha256": "037f0d00f1e6fc7a197a9d75363dcfad0f5c252def015aef1f3269640b968f4c",
+  "tempRoot": "/run/user/1000/qoder-remote-worker-OsgX9S/vram-c-audit-r04-umXBRf",
+  "runs": [
+    {
+      "name": "15-r04-repeat3",
+      "expected": "pass",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 51382,
+      "matchedFailure": null
+    },
+    {
+      "name": "16-r04-mutation-x",
+      "expected": "predicted left continuity",
+      "exitCode": 1,
+      "passed": true,
+      "durationMs": 9538,
+      "matchedFailure": true
+    },
+    {
+      "name": "17-r04-mutation-scale",
+      "expected": "predicted width continuity",
+      "exitCode": 1,
+      "passed": true,
+      "durationMs": 9310,
+      "matchedFailure": true
+    },
+    {
+      "name": "18-r04-restored",
+      "expected": "pass",
+      "exitCode": 0,
+      "passed": true,
+      "durationMs": 15750,
+      "matchedFailure": null
+    }
+  ],
+  "status": "PASS",
+  "xMutation": {
+    "original": "animateValue(motionValues.x, 0, xVelocity);",
+    "mutated": "animateValue(motionValues.x, 0, 0);",
+    "sha256": "349139b8e30654ec1cc3f3abd7a54aa885e3c5b08f6dd2ca7a3c351822bd1794"
+  },
+  "scaleMutation": {
+    "original": "animateValue(motionValues.scaleX, 1, scaleVelocity);",
+    "mutated": "animateValue(motionValues.scaleX, 1, 0);",
+    "sha256": "a8d5ba96c5e01ae4608f3af59b365f2c4ff5e2a7926d69f053bd8f9d3ed02102"
+  },
+  "restoredSha256": "037f0d00f1e6fc7a197a9d75363dcfad0f5c252def015aef1f3269640b968f4c",
+  "workspaceSourceSha256After": "037f0d00f1e6fc7a197a9d75363dcfad0f5c252def015aef1f3269640b968f4c",
+  "workspaceSourceUnchanged": true,
+  "finishedAtUtc": "2026-11-27T04:13:10.467Z"
+}

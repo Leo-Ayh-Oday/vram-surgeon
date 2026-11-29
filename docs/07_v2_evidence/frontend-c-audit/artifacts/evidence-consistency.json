@@ -1,0 +1,81 @@
+{
+  "measuredAtUtc": "2026-11-27T03:46:20.095Z",
+  "schema": {
+    "path": "/home/fuqiang/projects/web3d-pro-max/schemas/web3d-evidence.schema.json",
+    "draft": "http://json-schema.org/draft-07/schema#",
+    "valid": true,
+    "errors": []
+  },
+  "files": {
+    "checked": 35,
+    "missingFiles": []
+  },
+  "manifest": {
+    "screenshotCount": 18,
+    "allListedExist": true,
+    "requiredPatternsPresent": true,
+    "browserErrors": []
+  },
+  "runtimeConsistency": {
+    "evidenceFps": 59.88023952095874,
+    "independentFps": 59.88023952095874,
+    "evidenceDrawCalls": 11,
+    "independentDrawCalls": 11,
+    "evidenceTriangles": 614,
+    "independentTriangles": 614,
+    "evidenceErrors": 0,
+    "independentErrors": 0,
+    "disposePassed": true
+  },
+  "budgetConsistency": {
+    "evidenceEagerGzip": 214781,
+    "independentEagerGzip": 214781,
+    "evidenceInp": 32,
+    "independentInp": 32,
+    "evidenceLcp": 276,
+    "independentLcp": 288,
+    "evidenceCls": 0.00047666015625,
+    "independentCls": 0.0004875518798828125
+  },
+  "rehearsal": {
+    "status": "PASS",
+    "steps": 6,
+    "blockedRequests": 0,
+    "browserErrors": 0
+  },
+  "independentProbes": {
+    "status": "PASS",
+    "checks": 11
+  },
+  "r04": {
+    "status": "PASS",
+    "repeatFrames": 6,
+    "maxLeftErrorPx": 6.4000244140625,
+    "maxWidthErrorPx": 9.966552734375,
+    "tolerancePx": 12,
+    "mutationsKilled": true,
+    "restoredPassed": true,
+    "workspaceSourceUnchanged": true
+  },
+  "accessibility": {
+    "scans": 20,
+    "violationCount": 0
+  },
+  "touch": {
+    "scans": 10,
+    "failureCount": 0
+  },
+  "checks": {
+    "schemaValid": true,
+    "noMissingFiles": true,
+    "manifestComplete": true,
+    "runtimeMatches": true,
+    "budgetsMatch": true,
+    "rehearsalPassed": true,
+    "probesPassed": true,
+    "r04Passed": true,
+    "a11yZero": true,
+    "touchZero": true
+  },
+  "status": "PASS"
+}
